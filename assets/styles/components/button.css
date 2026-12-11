@@ -3,15 +3,16 @@
  * ================================================================= */
 .uf-button[data-scope] {
   --uf-text-color: currentColor;
-  --uf-button-content-gap: var(--uf-control-gap);
+  --uf-button-content-gap: var(--uf-icon-label-gap);
   --uf-control-pad-start: var(--uf-control-pad-text);
   --uf-control-pad-end: var(--uf-control-pad-text);
   --uf-button-focus-ring-width: calc(var(--uf-membrane) * 2);
   --uf-button-outline-width: var(--uf-membrane);
   --uf-button-bg: var(--uf-color-black-0);
-  --uf-button-fg: var(--uf-color-fg);
+  --uf-button-fg: var(--uf-type-control-color);
   --uf-button-hover-bg: var(--uf-color-hover-bg);
-  --uf-button-hover-fg: var(--uf-button-fg);
+  --uf-button-hover-fg: var(--uf-type-control-hover-color);
+  --uf-button-active-fg: var(--uf-type-control-active-color);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -22,9 +23,9 @@
   gap: var(--uf-button-content-gap);
   padding-top: var(--uf-control-pad-y);
   padding-bottom: var(--uf-control-pad-y);
-  padding-inline-start: var(--uf-control-pad-start);
-  padding-inline-end: var(--uf-control-pad-end);
-  border-radius: var(--uf-radius);
+  padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-control-pad-start)) + var(--uf-pill-extra-start, 0px));
+  padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-control-pad-end)) + var(--uf-pill-extra-end, 0px));
+  border-radius: var(--uf-pill-radius, var(--uf-radius));
   border: none;
   font-family: var(--uf-font-family-base);
   font-size: var(--uf-control-font-size);
@@ -32,7 +33,7 @@
   line-height: var(--uf-control-line-height);
   cursor: pointer;
   user-select: none;
-  transition: font-weight var(--face-runtime-transition-duration-emphasis) var(--uf-motion-ease-emphasized);
+  transition: var(--uf-type-weight-transition);
   text-decoration: none;
   white-space: nowrap;
   min-width: 0;
@@ -52,7 +53,12 @@
 
 .uf-button[data-scope][data-selector] {
   --uf-control-pad-end: var(--uf-selector-indicator-edge-gap);
-  --uf-button-content-gap: var(--uf-selector-indicator-gap);
+
+}
+
+/* End disclosure spacing is independent of the leading icon/label pair. */
+.uf-button[data-scope][data-selector] > [data-part="indicator"] {
+  margin-inline-start: calc(var(--uf-selector-indicator-gap) - var(--uf-button-content-gap));
 }
 
 .uf-button[data-scope][data-selector][data-selector-direction="side"] {
@@ -81,8 +87,10 @@
 /* Variants */
 .uf-button[data-scope][data-variant="default"] {
   --uf-button-bg: var(--uf-color-black-0);
-  --uf-button-fg: var(--uf-color-fg);
+  --uf-button-fg: var(--uf-type-control-color);
   --uf-button-hover-bg: var(--uf-color-hover-bg);
+  --uf-button-hover-fg: var(--uf-type-control-hover-color);
+  --uf-button-active-fg: var(--uf-type-control-active-color);
 }
 
 .uf-button[data-scope][data-variant="primary"] {
@@ -90,12 +98,15 @@
   --uf-button-fg: var(--uf-color-primary-fg);
   --uf-button-hover-bg: var(--uf-color-primary-hover-bg);
   --uf-button-hover-fg: var(--uf-color-primary-fg);
+  --uf-button-active-fg: var(--uf-color-primary-fg);
 }
 
 .uf-button[data-scope][data-variant="secondary"] {
   --uf-button-bg: var(--uf-color-hover-bg);
-  --uf-button-fg: var(--uf-color-fg);
+  --uf-button-fg: var(--uf-type-control-color);
   --uf-button-hover-bg: var(--uf-color-active-bg);
+  --uf-button-hover-fg: var(--uf-type-control-hover-color);
+  --uf-button-active-fg: var(--uf-type-control-active-color);
 }
 
 .uf-button[data-scope][data-variant="accent"] {
@@ -103,15 +114,19 @@
   --uf-button-fg: var(--uf-color-bg);
   --uf-button-hover-bg: var(--uf-color-accent);
   --uf-button-hover-fg: var(--uf-color-accent-fg);
-  border-radius: var(--uf-radius-full);
+  --uf-button-active-fg: var(--uf-color-accent-fg);
+  --uf-pill: 1;
+  border-radius: var(--uf-pill-radius, var(--uf-radius-full));
 }
 
 .uf-button[data-scope][data-variant="outline"] {
   --uf-button-bg: var(--uf-color-black-0);
-  --uf-button-fg: var(--uf-color-fg);
+  --uf-button-fg: var(--uf-type-control-color);
   --uf-button-hover-bg: var(--uf-color-fg);
   --uf-button-hover-fg: var(--uf-color-bg);
-  border-radius: var(--uf-radius-full);
+  --uf-button-active-fg: var(--uf-color-bg);
+  --uf-pill: 1;
+  border-radius: var(--uf-pill-radius, var(--uf-radius-full));
   /* Use box-shadow to simulate border without layout shift. */
   box-shadow: inset 0 0 0 var(--uf-button-outline-width) var(--uf-color-fg);
 }
@@ -123,22 +138,28 @@
 
 .uf-button[data-scope][data-variant="ghost"] {
   --uf-button-bg: var(--uf-color-black-0);
-  --uf-button-fg: var(--uf-color-fg);
+  --uf-button-fg: var(--uf-type-control-color);
   --uf-button-hover-bg: var(--uf-color-black-0);
-  --uf-button-hover-fg: var(--uf-color-fg);
+  --uf-button-hover-fg: var(--uf-type-control-hover-color);
+  --uf-button-active-fg: var(--uf-type-control-active-color);
   --uf-control-gap: var(--uf-spacing-2);
 }
 
 .uf-button[data-scope][data-variant="destructive"] {
   --uf-button-bg: var(--uf-color-black-0);
-  --uf-button-fg: var(--uf-color-fg);
+  --uf-button-fg: var(--uf-type-control-color);
   --uf-button-hover-bg: var(--uf-color-destructive-soft);
   --uf-button-hover-fg: var(--uf-color-destructive);
+  --uf-button-active-fg: var(--uf-color-destructive);
 }
 
 .uf-button[data-scope]:hover:not(:disabled):not([data-disabled]) {
   background: var(--uf-button-hover-bg);
   color: var(--uf-button-hover-fg);
+}
+.uf-button[data-scope]:is(:active, [aria-pressed="true"], [data-state="on"], [data-state="open"], [data-active]):not(:disabled):not([data-disabled]) {
+  background: var(--uf-button-hover-bg);
+  color: var(--uf-button-active-fg, var(--uf-button-hover-fg));
 }
 .uf-button[data-scope][data-variant="ghost"]:hover:not(:disabled):not([data-disabled]) {
   opacity: 1;
@@ -240,6 +261,27 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* A composed Text is a flex box, so ellipsis on the outer label alone clips
+   that box. Constrain its content at the same boundary; inherit authored
+   wrapping rather than forcing single-line typography on every Text. */
+.uf-button [data-part="label"] > .uf-membrane {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+.uf-button [data-part="label"] .uf-text[data-scope] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: inherit;
+}
+.uf-button [data-part="label"] .uf-text[data-scope] > .uf-text__content {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: inherit;
 }
 .uf-button[data-scope][data-selector] [data-part="text"] {
   gap: var(--uf-selector-indicator-gap);

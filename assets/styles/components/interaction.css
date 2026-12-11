@@ -39,11 +39,167 @@
   }
 }
 
-/* Interactive weight is a property of anything rendered as a control or an
-   option, whichever component renders it. */
+/* A control or option rests on the interactive weight and moves to the
+   emphasis weight on hover or its active state. The Akt weight axis is set
+   explicitly so the variable font, not a synthesized bold, paints the change. */
 .uf-control[data-scope],
 .uf-option[data-scope] {
   font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   font-optical-sizing: auto;
   font-synthesis-weight: none;
+  transition: var(--uf-type-weight-transition);
+}
+.uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]),
+.uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+.uf-control[data-scope] :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label),
+.uf-option[data-scope] :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label) {
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
+  transition: var(--uf-type-weight-transition);
+}
+.uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label),
+.uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label) {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+
+/* Control ink follows the same states as the weight. :where() stays under a
+   variant that paints its own color (primary, destructive, outline). */
+:where(.uf-control[data-scope], .uf-option[data-scope]) {
+  color: var(--uf-type-control-color);
+}
+:where(.uf-control[data-scope]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])),
+:where(.uf-option[data-scope]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])) {
+  color: var(--uf-type-control-hover-color);
+}
+:where(.uf-control[data-scope]:is(:active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])),
+:where(.uf-option[data-scope]:is(:active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])) {
+  color: var(--uf-type-control-active-color);
+}
+/* A label or glyph inside a control is that control, including hover and active. */
+.uf-control[data-scope] :is(.uf-text[data-scope], .uf-text__content, .uf-button__label, .uf-icon, [data-part="icon"]),
+.uf-option[data-scope] :is(.uf-text[data-scope], .uf-text__content, .uf-button__label, .uf-icon, [data-part="icon"]) {
+  color: currentColor;
+}
+/* These triggers are controls too. They do not carry .uf-control, so the rule
+   above never reached their label or glyph. */
+:is(
+  .uf-select[data-scope="select"] [data-part="trigger"],
+  .uf-select-trigger[data-scope="select"][data-part="trigger"],
+  .uf-date__trigger,
+  .uf-command__trigger,
+  [data-scope="accordion"][data-part="trigger"],
+  .uf-switcher[data-scope="switcher"]
+) {
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
+}
+:is(
+  .uf-select[data-scope="select"] [data-part="trigger"]:is(:hover, [data-state="open"]),
+  .uf-select-trigger[data-scope="select"][data-part="trigger"]:is(:hover, [data-state="open"]),
+  .uf-date__trigger:is(:hover, :active, [data-state="open"]),
+  .uf-command__trigger:is(:hover, [aria-expanded="true"]),
+  [data-scope="accordion"][data-part="trigger"]:is(:hover, [data-state="open"]),
+  .uf-switcher[data-scope="switcher"]:is(:hover, :has([data-part="input"]:checked))
+) {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+:is(
+  .uf-select[data-scope="select"] [data-part="trigger"],
+  .uf-select-trigger[data-scope="select"][data-part="trigger"],
+  .uf-date__trigger,
+  .uf-command__trigger,
+  [data-scope="accordion"][data-part="trigger"],
+  .uf-switcher[data-scope="switcher"]
+) :is(.uf-text[data-scope], .uf-text__content, .uf-icon, [data-part="icon"]),
+.uf-breadcrumb-label :is(.uf-text[data-scope], .uf-text__content, .uf-icon) {
+  color: currentColor;
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
+}
+:is(
+  .uf-select[data-scope="select"] [data-part="trigger"]:is(:hover, [data-state="open"]),
+  .uf-select-trigger[data-scope="select"][data-part="trigger"]:is(:hover, [data-state="open"]),
+  .uf-date__trigger:is(:hover, :active, [data-state="open"]),
+  .uf-command__trigger:is(:hover, [aria-expanded="true"]),
+  [data-scope="accordion"][data-part="trigger"]:is(:hover, [data-state="open"]),
+  .uf-switcher[data-scope="switcher"]:is(:hover, :has([data-part="input"]:checked))
+) :is(.uf-text[data-scope], .uf-text__content, .uf-icon, [data-part="icon"]) {
+  color: currentColor;
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+/* Any clickable element: its label and glyph use that element's ink, not the
+   text style. The :not([data-variant="muted"]) keeps a muted hint muted.
+   Specificity stays above a later one- or two-class color on the same text. */
+:is(
+  button,
+  a[href],
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="treeitem"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="link"]
+) :is(
+  .uf-icon,
+  [data-part="icon"],
+  .uf-button__label,
+  .uf-text__content,
+  .uf-text[data-scope]:not([data-variant="muted"])
+) {
+  color: currentColor;
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
+}
+:is(
+  button,
+  a[href],
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="treeitem"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="link"]
+):is(
+  :hover,
+  :active,
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-current="page"],
+  [aria-current="true"],
+  [data-state="open"],
+  [data-state="on"],
+  [data-state="checked"],
+  [data-highlighted],
+  [data-active],
+  [data-selected="true"]
+):not(:disabled):not([disabled]):not([aria-disabled="true"]) :is(
+  .uf-button__label,
+  .uf-text__content,
+  .uf-text[data-scope]:not([data-variant="muted"])
+) {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+.uf-command__trigger .uf-command__triggerLabel--placeholder:is(.uf-text[data-scope], .uf-text__content),
+.uf-command__trigger .uf-command__triggerLabel--placeholder :is(.uf-text[data-scope], .uf-text__content),
+.uf-select__value--placeholder:is(.uf-text[data-scope], .uf-text__content),
+.uf-select__value--placeholder :is(.uf-text[data-scope], .uf-text__content) {
+  color: var(--uf-color-fg-muted);
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
 }

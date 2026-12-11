@@ -10,7 +10,10 @@
   border: var(--uf-border-width-thin) var(--uf-border-style-dashed) var(--uf-color-border);
   border-radius: var(--uf-radius-md);
   padding: var(--uf-spacing-2);
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-color);
+}
+.uf-upload [data-scope="upload"][data-part="dropzone"] :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content, .uf-icon) {
+  color: currentColor;
 }
 .uf-upload[data-dragging] [data-scope="upload"][data-part="dropzone"] {
   border-color: var(--uf-color-fg);
@@ -52,6 +55,8 @@
 }
 .uf-upload [data-scope="upload"][data-part="fileError"] {
   color: var(--uf-color-destructive);
-  font-size: var(--uf-font-size-xs);
+  font-size: var(--uf-type-text-size);
+  line-height: var(--uf-type-text-line-height);
+  font-weight: var(--uf-type-text-weight);
   overflow-wrap: anywhere;
 }

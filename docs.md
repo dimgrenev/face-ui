@@ -1,8 +1,8 @@
 # Face UI — agent guide
 
-How to build interfaces with `@userface/face-ui-react`. Sections 1–2 are the constitution: read them before composing UI. Sections 3–4 are reference: read them on demand.
+Build with `@userface/face-ui-react`. Read the constitution (1–2) before composing UI; consult the reference (3–4) on demand.
 
-This guide never lists props, defaults or token values; they live in generated sources:
+Generated sources define props, defaults and token values:
 
 | Question | Source |
 | --- | --- |
@@ -15,17 +15,17 @@ This guide never lists props, defaults or token values; they live in generated s
 
 ### 1.1 Imports
 
-Use `@userface/face-ui-react`; load its `assets/styles/index.css` once. No provider is required. Optional overlay hosts use `@userface/face-ui-react/overlay-provider`; metadata uses `@userface/face-ui-react/gallery/meta`. `Overlay`, `Toggle`, `Sidebar` are `/compat` only for old code. Reuse 1.4 components.
+Import `@userface/face-ui-react` and load `assets/styles/index.css` once; no provider required. Optional hosts: `/overlay-provider`; metadata: `/gallery/meta`. `Overlay`, `Toggle`, `Sidebar` are legacy `/compat` exports. Choose current components in 1.4.
 
 ### 1.2 Text owns visible copy
 
-Every piece of visible copy is either a control's own content prop or a `Text`. Never write a bare `<p>`, `<span>`, `<h1>`–`<h6>`, `<label>` or a text node inside a layout container.
+Visible copy belongs to a control's content prop or `Text`, never bare `<p>`, `<span>`, `<h1>`–`<h6>`, `<label>` or layout text nodes.
 
 - `variant` sets presentation: `body` (default), `muted`, `heading`, `h1`–`h6`, `label`, `kbd`, `code`, `markdown`, `blockquote`. `as` sets the element; keep heading order. `size` (`xs`–`xl`) overrides the variant's size.
 - App UI keeps the defaults, so text aligns with controls.
 - Editorial and landing copy: `heightMode="content" inset="none" membrane={false}`.
 - Inside an inline parent: `as="span" membrane={false}`.
-- Controls own their text. Pass content to `Button` children, `Input label`, `Checkbox label`, `Modal title` and the like; do not wrap those in `Text`.
+- Controls own text: pass `Button` children, `Input label`, `Checkbox label` or `Modal title` without a `Text` wrapper.
 
 ```tsx
 <Text variant="h2">Billing</Text>
@@ -35,11 +35,11 @@ Every piece of visible copy is either a control's own content prop or a `Text`. 
 
 ### 1.3 Geometry
 
-- Each component owns one outer boundary, the membrane (`--uf-membrane`, 1px). The spacing between adjacent controls comes from it. Never add margins or negative offsets between components.
+- Each component's membrane (`--uf-membrane`, 1px) owns its boundary and adjacent spacing. Never add inter-component margins or negative offsets.
 - Separate groups with `gap` on a flex or grid container, using `--uf-spacing-*` tokens.
 - Set `membrane={false}` only where a parent boundary already owns the spacing; it removes the box and keeps identity, state and focus.
-- A single-line control is a 32px body plus 1px of membrane per side, so 34px. A labelled field is taller; align rows by control body on purpose.
-- Icon placement belongs to the control: `icon` with `iconPosition="start" | "end"`. Never put a margin on `Icon`.
+- Single-line controls are 32px plus two 1px membranes: 34px. Labelled fields are taller; align their control bodies.
+- Use `icon`/`iconPosition` slots, never icon margins. Icon/label spacing includes Tile button insets and membranes.
 - Width comes from `fullWidth` where the contract offers it, otherwise from `style.width`.
 - CSS size: unitless values mean pixels.
 
@@ -100,8 +100,8 @@ Every piece of visible copy is either a control's own content prop or a `Text`. 
 - `Tooltip` informs, `Popover` holds interactive content, `Menu` runs actions, `Select` chooses a value, `Command` searches, `Modal` holds a named task.
 - Keep `surface="auto"` on `Select`, `Date`, `Menu`, `Command`, `Navigation` and `Panel`: contextual on wide screens, a sheet or dialog below 900px.
 - Pass one real trigger element; a custom trigger forwards `ref` and props, and a string renders as a `Button`.
-- Escape and an outside press dismiss the top layer only; a modal layer traps focus, restores it on close and makes the page behind inert.
-- Set `data-theme` and theme overrides on `html`: a portaled layer cannot inherit a theme scoped to a subtree.
+- Escape/outside press dismiss only the top layer. Modals trap and restore focus, making the background inert.
+- Set `data-theme`/overrides on `html`; portals cannot inherit subtree themes.
 - Name every dialog and floating surface with `title`, `aria-label` or `aria-labelledby`.
 
 ### 1.6 Before shipping
@@ -115,39 +115,39 @@ Every piece of visible copy is either a control's own content prop or a `Text`. 
 
 ## 2. API conventions
 
-Every component follows these rules. Where a contract contradicts them, trust the contract and report the difference as a library bug.
+Contracts take precedence over these shared rules; report contradictions as library bugs.
 
 ### 2.1 State
 
-- Each piece of state is one triple: `x` (controlled), `defaultX` (read once on mount) and `onXChange({ x })` (user proposals only). The names in use are `value`, `checked`, `files`, `open`, `expanded`, `collapsed`, `search`, `page`, `step`, `index`, `viewDate`, `sort` and `selectedRows`.
-- A parent update, a reset or a normalization never calls `onXChange`. If the parent refuses a proposal, the accepted value stays.
+- State is `x` (controlled), `defaultX` (read on mount), `onXChange({ x })` (user proposals). Names: `value`, `checked`, `files`, `open`, `expanded`, `collapsed`, `search`, `page`, `step`, `index`, `viewDate`, `sort`, `selectedRows`.
+- Parent updates, reset and normalization never call `onXChange`. Refused proposals leave the accepted value unchanged.
 - `null` is a value (nothing selected), not a switch to uncontrolled mode.
-- `disabled` and `readOnly` block the user, never the parent.
+- `disabled`/`readOnly` block users, not parent updates.
 - The end of a gesture is `onXCommit({ x })`, alongside the live `onXChange`.
 
 ### 2.2 Collections and selection
 
-- A collection is `items`. A base item is `{ value, label, disabled?, icon?, textValue? }`; a group is `{ type: 'group', label, items }`, a divider is `{ type: 'separator' }`, and nesting goes through the item's own `items`.
-- Keys are strings and `''` is a real key. An item without a `value`, or repeating one, is dropped. Arrays arrive `readonly` and are never mutated; callbacks receive a fresh array.
+- `items` contains `{ value, label, disabled?, icon?, textValue? }`, groups `{ type: 'group', label, items }` or dividers `{ type: 'separator' }`. Nested children use `items`.
+- Keys are strings, including `''`; missing or duplicate values are dropped. Input arrays are `readonly`; callbacks receive fresh arrays.
 - `multiple` switches the shape of the value: `string | null` becomes `string[]`. There is no `selectionMode` or `type`.
-- Display-only items (`Breadcrumb`, `Steps`) take an optional `key`; structural definitions (`columns`, `presets`) take an `id`. An `Id` suffix means a DOM id, as in `panelId`.
+- Display items (`Breadcrumb`, `Steps`) use optional `key`; definitions (`columns`, `presets`) use `id`. `Id` suffixes denote DOM ids, e.g. `panelId`.
 
 ### 2.3 Names
 
-- ARIA uses native attributes: `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-busy`. There are no camelCase aliases.
-- Axes are logical: `start` and `end` for `align`, `iconPosition`, `placement` and `labelPosition`; `chevron="down" | "end"` mirrors in right-to-left text. A physical `side` exists only on floating surfaces anchored to a trigger.
-- One concept has one name. There are no aliases and no deprecated synonyms; every removed name is in `MIGRATION.md`.
+- Use native ARIA (`aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-busy`), never camelCase aliases.
+- `align`, `iconPosition`, `placement`, `labelPosition` use logical `start`/`end`. `chevron="down" | "end"` mirrors in RTL. Only anchored floating surfaces have physical `side`.
+- One name per concept: no aliases or deprecated synonyms. Removed names are in `MIGRATION.md`.
 
 ### 2.4 Content and strings
 
-- `children` is the main content. `content` is a second region, used when `children` is the trigger (`Tooltip`, `Popover`) or on an item that owns a panel.
+- `children` is main content. `content` is a second region for trigger children (`Tooltip`, `Popover`) or panel-owning items.
 - A surface names its regions `title`, `description` and `footer`. A label is made of `label`, `meta`, `icon` with `iconPosition`, and `actions`.
-- Strings a component renders for its own controls — close, clear, next page, remove — come from one `labels` object with shared keys. Copy the caller owns (`label`, `placeholder`, `title`, `description`) stays a separate prop, has no English default, and never loses an accessible name to an empty string.
+- Internal control strings (close, clear, next page, remove) use one `labels` object with shared keys. Caller copy (`label`, `placeholder`, `title`, `description`) uses separate props without English defaults; empty strings never erase accessible names.
 - JSON face documents address components with slot descriptors `{ "__componentName__": "Name", ...props }`.
 
 ### 2.5 Fields
 
-Eight components are fields — `Input`, `Select`, `Date`, `Radio`, `Rating`, `Slider`, `SegmentedControl` and `Upload`. Each takes the same `label`, `description`, `error` and `labelPosition`, renders the same anatomy, and resolves its name as `aria-labelledby` over `aria-label` over the visible `label`. `error` marks the field invalid and is not a live region; `required` adds the marker. `Checkbox` and `Switcher` are not fields: their `label` names one option, and a set of them belongs in a `<fieldset>`.
+Fields (`Input`, `Select`, `Date`, `Radio`, `Rating`, `Slider`, `SegmentedControl`, `Upload`) share anatomy and `label`, `description`, `error`, `labelPosition`. Naming priority: `aria-labelledby`, `aria-label`, visible `label`. `error` marks invalidity without a live region; `required` adds a marker. `Checkbox`/`Switcher` labels name individual options; group them in `<fieldset>`.
 
 ### 2.6 Forms
 
@@ -157,19 +157,19 @@ Eight components are fields — `Input`, `Select`, `Date`, `Radio`, `Rating`, `S
 
 ### 2.7 DOM ownership and events
 
-- `ref`, `id`, `className`, `style` and native attributes land on the real control or semantic root, never on a spacing wrapper; on an overlay they land on the content surface.
-- A native handler keeps its native signature, runs before the component's own, and `preventDefault()` cancels the built-in action. A semantic callback receives one details object instead.
+- `ref`, `id`, `className`, `style` and native attributes target the control/semantic root, or overlay content, never the spacing wrapper.
+- Native handlers retain their signature and run first; `preventDefault()` cancels built-in behavior. Semantic callbacks receive one details object.
 
 ### 2.8 Invalid input
 
-- Invalid data never throws. Components fall back, clamp numbers (integers truncate), drop bad or duplicate items (first wins), key rows by position, or project values across modes. Development reports once: `Face UI <Component>: invalid <prop> <value>; <outcome>.` Production is silent.
-- Empty text means "not provided". Numeric strings normalize to pixels on CSS size props (reported in development); on number props they fall back.
+- Invalid data never throws: fallback, numeric clamping (integers truncate), bad/duplicate-item removal (first wins), positional keys or mode projection. Development reports once: `Face UI <Component>: invalid <prop> <value>; <outcome>.` Production is silent.
+- Empty text means absent. Numeric strings become pixels for CSS sizes (development report); numeric props fall back.
 - Types are checked by TypeScript in code and by the contract validator in face documents.
 - A report is a defect in your data: fix the document. Face UI's own scenarios render with zero reports.
 
 ### 2.9 Extending
 
-Add a prop only for an observable effect no existing prop has. Never add a second name for one concept, a prop that does nothing, or a switch whose effect cancels another. Prefer the native attribute or `style` when it already works, and put the decision in the prop's JSDoc, which is where the contract comes from.
+Add a prop only for a new observable effect: no aliases, inert props or mutually cancelling switches. Prefer an existing native attribute or `style`. Record the decision in the prop's JSDoc, the contract source.
 
 ---
 
@@ -179,11 +179,11 @@ Add a prop only for an observable effect no existing prop has. Never add a secon
 
 ### 3.1 Settings screen
 
-`Panel` for the sections, `Bar` for the page header and its actions, `Text` for section titles and help, `Input`, `Select`, `Switcher`, `Checkbox` and `Date` for the values, `Button` for save and reset. One `<form>` around the fields leaves reset and validation to the browser.
+`Panel` sections, `Bar` header/actions, `Text` titles/help, `Input`/`Select`/`Switcher`/`Checkbox`/`Date` values, `Button` save/reset. Wrap fields in one `<form>` for native reset/validation.
 
 ### 3.2 Search and commands
 
-`Command` for search and action discovery, `Menu` for a short list of actions on one object, `Popover` for a small rich surface. Keep `surface="auto"` so both become a sheet on a phone.
+Use `Command` for discovery, `Menu` for object actions, `Popover` for rich content. Keep responsive `surface="auto"` where supported.
 
 ### 3.3 Documentation page
 
@@ -195,7 +195,58 @@ Add a prop only for an observable effect no existing prop has. Never add a secon
 
 ### 3.5 Landing page
 
-All copy through `Text` with `heightMode="content" inset="none" membrane={false}`; `Card` for blocks, `Media` and `Carousel` for imagery, `Button` for the calls to action, `Code` for install commands, `Accordion` for the FAQ.
+`Text heightMode="content" inset="none" membrane={false}` for copy; `Card` blocks, `Media`/`Carousel` imagery, `Button` actions, `Code` install commands, `Accordion` FAQ.
+
+### 3.6 Pill geometry
+
+Rounded single-line controls keep ordinary content coordinates. Text-facing ends
+add `--uf-pill-text-outset` (2px); icon-facing ends match the block inset, and
+icon-only controls stay square. Membrane pairs extra padding with negative surface
+margins, extending paint and its hit region beyond the nominal cell without
+moving text/icons.
+
+The shared inline-flow owner reserves neighbouring paint reach with a trailing
+margin on the preceding item. At gap zero, mixed rounded/plain inline and flex
+rows retain 2px visible clearance with 1px membranes. Wrapped rows keep their
+nominal rail; vertical stacks need no inline reserve. Authored margins take
+precedence. Composed fields declare their cell; nested controls own theirs.
+The reserve never changes `--uf-membrane`.
+
+Button accent/outline, Badge and Tabs declare pills. Radius tokens also support
+Button, Tile, Text, Input controls and Select triggers. `uf-rounded-full` rounds
+the actual Input control or Select trigger, not its transparent root. Decorative
+circles, avatars and switch tracks acquire no text padding.
+
+Membrane observes text rectangles, content and resize. Wrapping removes extra
+insets and uses `--uf-pill-multiline-radius` (default: root `--uf-radius`); widening
+restores the pill. Neutral and proposed measurements share one update: if added
+padding would wrap, ordinary geometry wins without oscillation. No string-length
+or component-name exceptions. Native values/placeholders use their content box;
+textarea rows use layout height. Clear controls retain native input/focus; ends
+follow RTL. Corner detection uses layout units; line measurement compensates for
+paint scale, including scaled canvases.
+
+Align nominal cells without pill-specific compensation. Scroll viewports need
+paint gutters outside that rail; Tabs owns its gutter in its header.
+
+### 3.7 Product surfaces
+
+Reuse the adapter and the `uf-pill` utility instead of adding another observer:
+
+```tsx
+import { Membrane } from '@userface/face-ui-react/assets/adapters/react/Membrane'
+
+<Membrane as="div">
+  <div className="uf-pill">Content rendered with Text</div>
+</Membrane>
+```
+
+For nonstandard padding, set `--uf-pill-pad-start`/`--uf-pill-pad-end` in the
+surface stylesheet. Own padding declarations must add
+`--uf-pill-extra-start`/`--uf-pill-extra-end`; a pill marker alone does not adapt
+a decorative container. Never cancel the reserve with a negative parent gap.
+Membrane owns measurement properties/data attributes: customize public
+outset/radius tokens instead. Explicit inline `borderRadius` remains an override.
 
 ## 4. Components
 
@@ -220,15 +271,15 @@ Stacked sections that open and close, several at a time by default.
 
 ### Avatar
 
-A person's image, with initials or custom content while it is missing, pending or broken.
+A person's image; initials/custom fallback while missing, pending or broken.
 
 ```tsx
 <Avatar src={user.photo} name="Maya Chen" />
 <Avatar name="Research assistant" fallback="AI" />
 ```
 
-- `name` is both the accessible name and the source of the initials; `fallback` replaces the initials, not the name.
-- `fallbackDelay` only holds back a pending image — a missing or broken one falls back at once.
+- `name` supplies accessibility and initials; `fallback` replaces only initials.
+- `fallbackDelay` delays pending images only; missing/broken images fall back immediately.
 
 ### Badge
 
@@ -239,11 +290,11 @@ A status label or a count. It is not interactive: put actions in `Button` or `Ti
 <Badge tone="warning">Quota almost used</Badge>
 ```
 
-- `tone` carries the meaning and `variant` only the treatment, so they are set independently.
+- Semantic `tone` and visual `variant` are independent.
 
 ### Bar
 
-A row of content with sections that push apart. Children keep their own keyboard behaviour.
+Sections in a row; children own keyboard behavior.
 
 ```tsx
 <Bar>
@@ -255,11 +306,11 @@ A row of content with sections that push apart. Children keep their own keyboard
 ```
 
 - `Bar.Section align="end"` moves a section to the inline end; `grow` gives it the spare room.
-- `orientation="vertical"` stacks the sections; the same alignment rules follow the block axis.
+- `orientation="vertical"` stacks sections; alignment follows the block axis.
 
 ### Breadcrumb
 
-The trail from the root to the current page, collapsing its middle into an overflow list.
+Root-to-current-page trail; its middle collapses into overflow.
 
 ```tsx
 <Breadcrumb
@@ -271,8 +322,8 @@ The trail from the root to the current page, collapsing its middle into an overf
 />
 ```
 
-- An item with `href` is a link, an item with only `onClick` is a button, and an item with neither is plain text; the last item is the current page.
-- `maxItems` counts the overflow button and starts at 3; `maxItems={null}` shows the whole trail.
+- `href` makes a link; only `onClick` makes a button; neither makes plain text. The last item is the current page.
+- `maxItems` includes overflow (minimum 3); `null` shows the whole trail.
 - Name the nav with `aria-label`; `labels.more` names the overflow button.
 
 ### Button
@@ -301,7 +352,7 @@ An always-visible month grid for a civil day or a range. It is not a form contro
 />
 ```
 
-- Values are `YYYY-MM-DD` strings, independent of the browser's timezone; use `Date` for a field that submits.
+- Values are timezone-independent `YYYY-MM-DD` strings. For submission, use `Date`.
 - A range excludes `disabledDates` from the whole interval; `excludeDisabledDates={false}` constrains only its endpoints.
 - `locale` formats and picks the first weekday; `labels` translates the navigation buttons.
 
@@ -321,8 +372,8 @@ A contained surface. Either fill its regions with props, or compose the parts.
 </Card>
 ```
 
-- With `title`, `description` or `footer` set, `children` fills the content part; without them `children` is free composition.
-- Use `footerAlign` with `footer`; in compound use, set `Card.Footer align`. An orphan `footerAlign` reports an error.
+- With `title`, `description` or `footer`, `children` fills content; otherwise it is free composition.
+- `footerAlign` requires `footer`; compound composition uses `Card.Footer align`. Orphan `footerAlign` reports an error.
 - `hoverable` only highlights the surface; it creates no action.
 
 ### Carousel
@@ -336,34 +387,34 @@ Slides shown one position at a time, with previous, next and indicators.
 </Carousel>
 ```
 
-- Each top-level child is one slide; `slidesPerView` shows several and each takes that share of the width.
+- Each top-level child is a slide; `slidesPerView` divides the width between visible slides.
 - `autoPlay` adds a rotation control and stops on keyboard focus or a user move; reduced motion disables it.
 - Name the region with `aria-label`; `labels` translates the slide and control names.
 
 ### Checkbox
 
-An independent on/off option with its own visible label.
+An independent, visibly labelled on/off option.
 
 ```tsx
 <Checkbox label="I agree to the Terms of Service" name="terms" required />
 <Checkbox label="Select all" checked={allChecked} onCheckedChange={({ checked }) => selectAll(checked)} />
 ```
 
-- `checked="indeterminate"` summarizes a partly selected collection; it submits nothing and does not satisfy `required`.
+- `checked="indeterminate"` means partial selection; it neither submits nor satisfies `required`.
 - `value` is the string submitted while checked; it never controls the selection.
-- Use `Switcher` for a setting that applies at once, and a `<fieldset>` with a `<legend>` to group several checkboxes.
+- Use `Switcher` for immediate settings; group checkboxes with `<fieldset>` and `<legend>`.
 
 ### Code
 
-A block of source with an optional title, line numbers, marked lines, copy and collapse.
+Source with optional title, line numbers, marked lines, copy and collapse.
 
 ```tsx
 <Code title="request.ts" language="ts" showLineNumbers highlightedLines={[2, 3]}>{source}</Code>
 <Code collapsedLines={3} defaultCollapsed>{buildLog}</Code>
 ```
 
-- `children` is a plain string copied verbatim. `Code` colours nothing: `language` only sets the `language-*` class, and colours arrive as `tokenizedLines`, one token array per line.
-- `collapsed` hides lines visually past `collapsedLines` while assistive technology still reads them all, so the toggle is named by `labels`, not `aria-expanded`.
+- `children` is a plain string, copied verbatim. `language` only sets `language-*`; supply colours as `tokenizedLines`, one token array per line.
+- `collapsed` visually hides lines after `collapsedLines`; assistive technology reads all. Name the toggle through `labels`, not `aria-expanded`.
 
 ### Command
 
@@ -380,13 +431,13 @@ A search field over a list of commands, in the page or in a dialog.
 />
 ```
 
-- `surface="auto"` is a dialog below 900px and the list in the page above it; an inline Command is always visible and ignores `open`.
+- `surface="auto"` is a dialog below 900px, otherwise an inline list. Inline Command stays visible and ignores `open`.
 - `keywords` widen what an item matches without being shown.
 - `labels.empty` replaces the list when nothing matches.
 
 ### Date
 
-A date, time, week, month or year field with a picker, and the form control behind it.
+A date/time/week/month/year form field with a picker.
 
 ```tsx
 <Date label="Launch time" mode="datetime" timezone="UTC" name="launch"
@@ -395,7 +446,7 @@ A date, time, week, month or year field with a picker, and the form control behi
 <Date label="Reporting period" selection="range" surface="sheet" />
 ```
 
-- `valueFormat` decides what callbacks receive — civil ISO strings (`iso`) or `Date` instants (`date`) — while form submission always sends civil ISO, a range as `start`/`end`.
+- `valueFormat` selects callback values: civil ISO strings (`iso`) or `Date` instants (`date`). Forms always submit civil ISO; ranges use `start`/`end`.
 - `timezone` resolves instants and "today"; `locale` only formats.
 - `labels` names the picker's own controls; `label`, `description` and `placeholder` stay field props.
 - `membrane` applies to the trigger; the picker keeps its own spacing.
@@ -428,7 +479,7 @@ Native text entry with a label, help, validation and optional clear action.
   value={prompt} onValueChange={({ value }) => setPrompt(value)} />
 ```
 
-- `multiline` renders a textarea, so `type` and the single-line constraints no longer apply.
+- `multiline` renders textarea; `type` and single-line constraints do not apply.
 - `clearable` opts in to clearing a non-empty editable field; it aligns with the first line.
 - Multiline starts at one control-height row and grows with wrapping and content. `rows` sets the minimum; `autoGrow={false}` fixes it.
 - `placeholder` is a hint, never the accessible name: keep `label` or `aria-label`.
@@ -441,8 +492,8 @@ A Markdown string rendered as sanitized HTML.
 <Markdown linkTarget="_blank">{article}</Markdown>
 ```
 
-- The output is always sanitized. `html` only widens an allowlist of text and block tags; it is no escape hatch for trusted HTML.
-- `linkTarget` and `linkRel` apply to absolute links; relative links, anchors and `mailto:` always open in place.
+- Output is always sanitized. `html` only widens the text/block tag allowlist; it never bypasses sanitization.
+- `linkTarget`/`linkRel` affect absolute links; relative links, anchors and `mailto:` open in place.
 - A standalone code sample belongs in `Code`, which offers copy, line numbers and collapse.
 
 ### Media
@@ -457,9 +508,9 @@ An image, video or audio source in a box, with fallback content when it fails.
 ```
 
 - `alt=""` marks an image decorative; any other text stands in for it.
-- `width` and `height` beat `style` on the box; `objectFit` crops or letterboxes.
+- `width`/`height` override box `style`; `objectFit` crops or letterboxes.
 - `hidden` hides the box, fallback and outer spacing.
-- Other native attributes and `ref` reach the `<img>`, `<video>` or `<audio>`; `children` holds `<track>` elements.
+- Native attributes/ref reach `<img>`/`<video>`/`<audio>`; `children` supplies `<track>` elements.
 
 ### Menu
 
@@ -506,7 +557,7 @@ A dialog that takes over the page, centered or attached to an edge.
 
 - `title` gives the dialog its accessible name; without one, name it with `aria-label`.
 - `footer` buttons close nothing by themselves — close through `onOpenChange` or your own state.
-- `closable={false}` removes the close button and blocks Escape and backdrop presses; `portal={false}` is a static preview that leaves focus, keys and the page alone.
+- `closable={false}` disables close-button/Escape/backdrop dismissal. `portal={false}` is static preview without focus, key or page control.
 
 ### Navigation
 
@@ -528,7 +579,7 @@ The main links of a site or app in a bar, becoming a sheet on narrow screens.
 
 - An item with `items` is a dropdown button and its own `href` is ignored.
 - `value` marks the current item `aria-current="page"`; an unknown value marks none.
-- `surface="auto"` is a sheet below 900px, opened by `trigger` or a default icon button.
+- `surface="auto"` opens a sheet below 900px via `trigger` or a default icon button.
 
 ### Overlay
 
@@ -543,8 +594,8 @@ Previous, next and numbered page buttons, plus a dialog for jumping to a page.
   onPageChange={({ page }) => setPage(page)} aria-label="Search results" />
 ```
 
-- The number of pages comes from `total` and `pageSize`; there is no page-count prop, and a page past the last shows the last.
-- `siblingCount` sets how many buttons flank the current page while the bar keeps its length near either end.
+- `total` and `pageSize` determine page count; no page-count prop. Pages beyond the end show the last.
+- `siblingCount` sets flanking buttons; bar length stays stable near either end.
 - Name the nav with `aria-label`; `labels` translates the buttons and the page picker.
 
 ### Panel
@@ -565,8 +616,8 @@ Side navigation: links in expandable groups, collapsing to a rail or a sheet.
 />
 ```
 
-- An item with `items` is a group whose rows show while it is expanded; its own `href` is ignored.
-- `width` beats `style.width` on the expanded panel; `collapsedWidth` owns the rail. Sheets do not collapse.
+- `items` makes an expandable group; its own `href` is ignored.
+- Expanded `width` overrides `style.width`; `collapsedWidth` sizes the rail. Sheets cannot collapse.
 - `collapsible={false}` hides the rail toggle and leaves `collapsed` to the parent.
 
 ### Popover
@@ -579,9 +630,9 @@ A floating interactive surface anchored to a trigger; a click toggles it.
 </Popover>
 ```
 
-- Use `Tooltip` for a non-interactive hint: `Popover` has no hover delays and its content may hold controls.
-- `children` is one real trigger element that forwards `ref` and props; a string renders as a `Button`.
-- `side` is a preference and flips when the opposite side has more room; `align` and the content direction stay logical.
+- Use `Tooltip` for hints. `Popover` allows controls and has no hover delays.
+- `children`: one trigger forwarding `ref` and props, or a string rendered as `Button`.
+- `side` flips for more room; `align` and content direction remain logical.
 
 ### Progress
 
@@ -627,7 +678,7 @@ A star scale for choosing a score, or for showing an average read-only.
 <Rating label="4.2 average rating" value={4.2} readOnly />
 ```
 
-- `readOnly` shows the exact fraction as a meter: not focusable, still submitted, and never blocked by `required`.
+- `readOnly` shows the exact fraction as a non-focusable meter, still submitted; `required` never blocks it.
 - An editable rating rounds `value` to the nearest choice; `allowHalf` adds a half-star choice before each star.
 - `required` needs a non-empty `name` to have any effect.
 
@@ -641,13 +692,13 @@ A framed box whose content scrolls natively.
 </Scroll>
 ```
 
-- The box is a named tab stop only while it can actually scroll, so give it `aria-label` when it holds long content.
+- The box becomes a tab stop only when scrollable; name long content with `aria-label`.
 - `orientation` picks the axes that scroll; overflow on the other axis is clipped.
 - Without `height`, `style.height` or content sets the box height.
 
 ### SegmentedControl
 
-A compact strip of two to five choices: one radio choice, or several pressed independently.
+Two to five choices: one radio choice or independently pressed options.
 
 ```tsx
 <SegmentedControl aria-label="Dashboard view" defaultValue="table"
@@ -657,7 +708,7 @@ A compact strip of two to five choices: one radio choice, or several pressed ind
 <SegmentedControl multiple aria-label="Channels" defaultValue={['email']} items={channels} />
 ```
 
-- `multiple` makes the value a `string[]` instead of `string | null`, and submits one FormData entry per pressed choice.
+- `multiple` changes `string | null` to `string[]`, submitting one FormData entry per pressed choice.
 - Without `multiple` all four arrow keys move between choices in either orientation.
 - Use `Tabs` when the choice switches sibling panels, and `Radio` when each option needs its own row.
 
@@ -672,7 +723,7 @@ A trigger that opens a list to choose one value, or several with `multiple`.
 <Select label="Teams" multiple value={teams} items={allTeams} />
 ```
 
-- `multiple` makes the value a `string[]`, keeps the list open while selecting, and submits one entry per selected item.
+- `multiple` uses `string[]`, keeps selection open and submits one entry per selected item.
 - It submits and resets like a native select: `name`, `form` and `required` work inside a `<form>`.
 - `iconOnly` makes a square trigger without a chevron: put an icon in `displayValue` and name it with `aria-label`.
 - `contentMinWidth` sizes popovers only, capped by the viewport.
@@ -689,7 +740,7 @@ A thin line between sections or between controls in a row.
 <Separator orientation="vertical" decorative={false} />
 ```
 
-- It is decorative by default and hidden from assistive technology; `decorative={false}` exposes a real break between sections.
+- Decorative and hidden from assistive technology by default; `decorative={false}` exposes a section break.
 - `membrane` insets the line so its ends meet the visible edges of the neighbouring controls.
 - Prefer spacing to show grouping; reach for a line only when spacing cannot.
 
@@ -718,8 +769,8 @@ A number, or several ordered numbers, chosen on a scale.
   labels={{ thumbs: ['Minimum price', 'Maximum price'] }} />
 ```
 
-- The shape you pass is the shape you get back: a number gives one thumb, an array one thumb per entry and a fresh sorted array.
-- `onValueChange` fires while dragging and `onValueCommit` once at the end of the gesture.
+- A number gives one thumb; an array gives one per entry and returns a fresh sorted array.
+- Dragging emits `onValueChange`; gesture end emits one `onValueCommit`.
 - `crop` adds two independently edited boundaries on a second rail, with their own `cropRange` triple and `cropName`.
 
 ### Spinner
@@ -743,7 +794,7 @@ Ordered wizard navigation with a persistent panel per step.
 />
 ```
 
-- `linear` allows only the current, an earlier or the next step; it validates no forms, so gate the move yourself.
+- `linear` permits current, earlier or next steps. Gate form validation yourself.
 - Panels stay mounted, so the fields in an earlier step keep their state.
 - A `step` past the last one shows the last; give items a `key` when the list reorders.
 
@@ -779,8 +830,8 @@ A data table with sortable columns, row selection, row actions and sticky, resiz
 />
 ```
 
-- Every column needs a unique `id`; it reads `row[id]` unless `accessor` says otherwise, and only a `sortable` column gets a header button.
-- A cell value that is not text or a number needs `render` — a date or a boolean shows nothing without it.
+- Columns need unique `id`s and read `row[id]` unless `accessor` overrides it. Only `sortable` columns get header buttons.
+- Non-text/non-number cells need `render`; dates and booleans otherwise show nothing.
 - `rowKey` keys selection and identity; a row whose key is not text falls back to its position.
 
 ### Tabs
@@ -791,7 +842,6 @@ Tabs that switch sibling panels.
 <Tabs
   aria-label="Analytics views"
   defaultValue="overview"
-  variant="underline"
   items={[
     { value: 'overview', label: 'Overview', content: <Text>Key metrics.</Text> },
     { value: 'funnels', label: 'Funnels', content: <Text>Conversion.</Text> },
@@ -799,8 +849,8 @@ Tabs that switch sibling panels.
 />
 ```
 
-- `renderPanels={false}` hands the panels to you, and every item then needs its own `panelId`.
-- `activationMode="manual"` waits for a click, Space or Enter instead of selecting the tab an arrow key reaches.
+- With `renderPanels={false}`, you own panels; each item requires `panelId`.
+- `activationMode="manual"` selects on click, Space or Enter, not arrow navigation.
 - Use `SegmentedControl` when the choice is a value rather than a panel; `actions` holds header controls outside the tablist.
 
 ### Text
@@ -814,7 +864,7 @@ Every piece of visible copy. `variant` chooses the presentation and `as` the ele
 ```
 
 - Keep heading order when `variant` and `as` differ, and use `htmlFor` when the element resolves to a `<label>`.
-- Defaults align text with controls; editorial copy needs `heightMode="content" inset="none"` so it is sized by its line boxes.
+- Defaults align with controls; editorial `heightMode="content" inset="none"` sizes by line boxes.
 - `variant="markdown"` only supplies paragraph rhythm — parsing a Markdown string is `Markdown`.
 
 ### Tile
@@ -830,8 +880,8 @@ A composed row: label, icon, meta and nested actions, with an optional primary a
 </Tile>
 ```
 
-- The primary action is inferred from `onClick`, `aria-expanded` or an explicit button role; `interactive={false}` makes a structural row.
-- Controls inside `actions` and `leading` keep their own clicks and disabled state — a press there never reaches the row.
+- `onClick`, `aria-expanded` or button role imply a primary action; `interactive={false}` makes a structural row.
+- `actions` and `leading` controls own clicks and disabled state; presses never reach the row.
 - `chevron` orients itself from `aria-expanded`; `actionVisibility` decides when the actions appear.
 
 ### Toast
@@ -845,8 +895,8 @@ const { toast, dismiss } = useToast()
 toast({ title: 'Workspace saved', tone: 'positive', action: { label: 'View changes', onClick: open } })
 ```
 
-- Mount one `Toaster` near the document root — its region is `position: fixed`, so a transformed ancestor becomes its containing block; `createToastContext()` gives an independent store when a surface needs its own.
-- `toast()` returns an id, and passing the same `id` again updates that toast in place instead of stacking another.
+- Mount one `Toaster` near the root: its fixed region is contained by any transformed ancestor. `createToastContext()` creates a surface's independent store.
+- `toast()` returns an id; reusing that `id` updates the toast instead of stacking another.
 - `duration: 0` keeps a toast until it is closed; hover and focus pause the timers.
 
 ### Toc
@@ -864,7 +914,7 @@ A table of contents: native links to the sections of the current document.
 />
 ```
 
-- Each entry is a link to `#value`, so the browser scrolls, sets the hash and honours a middle click; `onSelect` sees that event.
+- Links to `#value` retain native scrolling, hash and middle-click behavior; `onSelect` receives the event.
 - `level` nests an entry under the previous entry of a smaller level.
 - `value` marks the current entry `aria-current="location"`; `line` moves or removes the rail.
 
@@ -884,7 +934,7 @@ A non-interactive hint shown on hover and keyboard focus.
 
 - The content must stay non-interactive: anything with a control belongs in `Popover`.
 - A tooltip is not an accessible name — an icon-only trigger still needs its own `aria-label`.
-- `openDelay` and `closeDelay` are milliseconds; `side` flips when the opposite side has more room.
+- `openDelay`/`closeDelay` use milliseconds; `side` flips for more room.
 
 ### Tree
 
@@ -903,8 +953,8 @@ Nested items that expand and collapse, with one item selected.
 />
 ```
 
-- An item with `items` is a branch; values must be unique across the whole tree, and a repeat is dropped.
-- A `disabled` item takes everything nested in it out of selection, expansion and focus.
+- `items` defines a branch. Values must be unique tree-wide; duplicates are dropped.
+- `disabled` excludes the entire subtree from selection, expansion and focus.
 - Use `Panel` for product navigation, `Accordion` for a flat set of sections.
 
 ### Upload
@@ -918,6 +968,6 @@ A field that collects files picked from the system or dropped onto it, and lists
   onReject={({ files }) => report(files)} />
 ```
 
-- It collects files; it never uploads them. Submit them with the form or send them yourself, and show progress through each file's `progress`.
+- Uploading is your responsibility: submit the form or send files yourself; show each file's `progress`.
 - `accept`, `maxSize` and `maxFiles` are UX, not validation: check them again on the server.
 - Without `multiple` a new file replaces the one already listed.

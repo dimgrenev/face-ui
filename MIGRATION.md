@@ -596,7 +596,7 @@ your own barrels and wrappers for each removed prop name before you trust a gree
 
 | Before | After | Codemod |
 | --- | --- | --- |
-| `withLine` | `variant="underline"` | auto |
+| `withLine` | The underline is gone. `border` draws the dropdown stroke around each tab | auto |
 | `items[].actionIcon` | Put controls in `actions`; the other `action*` fields and `onAction` go with it | manual |
 | `items[].leadingIcon` | `items[].icon` | manual |
 | `items[].trailingIcon` | Put a status mark in `label`, or a control in `actions` | manual |

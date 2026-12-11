@@ -1,0 +1,20 @@
+/* Non-inheriting traits: a pill never changes the geometry of its descendants. */
+@property --uf-pill-capable { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --uf-pill { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --uf-pill-extra-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --uf-pill-extra-end { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+/* Explicit utility for project surfaces which use the same primitive. */
+.uf-pill {
+  --uf-pill: 1;
+  border-radius: var(--uf-pill-radius, var(--uf-radius-full));
+  padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-control-pad-text)) + var(--uf-pill-extra-start, 0px));
+  padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-control-pad-text)) + var(--uf-pill-extra-end, 0px));
+}
+
+:where(.uf-button, .uf-tile, .uf-text, .uf-badge, .uf-tabs-tab, .uf-select-trigger, .uf-input__control, .uf-pill) {
+  --uf-pill-capable: 1;
+  --uf-pill-radius: initial;
+  --uf-pill-pad-start: initial;
+  --uf-pill-pad-end: initial;
+}

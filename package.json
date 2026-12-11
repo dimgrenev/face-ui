@@ -71,6 +71,11 @@
     "./assets/Icons/*": "./dist/esm/assets/Icons/*",
     "./assets/media/*": "./dist/esm/assets/media/*",
     "./design-system/*": "./dist/esm/design-system/*",
+    "./assets/adapters/react/Membrane": {
+      "types": "./dist/types/assets/adapters/react/Membrane.d.ts",
+      "import": "./dist/esm/assets/adapters/react/Membrane.js",
+      "require": "./dist/cjs/assets/adapters/react/Membrane.js"
+    },
     "./assets/adapters/react/use-floating-position": {
       "types": "./dist/types/assets/adapters/react/use-floating-position.d.ts",
       "import": "./dist/esm/assets/adapters/react/use-floating-position.js",

@@ -82,6 +82,11 @@
       "description": "A square trigger without a chevron; name it with `aria-label`.",
       "default": false
     },
+    "icon": {
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading icon in the trigger. The start edge uses the icon inset."
+    },
     "fullWidth": {
       "type": "boolean",
       "required": false,
@@ -116,6 +121,16 @@
         "side"
       ],
       "default": "auto"
+    },
+    "align": {
+      "type": "enum",
+      "required": false,
+      "description": "Horizontal attachment of a popover to the trigger. `end` hangs the list from the trigger's inline end.",
+      "options": [
+        "start",
+        "end"
+      ],
+      "default": "start"
     },
     "labels": {
       "type": "object",
@@ -353,6 +368,7 @@
       "--uf-control-pad-text",
       "--uf-control-pad-icon",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-font-size-sm",
       "--uf-font-weight",
       "--uf-font-weight-bold",

@@ -47,6 +47,17 @@
 .uf-table[data-scope] tbody tr[data-interactive] {
   cursor: pointer;
 }
+.uf-table[data-scope] tbody tr[data-interactive] > :is(th, td),
+.uf-table[data-scope][data-variant="tile"] tbody tr > :is(th, td) {
+  color: var(--uf-type-control-color);
+}
+.uf-table[data-scope] tbody tr[data-interactive]:is(:hover, [data-selected]) > :is(th, td),
+.uf-table[data-scope][data-variant="tile"] tbody tr:hover > :is(th, td) {
+  color: var(--uf-type-control-hover-color);
+}
+.uf-table[data-scope] tbody tr[data-active] > :is(th, td) {
+  color: var(--uf-type-control-active-color);
+}
 :where(.uf-table[data-scope]) > tbody > tr:where([data-interactive]):hover,
 :where(.uf-table[data-scope][data-variant="tile"]) > tbody > tr:hover {
   --uf-table-tint: var(--uf-color-hover-bg);
@@ -121,7 +132,9 @@
 }
 .uf-table[data-scope] [data-row-number] {
   inline-size: var(--uf-table-row-number-width);
-  font-size: var(--uf-font-size-xs);
+  font-size: var(--uf-type-small-size);
+  line-height: var(--uf-type-small-line-height);
+  font-weight: var(--uf-type-small-weight);
 }
 
 /* Cell content */
@@ -183,16 +196,30 @@
   padding: 0;
   border: none;
   background: none;
-  color: inherit;
+  color: var(--uf-type-control-color);
   cursor: pointer;
   font: inherit;
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
   text-align: inherit;
+}
+.uf-table__sort-button:hover {
+  color: var(--uf-type-control-hover-color);
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+.uf-table__sort-button :is(.uf-text[data-scope], .uf-text__content, .uf-icon) {
+  color: currentColor;
+}
+.uf-table th[aria-sort="ascending"] .uf-table__sort-button,
+.uf-table th[aria-sort="descending"] .uf-table__sort-button {
+  color: var(--uf-type-control-active-color);
 }
 .uf-table__sort-icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--uf-color-fg-muted);
+  color: currentColor;
 }
 
 /* Resize handle at the inline end of each header cell */

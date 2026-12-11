@@ -330,6 +330,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
                       icon="close"
                       iconOnly
                       fullWidth={false}
+                      membrane
                       variant="default"
                       className="uf-modal-closeButton"
                       aria-label={text.close}

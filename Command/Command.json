@@ -284,6 +284,7 @@
       "--uf-control-pad-text",
       "--uf-control-pad-icon",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-content-inset",
       "--uf-membrane",
       "--uf-font-size",

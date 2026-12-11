@@ -6,6 +6,15 @@
   flex-shrink: 0;
   vertical-align: middle;
   user-select: none;
+  color: var(--uf-type-icon-color);
+}
+/* Inside text the glyph is that text, including a heading or a muted run. */
+:where(.uf-text, .uf-text-body) .uf-icon {
+  color: currentColor;
+}
+/* Inside a control the glyph follows the control, including its variant and state. */
+:where(.uf-control, .uf-option) :is(.uf-icon, [data-part="icon"]) {
+  color: currentColor;
 }
 
 .uf-button [data-part="indicator"],
@@ -18,6 +27,4 @@
   width: var(--uf-selector-indicator-size);
   height: var(--uf-selector-indicator-size);
   margin-inline-start: var(--uf-selector-indicator-offset-inline-start, 0px);
-  opacity: 0.7;
-  transition: opacity var(--face-runtime-transition-duration-fast) var(--uf-motion-ease-out);
 }

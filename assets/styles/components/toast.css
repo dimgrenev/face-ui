@@ -63,12 +63,17 @@
   min-height: auto;
 }
 .uf-toast-title {
-  font-weight: var(--uf-font-weight-bold);
-  font-size: var(--uf-font-size);
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  font-size: var(--uf-type-heading-size);
+  line-height: var(--uf-type-heading-line-height);
+  color: var(--uf-type-heading-color);
   min-width: 0;
 }
 .uf-toast-description {
-  font-size: var(--uf-font-size-sm);
+  font-size: var(--uf-type-text-size);
+  line-height: var(--uf-type-text-line-height);
+  font-weight: var(--uf-type-text-weight);
   color: var(--uf-color-fg-muted);
   margin-top: 0;
 }

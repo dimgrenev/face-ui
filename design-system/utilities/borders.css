@@ -13,7 +13,7 @@
 .uf-rounded-md { border-radius: var(--uf-radius-md); }
 .uf-rounded-lg { border-radius: var(--uf-radius-lg); }
 .uf-rounded-xl { border-radius: var(--uf-radius-xl); }
-.uf-rounded-full { border-radius: var(--uf-radius-full); }
+.uf-rounded-full { --uf-pill: 1; border-radius: var(--uf-pill-radius, var(--uf-radius-full)); }
 
 /* ============================================
  * BORDER WIDTH

@@ -1,6 +1,10 @@
 import React, { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  Accordion,
+  Navigation,
+  Select,
+  Tabs,
   Avatar,
   Badge,
   Bar,
@@ -18,6 +22,10 @@ import {
 } from '../../../../index'
 
 const components = {
+  Accordion,
+  Navigation,
+  Select,
+  Tabs,
   Avatar,
   Badge,
   Bar,

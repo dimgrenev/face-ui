@@ -202,27 +202,10 @@ export function useField(options: FieldOptions): Field {
   }
 }
 
-/** The parts around the control, in reading order: label, control, description, error. */
-export function FieldLayout({
-  field,
-  children,
-}: {
-  field: Field
-  children?: ReactNode
-}) {
-  const { id, label, description, error } = field
-  const errorRef = useRef<HTMLSpanElement>(null)
-  const [announcement, setAnnouncement] = useState('')
-  // Commit an empty region before the next task restores the message. A passive
-  // effect can batch both writes under load, losing repeated announcements.
-  useIsomorphicLayoutEffect(() => {
-    setAnnouncement('')
-    if (error === undefined) return
-    const timer = setTimeout(() => {
-      setAnnouncement(errorRef.current?.textContent?.trim() ?? '')
-    }, 0)
-    return () => clearTimeout(timer)
-  }, [error, field.announcementKey])
+/** Shared label anatomy, also usable inside a composite control surface. */
+export function FieldLabel({ field }: { field: Field }) {
+  const { id, label } = field
+  if (label === undefined) return null
   const labelProps = {
     ...part('label'),
     id: field.labelId,
@@ -243,17 +226,36 @@ export function FieldLayout({
       )}
     </>
   )
-  // Spans, not divs: the parts stay phrasing content, valid inside any root.
+  return field.labelable ? <label {...labelProps} htmlFor={id}>{labelContent}</label>
+    : <span {...labelProps}>{labelContent}</span>
+}
+
+/** The parts around the control, in reading order: label, control, description, error. */
+export function FieldLayout({
+  field,
+  children,
+  renderLabel = true,
+}: {
+  field: Field
+  children?: ReactNode
+  renderLabel?: boolean
+}) {
+  const { id, description, error } = field
+  const errorRef = useRef<HTMLSpanElement>(null)
+  const [announcement, setAnnouncement] = useState('')
+  // Commit an empty region before the next task restores the message. A passive
+  // effect can batch both writes under load, losing repeated announcements.
+  useIsomorphicLayoutEffect(() => {
+    setAnnouncement('')
+    if (error === undefined) return
+    const timer = setTimeout(() => {
+      setAnnouncement(errorRef.current?.textContent?.trim() ?? '')
+    }, 0)
+    return () => clearTimeout(timer)
+  }, [error, field.announcementKey])
   return (
     <>
-      {label !== undefined &&
-        (field.labelable ? (
-          <label {...labelProps} htmlFor={id}>
-            {labelContent}
-          </label>
-        ) : (
-          <span {...labelProps}>{labelContent}</span>
-        ))}
+      {renderLabel && <FieldLabel field={field} />}
       {children}
       {description !== undefined && (
         <span

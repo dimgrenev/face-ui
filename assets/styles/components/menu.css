@@ -30,6 +30,10 @@
   display: inline-flex;
   flex-direction: column;
 }
+/* A submenu disclosure keeps pointing to the inline end while open. */
+.uf-menu[data-open-on="hover"] .uf-menu-trigger[data-selector-direction="side"] > [data-part="indicator"] {
+  transform: scaleX(var(--uf-button-inline-sign, 1));
+}
 .uf-menu-content[data-scope][data-surface="sheet"] {
   position: fixed;
   inset-inline: var(--uf-menu-sheet-inset);
@@ -120,17 +124,16 @@
   visibility: hidden;
 }
 .uf-menu-separator {
-  height: var(--uf-menu-separator-h);
-  background: var(--uf-color-border);
-  margin: 0;
+  --uf-separator-line-width: var(--uf-menu-separator-h);
 }
 .uf-menu-group-label {
-  --uf-text-size-font-size: var(--uf-font-size-xs);
-  --uf-text-font-weight: var(--uf-font-weight-bold);
+  --uf-text-size-font-size: var(--uf-type-small-size);
+  --uf-text-font-weight: var(--uf-type-small-weight);
   padding: var(--uf-spacing-1) var(--uf-control-pad-text);
-  font-size: var(--uf-font-size-xs);
+  font-size: var(--uf-type-small-size);
+  line-height: var(--uf-type-small-line-height);
   color: var(--uf-color-fg-muted);
-  font-weight: var(--uf-font-weight-bold);
+  font-weight: var(--uf-type-small-weight);
 }
 /* The surface mounts open, so its entrance starts from the closed look. */
 @starting-style {

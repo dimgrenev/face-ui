@@ -28,7 +28,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "10px"
+          "value": "12px"
         }
       ]
     },
@@ -38,7 +38,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "11px"
+          "value": "12px"
         }
       ]
     },
@@ -128,7 +128,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "400"
+          "value": "300"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "500"
+          "value": "400"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "600"
+          "value": "500"
         }
       ]
     },
@@ -159,6 +159,382 @@
         {
           "selector": ":root",
           "value": "600"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-small-size",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "12px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-small-line-height",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "16px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-small-weight",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "300"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-text-size",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "14px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-text-line-height",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "20px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-text-weight",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "300"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-text-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-type-rest)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-type-rest)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-code-size",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "14px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-code-line-height",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "20px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-code-weight",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "300"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-size",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "14px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-line-height",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "20px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-weight",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "300"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-weight-emphasis",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-type-quiet)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-type-quiet)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-hover-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-type-emphasis)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-type-emphasis)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-control-active-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-type-emphasis)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-type-emphasis)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-icon-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-type-text-color)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-type-text-color)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-icon-control-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-type-control-color)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-type-control-color)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-icon-control-hover-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-type-control-hover-color)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-type-control-hover-color)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-icon-control-active-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-type-control-active-color)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-type-control-active-color)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-heading-size",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "14px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-heading-line-height",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "20px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-heading-weight",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "600"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-heading-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-type-rest)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-type-rest)"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-prose-size",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "14px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-prose-line-height",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "22px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-type-prose-weight",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "300"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-16",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "16px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-20",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "20px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-22",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "22px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-24",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "24px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-26",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "26px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-32",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "32px"
         }
       ]
     },
@@ -327,8 +703,12 @@
       "name": "--uf-text-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
-          "value": "var(--uf-color-foreground)"
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-type-text-color)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-type-text-color)"
         }
       ]
     },
@@ -458,7 +838,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "var(--uf-font-weight-semibold)"
+          "value": "var(--uf-type-heading-weight)"
         }
       ]
     },
@@ -569,6 +949,26 @@
         {
           "selector": ":root",
           "value": "0"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-text-quiet-opacity",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "0.8"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-text-section-opacity",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "0.6"
         }
       ]
     }

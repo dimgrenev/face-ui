@@ -38,7 +38,7 @@
   background: var(--uf-color-black-0);
   border-radius: var(--uf-radius);
   cursor: pointer;
-  color: var(--uf-color-fg-muted);
+  color: var(--uf-type-control-color);
   box-shadow: none;
   outline: none;
   appearance: none;
@@ -47,13 +47,14 @@
 [data-scope="calendar"] [data-part="prevButton"]:hover,
 [data-scope="calendar"] [data-part="nextButton"]:hover {
   background: var(--uf-color-hover-bg);
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-hover-color);
 }
 
 /* Calendar title (month/year label) */
 [data-scope="calendar"] [data-part="title"] {
-  font-weight: var(--uf-font-weight-bold);
-  font-size: var(--uf-font-size);
+  font-size: var(--uf-type-text-size);
+  line-height: var(--uf-type-text-line-height);
+  font-weight: var(--uf-type-text-weight);
   text-align: center;
 }
 
@@ -85,9 +86,10 @@
   text-align: center;
   vertical-align: middle;
   height: var(--uf-calendar-weekday-height);
-  font-size: var(--uf-font-size-xs);
+  font-size: var(--uf-type-small-size);
+  line-height: var(--uf-type-small-line-height);
   color: var(--uf-color-fg-muted);
-  font-weight: var(--uf-font-weight-bold);
+  font-weight: var(--uf-type-small-weight);
   border: none;
   padding: 0;
   background: var(--uf-color-black-0);
@@ -122,9 +124,13 @@
   border: none;
   background: var(--uf-color-black-0);
   border-radius: var(--uf-radius);
-  font-size: var(--uf-font-size-sm);
+  font-size: var(--uf-type-control-size);
+  line-height: var(--uf-type-control-line-height);
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
+  transition: var(--uf-type-weight-transition);
   cursor: pointer;
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-color);
   margin: 0;
   box-shadow: none;
   outline: none;
@@ -134,9 +140,11 @@
 [data-scope="calendar"] td > .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > [data-part="day"]:not([disabled]):not([data-disabled]):not([aria-disabled="true"]),
 [data-scope="calendar"] td > .uf-membrane[data-membrane-disabled] > .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > [data-part="day"]:not([disabled]):not([data-disabled]):not([aria-disabled="true"]) {
   background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-hover-color);
 }
 [data-scope="calendar"] [data-part="day"][data-today] {
-  font-weight: var(--uf-font-weight-bold);
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
 }
 [data-scope="calendar"] [data-part="day"][data-selected] {
   background: var(--uf-color-fg);
@@ -144,13 +152,14 @@
 }
 [data-scope="calendar"] [data-part="day"][data-range-between] {
   background: var(--uf-color-hover-bg);
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-color);
 }
 [data-scope="calendar"] [data-part="day"][data-range-start],
 [data-scope="calendar"] [data-part="day"][data-range-end] {
   background: var(--uf-color-active-bg);
   color: var(--uf-color-active-text);
-  font-weight: var(--uf-font-weight-bold);
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
 }
 [data-scope="calendar"] [data-part="day"][data-outside] {
   color: var(--uf-color-fg-muted);

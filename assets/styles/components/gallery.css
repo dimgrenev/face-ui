@@ -62,13 +62,14 @@
   background: var(--uf-color-black-0);
   border: none;
   margin: 0;
-  color: var(--uf-color-foreground);
+  color: var(--uf-type-control-color);
   box-shadow: none;
   transition: none;
 }
 
 .uf-gallery-icon-button[data-scope="button"][data-icon-only]:hover {
   background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-hover-color);
 }
 
 .uf-gallery-grid {

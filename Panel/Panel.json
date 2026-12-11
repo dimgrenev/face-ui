@@ -339,7 +339,8 @@
       "--uf-color-hover-bg",
       "--uf-color-active-bg",
       "--uf-duration-enter",
-      "--uf-ease-enter"
+      "--uf-ease-enter",
+      "--uf-icon-label-gap"
     ],
     "notes": [
       "width and collapsedWidth size the inline panel; the compact sheet is a Modal at the start edge."

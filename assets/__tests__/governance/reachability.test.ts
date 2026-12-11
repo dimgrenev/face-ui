@@ -91,7 +91,9 @@ const { tokens, prefixes } = sourceTokens()
  * Classes consumers put on their own elements (public CSS API): the density
  * containers and the opt-in animation ancestor of `animations.css`.
  */
-const CONSUMER_CLASSES = new Set(['uf-compact', 'uf-large', 'uf-animated'])
+const CONSUMER_CLASSES = new Set(['uf-compact', 'uf-large', 'uf-animated',
+  // Public product-surface and full-radius utilities, documented in docs.md (Pill geometry).
+  'uf-pill', 'uf-rounded-full'])
 const isUsed = (name: string) =>
   CONSUMER_CLASSES.has(name) || tokens.has(name) || prefixes.some((prefix) => name.startsWith(prefix))
 

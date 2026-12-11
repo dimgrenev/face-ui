@@ -2,6 +2,8 @@ import { forwardRef, useCallback, useRef, type HTMLAttributes } from 'react'
 import { cn } from '../../utils'
 import { acquireFocusModality } from '../../runtime/focus-modality'
 import { useComposedRefs } from './use-composed-refs'
+import { observePillGeometry } from './pill/pill-geometry'
+import { useIsomorphicLayoutEffect } from './use-isomorphic-layout-effect'
 
 interface MembraneProps extends HTMLAttributes<HTMLElement> {
   as?: 'span' | 'div'
@@ -46,7 +48,11 @@ export const Membrane = forwardRef<HTMLElement, MembraneProps>(
         ? acquireFocusModality(node.ownerDocument)
         : null
     }, [])
-    const membraneRef = useComposedRefs(modalityRef, ref)
+    const wrapperRef = useRef<HTMLElement | null>(null)
+    const membraneRef = useComposedRefs(modalityRef, wrapperRef, ref)
+    useIsomorphicLayoutEffect(() => {
+      if (wrapperRef.current) return observePillGeometry(wrapperRef.current)
+    })
     const resolveTarget = (wrapper: HTMLElement): HTMLElement | null => {
       if (!enabled || !interactive) return null
       let node = target

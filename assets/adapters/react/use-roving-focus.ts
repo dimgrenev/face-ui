@@ -62,10 +62,19 @@ export interface RovingFocus {
 function reveal(container: HTMLElement, node: HTMLElement) {
   const box = node.getBoundingClientRect()
   const view = container.getBoundingClientRect()
-  const left = view.left + container.clientLeft
-  const top = view.top + container.clientTop
-  const right = left + container.clientWidth
-  const bottom = top + container.clientHeight
+  const style = container.ownerDocument.defaultView!.getComputedStyle(container)
+  const inset = (value: string, extent: number) => {
+    const n = parseFloat(value) || 0
+    return value.endsWith('%') ? n * extent / 100 : n
+  }
+  // Match native scroll-into-view's scroll-padding contract without moving
+  // ancestors. The viewport owns its visible safe area, including membranes.
+  const originX = view.left + container.clientLeft
+  const originY = view.top + container.clientTop
+  const left = originX + inset(style.scrollPaddingLeft, container.clientWidth)
+  const top = originY + inset(style.scrollPaddingTop, container.clientHeight)
+  const right = originX + container.clientWidth - inset(style.scrollPaddingRight, container.clientWidth)
+  const bottom = originY + container.clientHeight - inset(style.scrollPaddingBottom, container.clientHeight)
   const x =
     box.left < left
       ? box.left - left
@@ -78,7 +87,10 @@ function reveal(container: HTMLElement, node: HTMLElement) {
       : box.bottom > bottom
         ? box.bottom - bottom
         : 0
-  if (x || y) container.scrollBy({ left: x, top: y, behavior: 'instant' })
+  // Some engines quantize scroll offsets toward zero. Round outward so a
+  // fractional remainder cannot leave the focused control outside the safe area.
+  const outward = (value: number) => value < 0 ? Math.floor(value) : Math.ceil(value)
+  if (x || y) container.scrollBy({ left: outward(x), top: outward(y), behavior: 'instant' })
 }
 
 /**

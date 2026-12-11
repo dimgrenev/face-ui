@@ -288,7 +288,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "500"
+          "value": "300"
         }
       ]
     }

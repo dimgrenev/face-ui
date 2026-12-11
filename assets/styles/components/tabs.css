@@ -16,10 +16,13 @@
   display: flex;
   align-items: stretch;
   min-inline-size: 0;
-  max-inline-size: 100%;
+  max-inline-size: calc(100% + 2 * var(--uf-pill-text-outset));
+  padding-inline: var(--uf-pill-text-outset);
+  margin-inline: calc(-1 * var(--uf-pill-text-outset));
   overflow: auto;
   overscroll-behavior: contain;
   scroll-behavior: auto;
+  scroll-padding-inline: var(--uf-membrane);
 }
 .uf-tabs[data-variant][data-wrap] > .uf-tabs-header {
   flex-wrap: wrap;
@@ -31,28 +34,26 @@
   flex: 0 0 auto;
   min-inline-size: 0;
   max-inline-size: 100%;
-  border-block-end: var(--uf-border-width-base) solid transparent;
-}
-.uf-tabs[data-variant] > .uf-tabs-header > .uf-tabs-tabSlot > .uf-membrane {
-  min-inline-size: 0;
-  max-inline-size: 100%;
 }
 .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab {
   display: inline-flex;
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   min-inline-size: 24px;
   min-block-size: max(24px, var(--uf-control-height));
-  max-inline-size: 100%;
+  max-inline-size: calc(100% + var(--uf-pill-extra-start, 0px) + var(--uf-pill-extra-end, 0px));
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
+  padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-control-pad-text)) + var(--uf-pill-extra-start, 0px));
+  padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-control-pad-text)) + var(--uf-pill-extra-end, 0px));
   border: 0;
-  border-radius: var(--uf-radius-full);
+  --uf-pill: 1;
+  border-radius: var(--uf-pill-radius, var(--uf-radius-full));
   font: inherit;
   white-space: nowrap;
   background: transparent;
-  color: var(--uf-color-fg-muted);
+  color: var(--uf-type-icon-control-color);
 }
 :where(:root:not([data-uf-focus-modality="pointer"])) .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab:focus-visible {
   outline: var(--uf-border-width-base) solid var(--uf-color-ring);
@@ -61,7 +62,13 @@
 .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab:not(:disabled):hover,
 .uf-tabs[data-variant="pill"] > .uf-tabs-header .uf-tabs-tab[aria-selected="true"] {
   background: var(--uf-color-hover-bg);
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-hover-color);
+}
+.uf-tabs[data-variant="pill"] > .uf-tabs-header .uf-tabs-tab[aria-selected="true"] {
+  color: var(--uf-type-control-active-color);
+}
+.uf-tabs[data-variant][data-border] > .uf-tabs-header .uf-tabs-tab {
+  box-shadow: inset 0 0 0 var(--uf-dropdown-surface-border-width) var(--uf-dropdown-surface-border);
 }
 .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tabLabel {
   min-inline-size: 0;
@@ -77,12 +84,6 @@
 .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tabIcon svg {
   inline-size: var(--uf-icon-size-sm);
   block-size: var(--uf-icon-size-sm);
-}
-.uf-tabs[data-variant="underline"] > .uf-tabs-header > .uf-tabs-tabSlot[data-state="active"] {
-  border-block-end-color: var(--uf-color-fg);
-}
-.uf-tabs[data-variant="underline"] > .uf-tabs-header .uf-tabs-tab[aria-selected="true"] {
-  color: var(--uf-color-fg);
 }
 .uf-tabs[data-variant] > .uf-tabs-actions {
   display: flex;
@@ -109,13 +110,6 @@
   grid-row: 1;
   flex-direction: column;
 }
-.uf-tabs[data-variant][data-orientation="vertical"] > .uf-tabs-header > .uf-tabs-tabSlot {
-  border-block-end: 0;
-  border-inline-end: var(--uf-border-width-base) solid transparent;
-}
-.uf-tabs[data-variant="underline"][data-orientation="vertical"] > .uf-tabs-header > .uf-tabs-tabSlot[data-state="active"] {
-  border-inline-end-color: var(--uf-color-fg);
-}
 .uf-tabs[data-variant][data-orientation="vertical"] > .uf-tabs-content {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -124,19 +118,11 @@
   grid-column: 1;
   grid-row: 2;
 }
-/* Forced colors turn every transparent slot border into CanvasText and drop the
-   author selection surface; the selected tab takes the system selection pair
-   in both variants and only the underline indicator keeps a visible border.
-   The selected tab opts out of adjustment so no Canvas text backplate hides
-   HighlightText. [data-orientation] matches the vertical rules' specificity,
-   so these later rules win in both orientations. */
+/* Forced colors drop the author selection surface; the selected tab takes the
+   system selection pair. It opts out of adjustment so no Canvas text backplate
+   hides HighlightText. [data-orientation] matches the vertical rules' specificity,
+   so this later rule wins in both orientations. */
 @media (forced-colors: active) {
-  .uf-tabs[data-variant][data-orientation] > .uf-tabs-header > .uf-tabs-tabSlot {
-    border-color: Canvas;
-  }
-  .uf-tabs[data-variant="underline"][data-orientation] > .uf-tabs-header > .uf-tabs-tabSlot[data-state="active"] {
-    border-color: Highlight;
-  }
   .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab[aria-selected="true"] {
     forced-color-adjust: none;
     background: Highlight;

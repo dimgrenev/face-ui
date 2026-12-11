@@ -14,8 +14,9 @@
   overflow: hidden;
   background: var(--uf-color-hover-bg);
   color: var(--uf-color-fg-muted);
-  font-weight: var(--uf-font-weight-bold);
-  font-size: var(--uf-font-size-sm);
+  font-weight: var(--uf-type-small-weight);
+  font-size: var(--uf-type-small-size);
+  line-height: var(--uf-type-small-line-height);
   flex-shrink: 0;
 }
 [data-scope="avatar"] [data-part="image"] {
@@ -31,7 +32,7 @@
   justify-content: center;
   border-radius: inherit;
   overflow: hidden;
-  line-height: 1;
+  line-height: var(--uf-type-small-line-height);
 }
 .uf-avatar__content {
   display: inline-flex;

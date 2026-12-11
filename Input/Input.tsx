@@ -287,6 +287,7 @@ export const Input = forwardRef<InputControl, InputProps>(
         {...field.rootProps}
         data-scope="input"
         data-part="root"
+        data-uf-outset-cell=""
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
         data-icon-position={hasIcon ? iconPosition : undefined}

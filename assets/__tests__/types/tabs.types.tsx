@@ -2,7 +2,7 @@ import { Tabs as AuditedTabs, type TabItem as AuditedTabItem } from '../../../Ta
 
 // Tabs: internal panels and external ownership are distinct contracts.
 const readonlyTabs: readonly AuditedTabItem[] = [{ value: '', label: 'Empty', content: <input /> }]
-;<AuditedTabs items={readonlyTabs} variant="underline" aria-label="Editor" actions={<button>New</button>} />
+;<AuditedTabs items={readonlyTabs} border aria-label="Editor" actions={<button>New</button>} />
 ;<AuditedTabs renderPanels={false} items={[{value:'a',label:'A',panelId:'external'}]} />
 // @ts-expect-error External panels require an explicit existing ID.
 ;<AuditedTabs renderPanels={false} items={[{value:'a',label:'A'}]} />

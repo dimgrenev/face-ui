@@ -110,6 +110,46 @@ const ALLOWED: Record<string, { reason: string; selectors: RegExp }> = {
  */
 const DIRECTION = /^:where\(\[dir="(ltr|rtl)"\]\)$/
 
+/** Shared role styling owns ink and weight, never a component's layout. */
+const CONTROL_TYPOGRAPHY_CLASSES = new Set([
+  'uf-select', 'uf-select-trigger', 'uf-select__value--placeholder',
+  'uf-date__trigger', 'uf-command__trigger', 'uf-command__triggerLabel--placeholder',
+  'uf-switcher', 'uf-breadcrumb-label', 'uf-text', 'uf-text__content', 'uf-icon', 'uf-button__label',
+])
+function ownsSharedSemanticRule(file: string, selector: string, body: string): boolean {
+  const declarations = stripComments(body).split(';').map(value => value.trim()).filter(Boolean)
+  if (file === 'membrane.css') {
+    const direction = /^:where\(\[data-uf-outset-after="(start|end)"\]\)$/.exec(selector)?.[1]
+    return Boolean(direction && declarations.length === 1
+      && declarations[0] === `margin-inline-${direction}: var(--uf-outset-gap-after)`)
+  }
+  if (file !== 'interaction.css') return false
+  const classes = [...selector.matchAll(/\.([\w-]+)/g)].map(match => match[1])
+  const roles = [...selector.matchAll(/\[data-scope="([\w-]+)"\]/g)].map(match => match[1])
+  const control = /uf-(select|date__trigger|command__trigger|switcher|breadcrumb-label)|\[data-scope="accordion"\]|^:is\( button, a\[href\], summary, \[role="button"\]/.test(selector)
+  if (!control || classes.some(name => !CONTROL_TYPOGRAPHY_CLASSES.has(name))
+    || roles.some(name => !['select', 'accordion', 'switcher'].includes(name))) return false
+  return declarations.length > 0 && declarations.every(value => (
+    /^(?:font-weight: var\(--uf-type-control-weight(?:-emphasis)?\)|font-variation-settings: "wght" var\(--uf-type-control-weight(?:-emphasis)?\)|color: (?:currentColor|var\(--uf-color-fg-muted\)))$/.test(value)
+  ))
+}
+
+describe('shared semantic CSS ownership', () => {
+  it('allows control typography without granting arbitrary component styles', () => {
+    const selector = '.uf-breadcrumb-label :is(.uf-text[data-scope], .uf-text__content, .uf-icon)'
+    expect(ownsSharedSemanticRule('interaction.css', selector, 'color: currentColor; font-weight: var(--uf-type-control-weight);')).toBe(true)
+    expect(ownsSharedSemanticRule('interaction.css', selector, 'display: grid;')).toBe(false)
+    expect(ownsSharedSemanticRule('interaction.css', selector, 'color: red;')).toBe(false)
+    expect(ownsSharedSemanticRule('interaction.css', selector + ' .foreign', 'color: currentColor;')).toBe(false)
+  })
+  it('limits pair clearance to the membrane-owned logical side and token', () => {
+    const selector = ':where([data-uf-outset-after="end"])'
+    expect(ownsSharedSemanticRule('membrane.css', selector, 'margin-inline-end: var(--uf-outset-gap-after);')).toBe(true)
+    expect(ownsSharedSemanticRule('membrane.css', selector, 'margin-inline-start: var(--uf-outset-gap-after);')).toBe(false)
+    expect(ownsSharedSemanticRule('membrane.css', selector, 'margin-inline-end: 4px;')).toBe(false)
+  })
+})
+
 describe('components/<x>.css owns what it styles', () => {
   const splitSelectors = (list: string) => {
     const out: string[] = []
@@ -167,6 +207,7 @@ describe('components/<x>.css owns what it styles', () => {
         ([selector, body]) => {
           if (owners.some((owner) => selector.includes(owner))) return false
           if (allowed?.selectors.test(selector)) return false
+          if (ownsSharedSemanticRule(file, selector, body)) return false
           // A direction boundary is owned when it only sets the owner's tokens.
           if (DIRECTION.test(selector))
             return !body

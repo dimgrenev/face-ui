@@ -85,6 +85,8 @@ export interface SelectTriggerProps extends Omit<
   unavailable?: boolean
   /** A square trigger without a chevron; name it with aria-label. */
   iconOnly?: boolean
+  /** Leading icon. The start edge uses the icon inset, the same as a button. */
+  icon?: ReactNode
   /** Expands the value area so the chevron sits at the inline end. */
   stretchText?: boolean
   /** Fills the available inline width. */
@@ -140,6 +142,8 @@ interface SelectBaseProps
   'aria-labelledby'?: string
   /** A square trigger without a chevron; name it with `aria-label`. */
   iconOnly?: boolean
+  /** Leading icon in the trigger. The start edge uses the icon inset. */
+  icon?: ReactNode
   /** Fills the available inline width. */
   fullWidth?: boolean
   /** Expands the value area so the chevron sits at the inline end. */
@@ -152,6 +156,8 @@ interface SelectBaseProps
   onOpenChange?: (details: { open: boolean }) => void
   /** Where the list opens: auto is a popover, or a bottom sheet below 900px; side opens beside the trigger on hover or click. */
   surface?: SelectSurface
+  /** Horizontal attachment of a popover to the trigger. `end` hangs the list from the trigger's inline end. */
+  align?: 'start' | 'end'
   /** Strings Select renders itself: `close` names the sheet's close button. */
   labels?: Partial<SelectLabels>
   /** Minimum popover width: a number or numeric string is pixels, or pass a CSS length; capped by the viewport. Side and sheet surfaces ignore it. */
@@ -251,6 +257,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     unavailable = false,
     disabled = false,
     iconOnly = false,
+    icon,
     stretchText = false,
     fullWidth = true,
     membrane = true,
@@ -281,6 +288,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
           data-placeholder={isPlaceholder || undefined}
           data-stretch-text={stretchText || undefined}
           data-icon-only={iconOnly || undefined}
+          data-icon-start={hasSlotContent(icon) ? '' : undefined}
           data-full-width={fullWidth || undefined}
           data-autofocus={rest.autoFocus ? '' : undefined}
           className={cn('uf-select-trigger', className)}
@@ -293,6 +301,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
               valueClassName,
             )}
           >
+            {hasSlotContent(icon) ? <span className="uf-select__icon" aria-hidden="true">{icon}</span> : null}
             {renderLabel(children)}
           </span>
           {!iconOnly && (
@@ -338,12 +347,14 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       error,
       labelPosition,
       iconOnly = false,
+      icon,
       fullWidth = true,
       stretchText = false,
       open,
       defaultOpen = false,
       onOpenChange,
       surface = 'auto',
+      align = 'start',
       labels,
       contentMinWidth,
       membrane = true,
@@ -538,7 +549,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       triggerRef: triggerElRef,
       contentRef,
       side: 'bottom',
-      align: 'start',
+      align,
       sideOffset: 4,
       matchTriggerWidth: true,
     })
@@ -647,6 +658,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         isPlaceholder={isPlaceholder}
         unavailable={!available}
         iconOnly={iconOnly}
+        icon={icon}
         stretchText={stretchText}
         membrane={membrane}
         fullWidth
@@ -789,6 +801,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         {...part('root')}
         {...field.rootProps}
         className={cn('uf-field uf-select', className)}
+        data-uf-outset-cell=""
         style={style}
         dir={dir}
         lang={lang}

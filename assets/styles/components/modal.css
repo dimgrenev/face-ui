@@ -92,6 +92,15 @@
   align-items: flex-end;
   justify-content: center;
 }
+:where(.uf-modal[data-scope].uf-card) {
+  --uf-surface-pad-block: var(--uf-modal-pad);
+  --uf-surface-pad-inline: var(--uf-modal-pad);
+}
+.uf-modal[data-scope].uf-card {
+  --uf-card-border: var(--uf-dropdown-surface-border);
+  --uf-card-border-width: var(--uf-dropdown-surface-border-width);
+  --uf-card-pad: var(--uf-modal-pad);
+}
 .uf-modal[data-scope] {
   --uf-modal-max-w: 52.5rem;
   --uf-modal-viewport-gap: var(--uf-spacing-12);

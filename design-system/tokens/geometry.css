@@ -11,4 +11,6 @@
   --uf-icon-size-sm: 20px;
   --uf-icon-size-md: 20px;
   --uf-icon-size-lg: 20px;
+  --uf-icon-label-gap: var(--uf-spacing-2);
+  --uf-separator-inset-inline: 0px;
 }

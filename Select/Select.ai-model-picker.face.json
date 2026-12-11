@@ -49,6 +49,9 @@
       "iconOnly": {
         "$ref": "props.iconOnly"
       },
+      "icon": {
+        "$ref": "props.icon"
+      },
       "fullWidth": {
         "$ref": "props.fullWidth"
       },
@@ -63,6 +66,9 @@
       },
       "surface": {
         "$ref": "props.surface"
+      },
+      "align": {
+        "$ref": "props.align"
       },
       "labels": {
         "$ref": "props.labels"
@@ -204,6 +210,12 @@
       "defaultValue": false
     },
     {
+      "name": "icon",
+      "type": "any",
+      "required": false,
+      "description": "Leading icon in the trigger. The start edge uses the icon inset."
+    },
+    {
       "name": "fullWidth",
       "type": "boolean",
       "required": false,
@@ -242,6 +254,17 @@
         "side"
       ],
       "defaultValue": "auto"
+    },
+    {
+      "name": "align",
+      "type": "select",
+      "required": false,
+      "description": "Horizontal attachment of a popover to the trigger. `end` hangs the list from the trigger's inline end.",
+      "options": [
+        "start",
+        "end"
+      ],
+      "defaultValue": "start"
     },
     {
       "name": "labels",

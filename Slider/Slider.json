@@ -32,7 +32,7 @@
     "labelPosition": {
       "type": "enum",
       "required": false,
-      "description": "Label above the control, or at its inline start (stacks when narrow). Defaults to top.",
+      "description": "Shared field compatibility; Slider labels remain inside the control for either value.",
       "options": [
         "top",
         "start"
@@ -91,7 +91,7 @@
     "showValue": {
       "type": "boolean",
       "required": false,
-      "description": "Shows each primary value inside its thumb.",
+      "description": "Shows the formatted value at the inline end of the control. Defaults to true.",
       "default": false
     },
     "crop": {

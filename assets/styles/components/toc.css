@@ -34,11 +34,16 @@
   font-family: var(--uf-font-family-base);
   font-size: var(--uf-control-font-size);
   line-height: var(--uf-control-line-height);
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-color);
   padding-inline-start: calc(var(--uf-control-pad-text) + var(--uf-toc-depth, 0) * var(--uf-option-indent));
+}
+.uf-toc .uf-toc-link[data-scope]:hover {
+  background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-hover-color);
 }
 .uf-toc .uf-toc-link[data-scope][aria-current] {
   background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-active-color);
 }
 /* Long headings wrap instead of hiding behind an ellipsis. */
 .uf-toc-label {

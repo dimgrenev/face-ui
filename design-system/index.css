@@ -1,22 +1,20 @@
 /**
- * Userface Design System - Main Entry Point
+ * Face UI design system entry.
  *
- * Импортирует все части дизайн-системы:
- * 1. Tokens (токены)
- * 2. Themes (значения тем)
- * 3. Utilities (утилитарные классы)
+ * 1. Primitive and theme and semantic tokens.
+ * 2. Default theme geometry.
+ * 3. Utility classes, the component layer for shared text and controls.
  *
- * Использование:
- * @import 'userface/uf/design-system/index.css';
+ * Product packages add their own semantic roles. They do not restate these.
  */
 
-/* Tokens */
+/* Primitive, theme, semantic */
 @import './tokens/index.css';
 
-/* Themes (default values for all geometry/typography) */
+/* Default theme geometry and type roles */
 @import './themes/index.css';
 
-/* Utility Classes */
+/* Component classes */
 @import './utilities/spacing.css';
 @import './utilities/borders.css';
 @import './utilities/interactive.css';

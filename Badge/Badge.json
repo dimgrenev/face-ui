@@ -105,6 +105,7 @@
       "--uf-badge-border"
     ],
     "semanticFallbacks": [
+      "--uf-icon-label-gap",
       "--uf-membrane",
       "--uf-control-pad-icon",
       "--uf-control-line-height",

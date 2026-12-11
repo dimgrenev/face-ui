@@ -25,6 +25,9 @@
       "variant": {
         "$ref": "props.variant"
       },
+      "border": {
+        "$ref": "props.border"
+      },
       "wrap": {
         "$ref": "props.wrap"
       },
@@ -130,12 +133,18 @@
       "name": "variant",
       "type": "select",
       "required": false,
-      "description": "Pill background or an underline that follows the selected tab's geometry.",
+      "description": "Selected tab uses the pill background.",
       "options": [
-        "pill",
-        "underline"
+        "pill"
       ],
       "defaultValue": "pill"
+    },
+    {
+      "name": "border",
+      "type": "boolean",
+      "required": false,
+      "description": "Draws the dropdown surface stroke around each tab.",
+      "defaultValue": false
     },
     {
       "name": "wrap",

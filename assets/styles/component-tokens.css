@@ -6,6 +6,9 @@
  */
 
 :root {
+  /* Single-line capsule projection; membrane reservation remains independent. */
+  --uf-pill-text-outset: 2px;
+  --uf-pill-multiline-radius: var(--uf-radius);
   /* Compatibility aliases retained for existing consumers. */
   --uf-spacing-xs: var(--uf-spacing-1);
   --uf-spacing-sm: var(--uf-spacing-2);
@@ -48,6 +51,8 @@
   --uf-range-track-height: var(--uf-membrane);
   --uf-range-circle-size: var(--uf-control-height);
   --uf-rating-gap: 4px;
+  --uf-slider-surface-bg: var(--uf-color-hover-bg);
+  --uf-slider-fill-bg: var(--uf-color-slider-fill);
   --uf-slider-line-size: 4px;
   --uf-slider-track-hit-size: 20px;
   --uf-slider-thumb-size: 16px;
@@ -95,7 +100,7 @@
   --uf-command-dialog-enter-y: 8px;
   --uf-command-dialog-viewport-gap: var(--uf-spacing-4);
   --uf-command-dialog-list-viewport-gap: var(--uf-spacing-3);
-  --uf-modal-pad: var(--uf-spacing-4);
+  --uf-modal-pad: var(--uf-sidebar-inset);
   --uf-modal-max-w: 520px;
   --uf-modal-enter-y: 10px;
   --uf-modal-viewport-gap: var(--uf-spacing-4);
@@ -161,11 +166,11 @@
   --uf-markdown-blockquote-border-width: var(--uf-border-width-thick);
   --uf-markdown-checkbox-size: 16px;
   --uf-markdown-underline-offset: 2px;
-  --uf-markdown-h1-size: 2em;
-  --uf-markdown-h2-size: 1.5em;
-  --uf-markdown-h3-size: 1.25em;
-  --uf-markdown-h4-size: 1.1em;
-  --uf-markdown-h5-size: 1em;
+  --uf-markdown-h1-size: var(--uf-font-size-3xl);
+  --uf-markdown-h2-size: var(--uf-font-size-2xl);
+  --uf-markdown-h3-size: var(--uf-font-size-xl);
+  --uf-markdown-h4-size: var(--uf-font-size-lg);
+  --uf-markdown-h5-size: var(--uf-font-size-md);
 
   /* ---------------------------------------------------------------
    * Extended motion
@@ -185,6 +190,10 @@
   --uf-motion-ease-in-out: ease-in-out;
   --uf-motion-ease-linear: linear;
   --uf-motion-ease-emphasized: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Weight axis: fast attack, long settle. 180ms is short enough for hover and long enough to read the tail. */
+  --uf-motion-duration-weight: 180ms;
+  --uf-motion-ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --uf-type-weight-transition: font-weight var(--uf-motion-duration-weight) var(--uf-motion-ease-decelerate), font-variation-settings var(--uf-motion-duration-weight) var(--uf-motion-ease-decelerate);
   --uf-ease-standard: var(--uf-motion-ease-standard);
   --uf-duration-enter: 300ms;
   --uf-duration-exit: 200ms;
@@ -199,6 +208,7 @@
     --uf-motion-duration-control: var(--uf-motion-duration-reduced);
     --uf-motion-duration-medium: var(--uf-motion-duration-reduced);
     --uf-motion-duration-emphasis: var(--uf-motion-duration-reduced);
+    --uf-motion-duration-weight: var(--uf-motion-duration-reduced);
     --uf-motion-duration-spin: var(--uf-motion-duration-reduced);
     --uf-motion-duration-loading: var(--uf-motion-duration-reduced);
     --uf-motion-duration-skeleton: var(--uf-motion-duration-reduced);
@@ -213,9 +223,9 @@
  * --------------------------------------------------------------- */
 .uf-compact {
   --uf-control-height: 28px;
-  --uf-control-font-size: 13px;
-  --uf-control-line-height: 18px;
-  --uf-control-pad-y: 5px;
+  --uf-control-font-size: var(--uf-type-control-size);
+  --uf-control-line-height: var(--uf-type-control-line-height);
+  --uf-control-pad-y: 4px;
   --uf-control-pad-text: 10px;
   --uf-control-pad-icon: 5px;
   --uf-control-gap: 8px;
@@ -224,9 +234,9 @@
 
 .uf-large {
   --uf-control-height: 40px;
-  --uf-control-font-size: 16px;
-  --uf-control-line-height: 24px;
-  --uf-control-pad-y: 8px;
+  --uf-control-font-size: var(--uf-type-control-size);
+  --uf-control-line-height: var(--uf-type-control-line-height);
+  --uf-control-pad-y: 10px;
   --uf-control-pad-text: 16px;
   --uf-control-pad-icon: 8px;
   --uf-control-gap: 12px;
@@ -237,7 +247,7 @@
 :root,
 [data-theme='light'],
 [data-theme='dark'] {
-  --uf-tile-fg: var(--uf-color-fg);
+  --uf-tile-fg: var(--uf-type-control-color);
   --uf-tile-hover-bg: var(--uf-color-hover-bg);
   --uf-card-bg: var(--uf-overlay-surface-bg);
   --uf-card-background: linear-gradient(var(--uf-card-bg), var(--uf-card-bg)), var(--uf-overlay-surface-underlay-bg);

@@ -23,11 +23,11 @@ const point = (page: Page, ratio: number, vertical = false, rtl = false) =>
       const rect = node.getBoundingClientRect()
       return {
         x: vertical
-          ? rect.left
+          ? rect.left + rect.width / 2
           : rtl
             ? rect.right - rect.width * ratio
             : rect.left + rect.width * ratio,
-        y: vertical ? rect.bottom - rect.height * ratio : rect.top,
+        y: vertical ? rect.bottom - rect.height * ratio : rect.top + rect.height / 2,
       }
     },
     { ratio, vertical, rtl },
@@ -78,23 +78,12 @@ for (const orientation of ['horizontal', 'vertical'] as const)
             )
           expect(overlap).toBe(0)
         }
-        const markers = page.locator('.uf-slider__marker')
-        for (const [index, ratio] of [0.6, 0.8].entries()) {
-          const vertical = orientation === 'vertical',
-            rtl = direction === 'rtl'
-          const p = await point(page, ratio, vertical, rtl)
-          const box = (await markers.nth(index).boundingBox())!
-          const edge = vertical
-            ? index === 0
-              ? box.y
-              : box.y + box.height
-            : (index === 0) === rtl
-              ? box.x
-              : box.x + box.width
-          expect(Math.abs(edge - (vertical ? p.y : p.x))).toBeLessThanOrEqual(
-            1.1,
-          )
-        }
+        expect(await page.locator('.uf-slider__dot, .uf-slider__marker').count()).toBe(0)
+        const fill = (await page.locator('.uf-slider__selection').boundingBox())!
+        const low = await point(page, 0.6, orientation === 'vertical', direction === 'rtl')
+        const high = await point(page, 0.8, orientation === 'vertical', direction === 'rtl')
+        expect(orientation === 'vertical' ? fill.height : fill.width).toBeCloseTo(
+          orientation === 'vertical' ? low.y-high.y : Math.abs(high.x-low.x), 0)
         const rail = page.locator('[data-slider-crop-track]')
         const railBox = (await rail.boundingBox())!
         await rail.click({
@@ -275,25 +264,17 @@ test('an array value commits arrays; a press that moves nothing commits nothing'
   expect(await events(page)).toEqual([[0], [100]])
   expect(await events(page, 'sliderCommits')).toEqual([[0], [100]])
 })
-test('value text and track geometry update in the same layout commit', { tag: ['@layout'] }, async ({
-  page,
-}) => {
-  const sizes = await page.evaluate(() => {
+test('value text and fill update in the same layout commit without measuring a thumb', { tag: ['@layout'] }, async ({ page }) => {
+  const result = await page.evaluate(() => {
     const api = (window as unknown as Hooks).renderSlider
     api({ showValue: true, value: 100 }, { fresh: true })
     api({ showValue: true, value: 0 })
     const root = (window as any).sliderRoot as HTMLElement
-    const control = root.querySelector(
-      '[data-part="thumb"] .uf-slider__control',
-    )!
-    return {
-      rendered: Number.parseFloat(
-        root.style.getPropertyValue('--uf-slider-thumb-inline'),
-      ),
-      actual: control.parentElement!.getBoundingClientRect().width,
-    }
+    return { text:root.querySelector('.uf-slider__number')?.textContent,
+      end:root.querySelector<HTMLElement>('[data-part="track"]')!.style.getPropertyValue('--uf-slider-end'),
+      measured:root.style.getPropertyValue('--uf-slider-thumb-inline') }
   })
-  expect(sizes.rendered).toBeCloseTo(sizes.actual, 5)
+  expect(result).toEqual({text:'0',end:'0',measured:''})
 })
 test('native form names, crop keys, reset and external ownership', { tag: ['@native'] }, async ({
   page,
@@ -354,7 +335,7 @@ test('event cancellation at root and capture prevents keyboard/pointer proposals
   await click(page, 0.9)
   expect(await values(page)).toEqual([40])
 })
-test('grab offset does not jump and pointer cancel never commits', { tag: ['@pointer', '@layout'] }, async ({
+test('pill presses use their position and pointer cancel never commits', { tag: ['@pointer', '@layout'] }, async ({
   page,
 }) => {
   await render(page, { defaultValue: 40, showValue: true })
@@ -362,7 +343,7 @@ test('grab offset does not jump and pointer cancel never commits', { tag: ['@poi
     box = (await input.boundingBox())!
   await page.mouse.move(box.x + box.width - 3, box.y + box.height / 2)
   await page.mouse.down()
-  await expect(input).toHaveValue('40')
+  expect((await values(page))[0]).toBeGreaterThan(40)
   await page.mouse.move(box.x + box.width + 40, box.y + box.height / 2)
   expect((await values(page))[0]).toBeGreaterThan(40)
   await input.evaluate((node) =>
@@ -447,7 +428,7 @@ for (const theme of ['light', 'dark'])
         .locator('[data-slider-crop-track]')
         .boundingBox())!
       expect(
-        Math.abs(boxes[0].y + boxes[0].height / 2 - mainTrack.y),
+        Math.abs(boxes[0].y + boxes[0].height / 2 - (mainTrack.y + mainTrack.height / 2)),
       ).toBeLessThan(1)
       for (const box of boxes.slice(1)) {
         expect(
@@ -604,7 +585,7 @@ test('trusted touch tap edits the same native control', { tag: ['@pointer', '@la
     await context.close()
   }
 })
-test('CSS text direction aligns the visible thumb without relying on page language', { tag: ['@layout', '@css'] }, async ({
+test('CSS text direction aligns the fill and input without relying on page language', { tag: ['@layout', '@css'] }, async ({
   page,
 }) => {
   await render(page, { defaultValue: 25, style: { direction: 'rtl' } })
@@ -651,12 +632,12 @@ test('vertical background rail spans the full available range', { tag: ['@layout
     .locator('[data-part="track"]')
     .evaluate((node) => ({
       available: node.getBoundingClientRect().height,
-      painted: parseFloat(getComputedStyle(node, '::before').height),
+      painted: getComputedStyle(node.querySelector('.uf-slider__surface')!).flexDirection,
     }))
   expect(result.available).toBeGreaterThan(100)
-  expect(result.painted).toBeCloseTo(result.available, 0)
+  expect(result.painted).toBe('column-reverse')
 })
-test('canonical membrane padding focuses the same input without a duplicate proposal', { tag: ['@layout', '@pointer', '@focus'] }, async ({
+test('canonical membrane padding focuses the same input with one absolute proposal', { tag: ['@layout', '@pointer', '@focus'] }, async ({
   page,
 }) => {
   await render(page, { defaultValue: 40, crop: true, showValue: true })
@@ -667,13 +648,82 @@ test('canonical membrane padding focuses the same input without a duplicate prop
   expect(box.width).toBeGreaterThan(inputBox.width)
   await page.mouse.click(Math.ceil(box.x), box.y + box.height / 2)
   await expect(input).toBeFocused()
-  await expect(input).toHaveValue('40')
-  expect(await events(page)).toEqual([])
-  expect(await events(page, 'sliderCommits')).toEqual([])
+  expect((await values(page))[0]).toBeLessThan(40)
+  expect(await events(page)).toHaveLength(1)
+  expect(await events(page, 'sliderCommits')).toEqual(await events(page))
   const crop = controls(page, 'crop').first(),
     cropBox = (await crop.locator('xpath=../..').boundingBox())!
   await page.mouse.click(Math.ceil(cropBox.x), cropBox.y + cropBox.height / 2)
   await expect(crop).toBeFocused()
   await expect(crop).toHaveValue('0')
   expect(await events(page, 'sliderCropEvents')).toEqual([])
+})
+
+for (const theme of ['light', 'dark'] as const)
+  test(`filled surface uses separate token levels with inline copy ${theme}`, { tag: ['@layout', '@css', '@pointer'] }, async ({ page }) => {
+    for (const direction of ['ltr', 'rtl']) {
+      await render(page, { label: 'Frame width', defaultValue: 50 }, {
+        fresh: true, theme, direction, width: 300,
+      })
+      const surface = page.locator('[data-part="track"]')
+      expect(await page.locator('.uf-slider__dot, .uf-slider__marker, .uf-slider__visual').count()).toBe(0)
+      expect(await page.locator('.uf-slider > .uf-field__label').count()).toBe(0)
+      await expect(page.locator('.uf-slider__header .uf-field__label')).toHaveText('Frame width')
+      await expect(page.locator('.uf-slider__number')).toHaveText('50')
+      const geometry = await surface.evaluate(el => {
+        const root = el.closest('.uf-slider')!, header = root.querySelector('.uf-slider__header')!
+        const rect = el.getBoundingClientRect(), copy = header.getBoundingClientRect()
+        return {
+          height: rect.height,
+          control: Number.parseFloat(getComputedStyle(root).getPropertyValue('--uf-control-height')),
+          radius: getComputedStyle(el).borderRadius,
+          same: Math.abs(rect.x - copy.x) + Math.abs(rect.y - copy.y)
+            + Math.abs(rect.width - copy.width) + Math.abs(rect.height - copy.height),
+        }
+      })
+      expect(geometry.height).toBeCloseTo(geometry.control)
+      expect(geometry.same).toBeCloseTo(0)
+      expect(parseFloat(geometry.radius)).toBeGreaterThan(0)
+      const source = 'data:image/png;base64,' + (await surface.screenshot()).toString('base64')
+      const result = await surface.evaluate(async (el, { source, direction }) => {
+        const bitmap = await createImageBitmap(await (await fetch(source)).blob())
+        const canvas = document.createElement('canvas')
+        canvas.width = bitmap.width
+        canvas.height = bitmap.height
+        const context = canvas.getContext('2d')!
+        context.drawImage(bitmap, 0, 0)
+        const sample = (ratio: number) => [...context.getImageData(Math.floor(canvas.width * ratio), canvas.height - 3, 1, 1).data]
+        const left = sample(.25), right = sample(.75)
+        const probe = document.createElement('i')
+        el.append(probe)
+        const paint = (token: string) => {
+          probe.style.backgroundColor = `var(${token})`
+          const color = getComputedStyle(probe).backgroundColor
+          context.clearRect(0, 0, 1, 1)
+          context.fillStyle = 'white'
+          context.fillRect(0, 0, 1, 1)
+          context.fillStyle = getComputedStyle(document.body).backgroundColor
+          context.fillRect(0, 0, 1, 1)
+          context.fillStyle = color
+          context.fillRect(0, 0, 1, 1)
+          return [...context.getImageData(0, 0, 1, 1).data]
+        }
+        const base = paint('--uf-slider-surface-bg'), fill = paint('--uf-slider-fill-bg')
+        probe.remove()
+        bitmap.close()
+        return { base, fill, actualBase: direction === 'rtl' ? left : right, actualFill: direction === 'rtl' ? right : left }
+      }, { source, direction })
+      expect(result.actualBase).toEqual(result.base)
+      expect(result.actualFill).toEqual(result.fill)
+      expect(result.fill).not.toEqual(result.base)
+    }
+    await page.locator('.uf-slider').screenshot({ path: `/tmp/uf-slider-filled-${theme}.png` })
+  })
+
+test('inline label keeps the full control width and respects native hidden', { tag: ['@layout', '@css'] }, async ({ page }) => {
+  await render(page, { label: 'Value', labelPosition: 'start' }, { width: 400 })
+  const root = page.locator('.uf-slider'), track = page.locator('[data-part="track"]')
+  expect((await track.boundingBox())!.width).toBe((await root.boundingBox())!.width)
+  await render(page, { hidden: true, labelPosition: 'start' })
+  await expect(root).toBeHidden()
 })
