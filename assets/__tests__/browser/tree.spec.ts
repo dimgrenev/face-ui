@@ -190,9 +190,9 @@ test('selection stays emphasized after hover leaves; the arrow turns; levels and
   const chosen = await look('index')
   const hovered = await look('button')
   expect(chosen.background).toBe(hovered.background)
-  expect(Number(chosen.weight)).toBe(Number(hovered.weight))
+  await expect.poll(async () => Number((await look('button')).weight)).toBe(Number(chosen.weight))
   await page.mouse.move(700, 500)
-  expect(Number((await look('index')).weight)).toBeGreaterThan(Number((await look('button')).weight))
+  await expect.poll(async () => Number((await look('index')).weight) - Number((await look('button')).weight)).toBeGreaterThan(0)
   const turn = (value: string) =>
     item(page, value)
       .locator('.uf-tree-indicator')

@@ -50,8 +50,8 @@
   font-synthesis-weight: none;
   transition: var(--uf-type-weight-transition);
 }
-.uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]),
-.uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) {
+.uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]),
+.uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) {
   font-weight: var(--uf-type-control-weight-emphasis);
   font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
 }
@@ -61,8 +61,8 @@
   font-variation-settings: "wght" var(--uf-type-control-weight);
   transition: var(--uf-type-weight-transition);
 }
-.uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label),
-.uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label) {
+.uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label),
+.uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label) {
   font-weight: var(--uf-type-control-weight-emphasis);
   font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
 }
@@ -76,8 +76,8 @@
 :where(.uf-option[data-scope]:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])) {
   color: var(--uf-type-control-hover-color);
 }
-:where(.uf-control[data-scope]:is(:active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])),
-:where(.uf-option[data-scope]:is(:active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])) {
+:where(.uf-control[data-scope]:is(:active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])),
+:where(.uf-option[data-scope]:is(:active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled])) {
   color: var(--uf-type-control-active-color);
 }
 /* Keep control ink inheritable while allowing a Text to author its own color token. */
@@ -187,7 +187,7 @@
   [aria-pressed="true"],
   [aria-selected="true"],
   [aria-current="page"],
-  [aria-current="true"],
+  [aria-current="true"], [aria-current="date"],
   [data-state="open"],
   [data-state="on"],
   [data-state="checked"],
