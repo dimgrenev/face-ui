@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   padding-inline-start: var(--uf-control-pad-text);
   padding-inline-end: var(--uf-control-pad-icon);
   padding-block: var(--uf-control-pad-y);
@@ -19,6 +19,11 @@
   cursor: pointer;
   user-select: none;
   text-align: start;
+  color: var(--uf-type-control-color);
+}
+.uf-switcher[data-scope]:hover:not([data-disabled]),
+.uf-switcher[data-scope]:has([data-part="input"]:checked) {
+  color: var(--uf-type-control-hover-color);
 }
 .uf-switcher[data-scope]:hover:not([data-disabled]) {
   background: var(--uf-color-hover-bg);
@@ -59,11 +64,11 @@
   flex-shrink: 0;
   position: relative;
   display: inline-flex;
-  color: var(--uf-color-fg-muted);
+  color: var(--uf-type-control-color);
   transition: color var(--face-runtime-transition-duration-control) var(--uf-motion-ease-standard);
 }
 .uf-switcher[data-scope] [data-part="track"][data-state="checked"] {
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-hover-color);
 }
 .uf-switcher[data-scope] [data-part="track"]::before {
   content: "";

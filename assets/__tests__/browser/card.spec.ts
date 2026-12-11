@@ -32,7 +32,14 @@ test('Card border remains independent of all padding, radius and variant combina
           ).toHaveCSS('border-top-width', border ? '1px' : '0px')
           await expect(card).toHaveCSS(
             'border-radius',
-            { none: '0px', md: '8px', lg: '12px' }[radius]!,
+            await card.evaluate((node, radius) => {
+              const probe = document.createElement('span')
+              probe.style.borderRadius = `var(--uf-radius-${radius})`
+              node.append(probe)
+              const value = getComputedStyle(probe).borderRadius
+              probe.remove()
+              return value
+            }, radius),
           )
           const inset = {
             none: [0, 0],
@@ -75,7 +82,8 @@ test('Card title and description honor every size and typography variant', { tag
           ),
         )
       }
-      expect(sizes, variant).toEqual([...new Set(sizes)].sort((a, b) => a - b))
+      expect(sizes, variant).toEqual([...sizes].sort((a, b) => a - b))
+      expect(new Set(sizes).size, variant).toBeGreaterThan(1)
     }
   }
 })

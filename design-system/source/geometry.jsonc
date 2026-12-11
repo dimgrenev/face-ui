@@ -101,6 +101,26 @@
           "value": "20px"
         }
       ]
+    },
+    {
+      "sheet": "geometry",
+      "name": "--uf-icon-label-gap",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-spacing-2)"
+        }
+      ]
+    },
+    {
+      "sheet": "geometry",
+      "name": "--uf-separator-inset-inline",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "0px"
+        }
+      ]
     }
   ]
 }

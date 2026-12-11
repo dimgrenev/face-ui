@@ -384,31 +384,15 @@ it('controlled crop refusal leaves the primary state intact', async () => {
   expect(cropCommit).not.toHaveBeenCalled()
   expect(cropChange).toHaveBeenCalledWith({ cropRange: { start: 80, end: 80 } })
 })
-it('a value-dependent measured width settles without scheduling unchanged layout state', async () => {
-  const getStyle = window.getComputedStyle.bind(window)
-  const measure = vi
-    .spyOn(window, 'getComputedStyle')
-    .mockImplementation((node) => {
-      const style = getStyle(node)
-      if (node.matches('.uf-membrane')) {
-        const input = node.querySelector('input')
-        style.width = `${input ? Number(input.value) : 0}px`
-        style.height = '24px'
-      }
-      return style
-    })
-  try {
-    await render({ showValue: true, defaultValue: 40 })
-    await key('ArrowUp')
-    expect(values()).toEqual([41])
-    expect(
-      host
-        .querySelector<HTMLElement>('[data-scope="slider"][data-part="root"]')!
-        .style.getPropertyValue('--uf-slider-thumb-inline'),
-    ).toBe('41px')
-  } finally {
-    measure.mockRestore()
-  }
+it('updates trailing value text without replacing the input or writing measured thumb dimensions', async () => {
+  await render({ defaultValue: 40 })
+  const input = inputs()[0]
+  await press('ArrowUp')
+  expect(inputs()[0]).toBe(input)
+  expect(host.querySelector('.uf-slider__header .uf-field__label')?.textContent).toBe('Value')
+  expect(host.querySelector('.uf-slider__header .uf-slider__number')?.textContent).toBe('41')
+  expect(host.querySelector<HTMLElement>('[data-scope="slider"][data-part="root"]')!.style.getPropertyValue('--uf-slider-thumb-inline')).toBe('')
+  expect(host.querySelector('.uf-slider__dot, .uf-slider__marker')).toBeNull()
 })
 it('callback payload mutation cannot change accepted crop or its commit', async () => {
   const commit = vi.fn()
@@ -573,7 +557,7 @@ it('formatValue governs visible numbers and accessible units for each kind', asy
     formatValue: ({ value, kind }) => `${kind}: ${value}%`,
   })
   expect(host.querySelector('.uf-slider__number')?.textContent).toBe(
-    'value: 20%',
+    'value: 20% – value: 80%',
   )
   expect(inputs()[0].getAttribute('aria-valuetext')).toBe('value: 20%')
   expect(inputs('crop')[0].getAttribute('aria-valuetext')).toBe('crop: 0%')
@@ -659,7 +643,7 @@ it('arrow keys follow the text direction on a horizontal track only', async () =
     [{ value: 50 }],
   ])
 })
-it('pointer track edit, thumb grab offset, pointer id and completion use one model', async () => {
+it('pointer pill edit, pointer id and completion use one model', async () => {
   const change = vi.fn(),
     commit = vi.fn()
   await render({
@@ -677,9 +661,9 @@ it('pointer track edit, thumb grab offset, pointer id and completion use one mod
   expect(values()).toEqual([70])
   expect(commit).toHaveBeenLastCalledWith({ value: 70 })
   await pointer('pointerdown', 75, inputs()[0])
-  expect(values()).toEqual([70])
+  expect(values()).toEqual([75])
   await pointer('pointermove', 85, document)
-  expect(values()).toEqual([80])
+  expect(values()).toEqual([85])
   await pointer('pointercancel', 85, document)
   expect(commit).toHaveBeenCalledTimes(1)
 })
@@ -800,7 +784,7 @@ it('missing or blank control names and blank formatted text fall back without a 
       referenced(input, 'aria-labelledby'),
     ),
   ).toEqual(['Value 1', 'Value 2', 'Value Crop start', 'Value Crop end'])
-  expect(host.querySelector('.uf-slider__number')?.textContent).toBe('20')
+  expect(host.querySelector('.uf-slider__number')?.textContent).toBe('20 – 80')
   expect(inputs()[0].getAttribute('aria-orientation')).toBe('horizontal')
   await act(async () => root.render(null))
   await expectDevError(

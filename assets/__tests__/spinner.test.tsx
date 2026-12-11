@@ -8,6 +8,8 @@ import { mount } from './harness'
 it('server-renders the same fixed-size loading glyph without a JavaScript animation owner', () => {
   const markup = renderToStaticMarkup(<Spinner label="Loading preview" />)
   expect(markup).toContain('viewBox="0 0 20 20"')
+  expect(markup).toContain('cx="10" cy="10" r="6.5"')
+  expect(markup).toContain('stroke-width="1.625"')
   expect(markup).toContain('aria-label="Loading preview"')
   expect(markup).toContain('role="img"')
   expect(markup).not.toContain('aria-hidden="true"')

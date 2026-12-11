@@ -107,7 +107,11 @@
 .uf-card[data-scope] > [data-part="title"],
 .uf-card[data-scope] > [data-part="header"] > [data-part="title"],
 .uf-card[data-scope] .uf-card__title {
-  --uf-text-font-weight: var(--uf-font-weight-bold);
+  --uf-text-font-weight: var(--uf-type-heading-weight);
+  --uf-text-font-size: var(--uf-text-size-font-size, var(--uf-type-heading-size));
+  --uf-text-line-height: var(--uf-type-heading-line-height);
+  --uf-text-color: var(--uf-type-heading-color);
+  color: var(--uf-type-heading-color);
   min-inline-size: 0;
 }
 .uf-card[data-scope] .uf-card__title[data-variant="body"]:not([data-size]) {

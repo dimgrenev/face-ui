@@ -6,10 +6,10 @@
   --uf-border-width-base: 2px;
   --uf-border-width-thick: 4px;
   --uf-radius-none: 0;
-  --uf-radius-sm: 4px;
-  --uf-radius-md: 8px;
-  --uf-radius-lg: 12px;
-  --uf-radius-xl: 16px;
+  --uf-radius-sm: 6px;
+  --uf-radius-md: 12px;
+  --uf-radius-lg: 16px;
+  --uf-radius-xl: 20px;
   --uf-radius-full: 9999px;
   --uf-border-style-solid: solid;
   --uf-border-style-dashed: dashed;

@@ -22,6 +22,8 @@ export default defineConfig({
   test: {
     exclude: ['**/node_modules/**', '**/.claude/**'],
     setupFiles: ['assets/__tests__/harness/setup.ts'],
+    // Bound jsdom/React process pressure across both majors and node suites.
+    maxWorkers: 4,
     testTimeout: 20000,
     projects: [
       {

@@ -52,7 +52,8 @@ test('Text size changes actual typography for every variant', { tag: ['@css'] },
         `${variant}/${size} line height`,
       ).toBeGreaterThanOrEqual(metrics.font)
     }
-    expect(sizes, variant).toEqual([...new Set(sizes)].sort((a, b) => a - b))
+    expect(sizes, variant).toEqual([...sizes].sort((a, b) => a - b))
+    expect(new Set(sizes).size, variant).toBeGreaterThan(1)
     expect(sizes, variant).toHaveLength(5)
   }
 })

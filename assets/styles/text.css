@@ -4,23 +4,20 @@
 .uf-text[data-scope] {
   --uf-text-kbd-height: var(--uf-control-line-height);
   --uf-text-kbd-pad-x: var(--uf-spacing-1);
-  --uf-text-h1-delta: 0.625rem;
-  --uf-text-h2-delta: 0.5rem;
-  --uf-text-h3-delta: 0.375rem;
-  --uf-text-h4-delta: 0.25rem;
-  --uf-text-h5-delta: 0.125rem;
   --uf-text-blockquote-border-width: calc(var(--uf-membrane) * 3);
   display: inline-flex;
   align-items: center;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   min-height: var(--uf-text-min-height, var(--uf-control-height));
   padding: var(--uf-text-pad-y, var(--uf-control-pad-y)) var(--uf-text-pad-x, var(--uf-control-pad-text));
+  padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-text-pad-x, var(--uf-control-pad-text))) + var(--uf-pill-extra-start, 0px));
+  padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-text-pad-x, var(--uf-control-pad-text))) + var(--uf-pill-extra-end, 0px));
   font-family: var(--uf-text-font-family, var(--uf-font-family-base));
   font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-text-body-size, var(--uf-control-font-size))));
-  line-height: var(--uf-text-line-height, var(--uf-text-body-line-height, max(var(--uf-control-line-height), 1.25em)));
+  line-height: var(--uf-text-line-height, var(--uf-text-body-line-height));
   letter-spacing: var(--uf-text-letter-spacing, var(--uf-control-letter-spacing));
   font-weight: var(--uf-text-font-weight, var(--uf-font-weight));
-  color: var(--uf-text-color, var(--uf-color-fg));
+  color: var(--uf-text-color, var(--uf-type-text-color));
   margin: 0;
 }
 .uf-text[data-scope][data-size="xs"] {
@@ -29,14 +26,25 @@
 .uf-text[data-scope][data-size="sm"] {
   --uf-text-size-font-size: var(--uf-font-size-sm);
 }
+.uf-text[data-scope][data-size="xs"],
+.uf-text[data-scope][data-size="sm"] {
+  line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));
+  font-weight: var(--uf-type-small-weight);
+}
 .uf-text[data-scope][data-size="md"] {
   --uf-text-size-font-size: var(--uf-font-size-md);
+  line-height: var(--uf-type-text-line-height);
+  font-weight: var(--uf-type-text-weight);
 }
 .uf-text[data-scope][data-size="lg"] {
   --uf-text-size-font-size: var(--uf-font-size-lg);
+  line-height: var(--uf-line-height-20);
+  font-weight: var(--uf-type-heading-weight);
 }
 .uf-text[data-scope][data-size="xl"] {
   --uf-text-size-font-size: var(--uf-font-size-xl);
+  line-height: var(--uf-line-height-24);
+  font-weight: var(--uf-type-heading-weight);
 }
 .uf-text[data-scope][data-truncate] {
   overflow: hidden;
@@ -59,8 +67,9 @@
   color: var(--uf-color-fg-muted);
 }
 .uf-text[data-scope][data-variant="label"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-text-label-font-size, 12px)));
-  line-height: var(--uf-text-line-height, max(var(--uf-text-label-line-height, 16px), 1.25em));
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-small-size)));
+  line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));
+  font-weight: var(--uf-type-small-weight);
 }
 .uf-text[data-scope][data-variant="label"]:not([data-inset="none"]) {
   box-sizing: border-box;
@@ -69,15 +78,20 @@
   padding-bottom: var(--uf-text-label-pad-y, var(--uf-spacing-1));
 }
 .uf-text[data-scope][data-variant="heading"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-text-heading-font-size, var(--uf-font-size-lg))));
-  font-weight: var(--uf-text-heading-font-weight, var(--uf-font-weight-bold));
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-xl)));
+  line-height: var(--uf-line-height-24);
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="kbd"] {
   display: inline-flex;
   align-items: center;
-  height: max(var(--uf-text-kbd-height), 1.25em);
+  height: var(--uf-text-kbd-height);
   min-height: auto;
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-xs)));
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-small-size)));
+  line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));
+  font-weight: var(--uf-type-small-weight);
   font-family: inherit;
   background: var(--uf-color-hover-bg);
   border-radius: var(--uf-radius-sm);
@@ -87,11 +101,15 @@
 }
 .uf-text[data-scope][data-variant="code"] {
   font-family: var(--uf-font-family-mono);
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-sm)));
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-code-size)));
+  font-weight: var(--uf-type-code-weight);
+  line-height: var(--uf-type-code-line-height);
 }
 .uf-text[data-scope][data-variant="markdown"] {
-  --uf-text-markdown-line-height: 24px;
-  line-height: max(var(--uf-text-markdown-line-height), 1.25em);
+  --uf-text-markdown-line-height: var(--uf-type-prose-line-height);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-prose-size)));
+  font-weight: var(--uf-type-prose-weight);
+  line-height: var(--uf-text-markdown-line-height);
 }
 .uf-text[data-scope][data-variant="markdown"] .uf-text__content {
   line-height: inherit;
@@ -104,35 +122,43 @@
 }
 /* Heading levels (match Markdown heading hierarchy) */
 .uf-text[data-scope][data-variant="h1"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, calc(var(--uf-control-font-size) + var(--uf-text-h1-delta))));
-  font-weight: var(--uf-font-weight-bold);
-  line-height: 1.3;
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-3xl)));
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  line-height: var(--uf-line-height-32);
+  color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h2"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, calc(var(--uf-control-font-size) + var(--uf-text-h2-delta))));
-  font-weight: var(--uf-font-weight-bold);
-  line-height: 1.3;
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-2xl)));
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  line-height: var(--uf-line-height-26);
+  color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h3"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, calc(var(--uf-control-font-size) + var(--uf-text-h3-delta))));
-  font-weight: var(--uf-font-weight-bold);
-  line-height: 1.3;
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-xl)));
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  line-height: var(--uf-line-height-24);
+  color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h4"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, calc(var(--uf-control-font-size) + var(--uf-text-h4-delta))));
-  font-weight: var(--uf-font-weight-bold);
-  line-height: 1.3;
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-lg)));
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  line-height: var(--uf-line-height-20);
+  color: var(--uf-type-heading-color);
 }
-.uf-text[data-scope][data-variant="h5"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, calc(var(--uf-control-font-size) + var(--uf-text-h5-delta))));
-  font-weight: var(--uf-font-weight-bold);
-  line-height: 1.3;
+.uf-text[data-scope][data-variant="h5"],
+.uf-text[data-scope][data-variant="h6"] {
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-heading-size)));
+  font-weight: var(--uf-type-heading-weight);
+  font-variation-settings: "wght" var(--uf-type-heading-weight);
+  line-height: var(--uf-type-heading-line-height);
+  color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h6"] {
-  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-control-font-size)));
-  font-weight: var(--uf-font-weight-bold);
-  line-height: 1.3;
-  opacity: 0.8;
+  opacity: var(--uf-text-quiet-opacity);
 }
 /* Blockquote variant */
 .uf-text[data-scope][data-variant="blockquote"] {
@@ -175,10 +201,10 @@
 }
 /* Icon edge padding: icon side = pad-icon, text side = pad-text */
 .uf-text[data-scope][data-icon-position="start"]:not([data-align="center"]):not([data-inset="none"]) {
-  padding-inline-start: var(--uf-control-pad-icon);
+  padding-inline-start: var(--uf-pill-pad-start, var(--uf-control-pad-icon));
 }
 .uf-text[data-scope][data-icon-position="end"]:not([data-align="center"]):not([data-inset="none"]) {
-  padding-inline-end: var(--uf-control-pad-icon);
+  padding-inline-end: var(--uf-pill-pad-end, var(--uf-control-pad-icon));
 }
 
 /* Root sizing takes precedence over variant/inset sizing, including label. */
@@ -198,4 +224,5 @@
   line-height: var(--uf-text-line-height, var(--uf-text-body-line-height, var(--uf-control-line-height)));
   letter-spacing: var(--uf-text-letter-spacing, var(--uf-control-letter-spacing));
   font-weight: var(--uf-text-font-weight, var(--uf-font-weight));
+  color: var(--uf-text-color, var(--uf-type-text-color));
 }

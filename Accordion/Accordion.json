@@ -281,6 +281,7 @@
     "semanticFallbacks": [
       "--uf-control-height",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-control-pad-text",
       "--uf-control-pad-icon",
       "--uf-icon-size",

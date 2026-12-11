@@ -1,0 +1,3 @@
+/* Type role notes live with the tokens.
+   Control weight is owned by interaction.css, because that file is imported
+   last and is the rule that actually wins on .uf-control and .uf-option. */

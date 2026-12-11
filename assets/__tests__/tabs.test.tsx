@@ -347,7 +347,7 @@ it('membrane/variant changes preserve tab, panel and focused input identity', as
   const button = tabs()[0],
     input = panels()[0].querySelector('input')!
   await act(async () => input.focus())
-  await render({ items: rich, membrane: false, variant: 'underline' })
+  await render({ items: rich, membrane: false, border: true })
   expect(tabs()[0]).toBe(button)
   expect(panels()[0].querySelector('input')).toBe(input)
   expect(document.activeElement).toBe(input)
@@ -501,7 +501,7 @@ it('callback refs detach once without replacing a stable root', async () => {
   }
   await render({ ref })
   const first = host.firstElementChild
-  await render({ ref, variant: 'underline' })
+  await render({ ref, border: true })
   expect(host.firstElementChild).toBe(first)
   expect(calls).toEqual([first])
   await act(async () => root.render(null))

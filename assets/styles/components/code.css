@@ -56,12 +56,12 @@
 }
 .uf-code-action {
   --uf-icon-only-size: var(--uf-control-height);
-  color: var(--uf-color-text-code);
+  color: var(--uf-type-control-color);
   box-shadow: none;
   outline: none;
 }
 .uf-code-action:hover {
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-hover-color);
 }
 /* Pre block */
 .uf-code[data-scope] pre {
@@ -74,8 +74,9 @@
   margin: 0;
   padding: var(--uf-code-pad);
   font-family: var(--uf-font-family-mono);
-  font-size: var(--uf-font-size-sm);
-  line-height: 1.6;
+  font-size: var(--uf-type-code-size);
+  font-weight: var(--uf-type-code-weight);
+  line-height: var(--uf-type-code-line-height);
   overflow-x: auto;
   overflow-y: auto;
   white-space: pre;

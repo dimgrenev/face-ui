@@ -8,11 +8,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-12)"
+          "value": "var(--uf-theme-active)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-8)"
+          "value": "var(--uf-theme-active)"
         }
       ]
     },
@@ -36,11 +36,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-8)"
+          "value": "var(--uf-theme-hover)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-6)"
+          "value": "var(--uf-theme-hover)"
         }
       ]
     },
@@ -92,11 +92,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
+          "value": "var(--uf-theme-accent-hover)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "value": "var(--uf-theme-accent-hover)"
         }
       ]
     },
@@ -106,11 +106,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
+          "value": "var(--uf-theme-primary-hover-bg)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "value": "var(--uf-theme-primary-hover-bg)"
         }
       ]
     },
@@ -177,6 +177,20 @@
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
           "value": "var(--uf-color-border)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-action",
+      "name": "--uf-color-slider-fill",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-slider-fill)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-slider-fill)"
         }
       ]
     }

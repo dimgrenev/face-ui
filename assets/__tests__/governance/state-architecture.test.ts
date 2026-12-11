@@ -4,6 +4,7 @@
  * own implementation (its directory plus the shared modules it uses).
  */
 import ts from 'typescript'
+import { describe, expect, it } from 'vitest'
 import { at, describeGate, eachNode, modulesOf } from './gates'
 
 /** Collects `message(node)` for every node of every module of `component` that `match` accepts. */
@@ -41,7 +42,16 @@ const compared = (node: ts.Node, values: ReadonlySet<string>) =>
 
 /** Primitives: framework-free runtime modules and shared hooks, not components or machines. */
 const isPrimitive = (path: string) =>
-  /^assets\/(runtime|adapters\/react)\/[\w-]+\.ts$/.test(path)
+  /^assets\/(runtime|adapters\/react)\/(?:[\w-]+\/)*[\w-]+\.ts$/.test(path)
+
+describe('shared primitive ownership', () => {
+  it.each(['assets/runtime/focus.ts', 'assets/adapters/react/use-focus-recovery.ts', 'assets/adapters/react/pill/pill-geometry.ts'])(
+    'recognizes %s independently of private module depth', path => expect(isPrimitive(path)).toBe(true),
+  )
+  it.each(['Tile/Tile.tsx', 'assets/adapters/react/Membrane.tsx', 'assets/machines/date.machine.ts', 'assets/adapters/react/../foreign.ts'])(
+    'keeps %s under its existing architecture checks', path => expect(isPrimitive(path)).toBe(false),
+  )
+})
 /** The frozen Date/Calendar exception (RFC §1.1 p.7): their machines and 2-D grids. */
 const DATE_EXCEPTION = [
   'assets/machines/date.machine.ts',

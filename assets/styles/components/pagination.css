@@ -46,6 +46,6 @@
   min-height: var(--uf-control-height);
   height: auto;
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
-  color: var(--uf-color-fg-muted);
+  color: var(--uf-type-icon-color);
 }
 [data-scope="pagination"][data-part="root"][hidden] { display: none; }

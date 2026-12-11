@@ -20,16 +20,21 @@
   border: none;
   border-radius: var(--uf-radius);
   background: var(--uf-color-black-0);
-  color: var(--uf-color-fg);
-  gap: var(--uf-control-gap);
+  color: var(--uf-type-control-color);
+  gap: var(--uf-icon-label-gap);
   cursor: pointer;
   font: inherit;
 }
 .uf-date__trigger:hover {
   background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-hover-color);
+}
+.uf-date__trigger:active,
+.uf-date__trigger[data-state="open"] {
+  color: var(--uf-type-control-active-color);
 }
 .uf-date__trigger:disabled {
-  opacity: 0.6;
+  opacity: var(--uf-color-disabled-opacity);
   cursor: not-allowed;
 }
 .uf-date__value {
@@ -40,7 +45,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.8;
 }
 .uf-date__content {
   position: fixed;

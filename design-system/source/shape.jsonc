@@ -58,7 +58,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "4px"
+          "value": "6px"
         }
       ]
     },
@@ -68,7 +68,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "8px"
+          "value": "12px"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "12px"
+          "value": "16px"
         }
       ]
     },
@@ -88,7 +88,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "16px"
+          "value": "20px"
         }
       ]
     },

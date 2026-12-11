@@ -476,7 +476,8 @@
       "--uf-duration-exit",
       "--uf-ease-enter",
       "--uf-z-dropdown",
-      "--uf-z-overlay"
+      "--uf-z-overlay",
+      "--uf-icon-label-gap"
     ],
     "notes": [
       "Date label, value, description and error text render through Text; actions render through Button.",

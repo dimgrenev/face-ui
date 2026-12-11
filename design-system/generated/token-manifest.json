@@ -14,6 +14,18 @@
       ]
     },
     {
+      "name": "uf-color-black-1",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.01)"
+      ]
+    },
+    {
       "name": "uf-color-black-2",
       "sheet": "color",
       "profile": "design-system",
@@ -23,6 +35,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.02)"
+      ]
+    },
+    {
+      "name": "uf-color-black-3",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.03)"
       ]
     },
     {
@@ -38,6 +62,18 @@
       ]
     },
     {
+      "name": "uf-color-black-5",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.05)"
+      ]
+    },
+    {
       "name": "uf-color-black-6",
       "sheet": "color",
       "profile": "design-system",
@@ -47,6 +83,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.06)"
+      ]
+    },
+    {
+      "name": "uf-color-black-7",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.07)"
       ]
     },
     {
@@ -62,6 +110,18 @@
       ]
     },
     {
+      "name": "uf-color-black-9",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.09)"
+      ]
+    },
+    {
       "name": "uf-color-black-10",
       "sheet": "color",
       "profile": "design-system",
@@ -71,6 +131,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.1)"
+      ]
+    },
+    {
+      "name": "uf-color-black-11",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.11)"
       ]
     },
     {
@@ -86,6 +158,18 @@
       ]
     },
     {
+      "name": "uf-color-black-13",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.13)"
+      ]
+    },
+    {
       "name": "uf-color-black-14",
       "sheet": "color",
       "profile": "design-system",
@@ -95,6 +179,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.14)"
+      ]
+    },
+    {
+      "name": "uf-color-black-15",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.15)"
       ]
     },
     {
@@ -110,6 +206,18 @@
       ]
     },
     {
+      "name": "uf-color-black-17",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.17)"
+      ]
+    },
+    {
       "name": "uf-color-black-18",
       "sheet": "color",
       "profile": "design-system",
@@ -119,6 +227,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.18)"
+      ]
+    },
+    {
+      "name": "uf-color-black-19",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.19)"
       ]
     },
     {
@@ -134,6 +254,18 @@
       ]
     },
     {
+      "name": "uf-color-black-21",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.21)"
+      ]
+    },
+    {
       "name": "uf-color-black-22",
       "sheet": "color",
       "profile": "design-system",
@@ -143,6 +275,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.22)"
+      ]
+    },
+    {
+      "name": "uf-color-black-23",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.23)"
       ]
     },
     {
@@ -158,6 +302,18 @@
       ]
     },
     {
+      "name": "uf-color-black-25",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.25)"
+      ]
+    },
+    {
       "name": "uf-color-black-26",
       "sheet": "color",
       "profile": "design-system",
@@ -167,6 +323,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.26)"
+      ]
+    },
+    {
+      "name": "uf-color-black-27",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.27)"
       ]
     },
     {
@@ -182,6 +350,18 @@
       ]
     },
     {
+      "name": "uf-color-black-29",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.29)"
+      ]
+    },
+    {
       "name": "uf-color-black-30",
       "sheet": "color",
       "profile": "design-system",
@@ -191,6 +371,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.3)"
+      ]
+    },
+    {
+      "name": "uf-color-black-31",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.31)"
       ]
     },
     {
@@ -206,6 +398,18 @@
       ]
     },
     {
+      "name": "uf-color-black-33",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.33)"
+      ]
+    },
+    {
       "name": "uf-color-black-34",
       "sheet": "color",
       "profile": "design-system",
@@ -215,6 +419,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.34)"
+      ]
+    },
+    {
+      "name": "uf-color-black-35",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.35)"
       ]
     },
     {
@@ -230,6 +446,18 @@
       ]
     },
     {
+      "name": "uf-color-black-37",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.37)"
+      ]
+    },
+    {
       "name": "uf-color-black-38",
       "sheet": "color",
       "profile": "design-system",
@@ -239,6 +467,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.38)"
+      ]
+    },
+    {
+      "name": "uf-color-black-39",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.39)"
       ]
     },
     {
@@ -254,6 +494,18 @@
       ]
     },
     {
+      "name": "uf-color-black-41",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.41)"
+      ]
+    },
+    {
       "name": "uf-color-black-42",
       "sheet": "color",
       "profile": "design-system",
@@ -263,6 +515,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.42)"
+      ]
+    },
+    {
+      "name": "uf-color-black-43",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.43)"
       ]
     },
     {
@@ -278,6 +542,18 @@
       ]
     },
     {
+      "name": "uf-color-black-45",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.45)"
+      ]
+    },
+    {
       "name": "uf-color-black-46",
       "sheet": "color",
       "profile": "design-system",
@@ -287,6 +563,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.46)"
+      ]
+    },
+    {
+      "name": "uf-color-black-47",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.47)"
       ]
     },
     {
@@ -302,6 +590,18 @@
       ]
     },
     {
+      "name": "uf-color-black-49",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.49)"
+      ]
+    },
+    {
       "name": "uf-color-black-50",
       "sheet": "color",
       "profile": "design-system",
@@ -311,6 +611,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.5)"
+      ]
+    },
+    {
+      "name": "uf-color-black-51",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.51)"
       ]
     },
     {
@@ -326,6 +638,18 @@
       ]
     },
     {
+      "name": "uf-color-black-53",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.53)"
+      ]
+    },
+    {
       "name": "uf-color-black-54",
       "sheet": "color",
       "profile": "design-system",
@@ -335,6 +659,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.54)"
+      ]
+    },
+    {
+      "name": "uf-color-black-55",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.55)"
       ]
     },
     {
@@ -350,6 +686,18 @@
       ]
     },
     {
+      "name": "uf-color-black-57",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.57)"
+      ]
+    },
+    {
       "name": "uf-color-black-58",
       "sheet": "color",
       "profile": "design-system",
@@ -359,6 +707,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.58)"
+      ]
+    },
+    {
+      "name": "uf-color-black-59",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.59)"
       ]
     },
     {
@@ -374,6 +734,18 @@
       ]
     },
     {
+      "name": "uf-color-black-61",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.61)"
+      ]
+    },
+    {
       "name": "uf-color-black-62",
       "sheet": "color",
       "profile": "design-system",
@@ -383,6 +755,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.62)"
+      ]
+    },
+    {
+      "name": "uf-color-black-63",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.63)"
       ]
     },
     {
@@ -398,6 +782,18 @@
       ]
     },
     {
+      "name": "uf-color-black-65",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.65)"
+      ]
+    },
+    {
       "name": "uf-color-black-66",
       "sheet": "color",
       "profile": "design-system",
@@ -407,6 +803,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.66)"
+      ]
+    },
+    {
+      "name": "uf-color-black-67",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.67)"
       ]
     },
     {
@@ -422,6 +830,18 @@
       ]
     },
     {
+      "name": "uf-color-black-69",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.69)"
+      ]
+    },
+    {
       "name": "uf-color-black-70",
       "sheet": "color",
       "profile": "design-system",
@@ -431,6 +851,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.7)"
+      ]
+    },
+    {
+      "name": "uf-color-black-71",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.71)"
       ]
     },
     {
@@ -446,6 +878,18 @@
       ]
     },
     {
+      "name": "uf-color-black-73",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.73)"
+      ]
+    },
+    {
       "name": "uf-color-black-74",
       "sheet": "color",
       "profile": "design-system",
@@ -455,6 +899,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.74)"
+      ]
+    },
+    {
+      "name": "uf-color-black-75",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.75)"
       ]
     },
     {
@@ -470,6 +926,18 @@
       ]
     },
     {
+      "name": "uf-color-black-77",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.77)"
+      ]
+    },
+    {
       "name": "uf-color-black-78",
       "sheet": "color",
       "profile": "design-system",
@@ -479,6 +947,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.78)"
+      ]
+    },
+    {
+      "name": "uf-color-black-79",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.79)"
       ]
     },
     {
@@ -494,6 +974,18 @@
       ]
     },
     {
+      "name": "uf-color-black-81",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.81)"
+      ]
+    },
+    {
       "name": "uf-color-black-82",
       "sheet": "color",
       "profile": "design-system",
@@ -503,6 +995,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.82)"
+      ]
+    },
+    {
+      "name": "uf-color-black-83",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.83)"
       ]
     },
     {
@@ -518,6 +1022,18 @@
       ]
     },
     {
+      "name": "uf-color-black-85",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.85)"
+      ]
+    },
+    {
       "name": "uf-color-black-86",
       "sheet": "color",
       "profile": "design-system",
@@ -527,6 +1043,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.86)"
+      ]
+    },
+    {
+      "name": "uf-color-black-87",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.87)"
       ]
     },
     {
@@ -542,6 +1070,18 @@
       ]
     },
     {
+      "name": "uf-color-black-89",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.89)"
+      ]
+    },
+    {
       "name": "uf-color-black-90",
       "sheet": "color",
       "profile": "design-system",
@@ -551,6 +1091,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.9)"
+      ]
+    },
+    {
+      "name": "uf-color-black-91",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.91)"
       ]
     },
     {
@@ -566,6 +1118,18 @@
       ]
     },
     {
+      "name": "uf-color-black-93",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.93)"
+      ]
+    },
+    {
       "name": "uf-color-black-94",
       "sheet": "color",
       "profile": "design-system",
@@ -575,6 +1139,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.94)"
+      ]
+    },
+    {
+      "name": "uf-color-black-95",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.95)"
       ]
     },
     {
@@ -590,6 +1166,18 @@
       ]
     },
     {
+      "name": "uf-color-black-97",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.97)"
+      ]
+    },
+    {
       "name": "uf-color-black-98",
       "sheet": "color",
       "profile": "design-system",
@@ -599,6 +1187,18 @@
       ],
       "values": [
         "rgba(0, 0, 0, 0.98)"
+      ]
+    },
+    {
+      "name": "uf-color-black-99",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(0, 0, 0, 0.99)"
       ]
     },
     {
@@ -626,6 +1226,18 @@
       ]
     },
     {
+      "name": "uf-color-white-1",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.01)"
+      ]
+    },
+    {
       "name": "uf-color-white-2",
       "sheet": "color",
       "profile": "design-system",
@@ -635,6 +1247,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.02)"
+      ]
+    },
+    {
+      "name": "uf-color-white-3",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.03)"
       ]
     },
     {
@@ -650,6 +1274,18 @@
       ]
     },
     {
+      "name": "uf-color-white-5",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.05)"
+      ]
+    },
+    {
       "name": "uf-color-white-6",
       "sheet": "color",
       "profile": "design-system",
@@ -659,6 +1295,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.06)"
+      ]
+    },
+    {
+      "name": "uf-color-white-7",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.07)"
       ]
     },
     {
@@ -674,6 +1322,18 @@
       ]
     },
     {
+      "name": "uf-color-white-9",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.09)"
+      ]
+    },
+    {
       "name": "uf-color-white-10",
       "sheet": "color",
       "profile": "design-system",
@@ -683,6 +1343,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.1)"
+      ]
+    },
+    {
+      "name": "uf-color-white-11",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.11)"
       ]
     },
     {
@@ -698,6 +1370,18 @@
       ]
     },
     {
+      "name": "uf-color-white-13",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.13)"
+      ]
+    },
+    {
       "name": "uf-color-white-14",
       "sheet": "color",
       "profile": "design-system",
@@ -707,6 +1391,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.14)"
+      ]
+    },
+    {
+      "name": "uf-color-white-15",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.15)"
       ]
     },
     {
@@ -722,6 +1418,18 @@
       ]
     },
     {
+      "name": "uf-color-white-17",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.17)"
+      ]
+    },
+    {
       "name": "uf-color-white-18",
       "sheet": "color",
       "profile": "design-system",
@@ -731,6 +1439,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.18)"
+      ]
+    },
+    {
+      "name": "uf-color-white-19",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.19)"
       ]
     },
     {
@@ -746,6 +1466,18 @@
       ]
     },
     {
+      "name": "uf-color-white-21",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.21)"
+      ]
+    },
+    {
       "name": "uf-color-white-22",
       "sheet": "color",
       "profile": "design-system",
@@ -755,6 +1487,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.22)"
+      ]
+    },
+    {
+      "name": "uf-color-white-23",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.23)"
       ]
     },
     {
@@ -770,6 +1514,18 @@
       ]
     },
     {
+      "name": "uf-color-white-25",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.25)"
+      ]
+    },
+    {
       "name": "uf-color-white-26",
       "sheet": "color",
       "profile": "design-system",
@@ -779,6 +1535,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.26)"
+      ]
+    },
+    {
+      "name": "uf-color-white-27",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.27)"
       ]
     },
     {
@@ -794,6 +1562,18 @@
       ]
     },
     {
+      "name": "uf-color-white-29",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.29)"
+      ]
+    },
+    {
       "name": "uf-color-white-30",
       "sheet": "color",
       "profile": "design-system",
@@ -803,6 +1583,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.3)"
+      ]
+    },
+    {
+      "name": "uf-color-white-31",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.31)"
       ]
     },
     {
@@ -818,6 +1610,18 @@
       ]
     },
     {
+      "name": "uf-color-white-33",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.33)"
+      ]
+    },
+    {
       "name": "uf-color-white-34",
       "sheet": "color",
       "profile": "design-system",
@@ -827,6 +1631,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.34)"
+      ]
+    },
+    {
+      "name": "uf-color-white-35",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.35)"
       ]
     },
     {
@@ -842,6 +1658,18 @@
       ]
     },
     {
+      "name": "uf-color-white-37",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.37)"
+      ]
+    },
+    {
       "name": "uf-color-white-38",
       "sheet": "color",
       "profile": "design-system",
@@ -851,6 +1679,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.38)"
+      ]
+    },
+    {
+      "name": "uf-color-white-39",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.39)"
       ]
     },
     {
@@ -866,6 +1706,18 @@
       ]
     },
     {
+      "name": "uf-color-white-41",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.41)"
+      ]
+    },
+    {
       "name": "uf-color-white-42",
       "sheet": "color",
       "profile": "design-system",
@@ -875,6 +1727,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.42)"
+      ]
+    },
+    {
+      "name": "uf-color-white-43",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.43)"
       ]
     },
     {
@@ -890,6 +1754,18 @@
       ]
     },
     {
+      "name": "uf-color-white-45",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.45)"
+      ]
+    },
+    {
       "name": "uf-color-white-46",
       "sheet": "color",
       "profile": "design-system",
@@ -899,6 +1775,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.46)"
+      ]
+    },
+    {
+      "name": "uf-color-white-47",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.47)"
       ]
     },
     {
@@ -914,6 +1802,18 @@
       ]
     },
     {
+      "name": "uf-color-white-49",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.49)"
+      ]
+    },
+    {
       "name": "uf-color-white-50",
       "sheet": "color",
       "profile": "design-system",
@@ -923,6 +1823,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.5)"
+      ]
+    },
+    {
+      "name": "uf-color-white-51",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.51)"
       ]
     },
     {
@@ -938,6 +1850,18 @@
       ]
     },
     {
+      "name": "uf-color-white-53",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.53)"
+      ]
+    },
+    {
       "name": "uf-color-white-54",
       "sheet": "color",
       "profile": "design-system",
@@ -947,6 +1871,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.54)"
+      ]
+    },
+    {
+      "name": "uf-color-white-55",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.55)"
       ]
     },
     {
@@ -962,6 +1898,18 @@
       ]
     },
     {
+      "name": "uf-color-white-57",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.57)"
+      ]
+    },
+    {
       "name": "uf-color-white-58",
       "sheet": "color",
       "profile": "design-system",
@@ -971,6 +1919,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.58)"
+      ]
+    },
+    {
+      "name": "uf-color-white-59",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.59)"
       ]
     },
     {
@@ -986,6 +1946,18 @@
       ]
     },
     {
+      "name": "uf-color-white-61",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.61)"
+      ]
+    },
+    {
       "name": "uf-color-white-62",
       "sheet": "color",
       "profile": "design-system",
@@ -995,6 +1967,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.62)"
+      ]
+    },
+    {
+      "name": "uf-color-white-63",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.63)"
       ]
     },
     {
@@ -1010,6 +1994,18 @@
       ]
     },
     {
+      "name": "uf-color-white-65",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.65)"
+      ]
+    },
+    {
       "name": "uf-color-white-66",
       "sheet": "color",
       "profile": "design-system",
@@ -1019,6 +2015,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.66)"
+      ]
+    },
+    {
+      "name": "uf-color-white-67",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.67)"
       ]
     },
     {
@@ -1034,6 +2042,18 @@
       ]
     },
     {
+      "name": "uf-color-white-69",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.69)"
+      ]
+    },
+    {
       "name": "uf-color-white-70",
       "sheet": "color",
       "profile": "design-system",
@@ -1043,6 +2063,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.7)"
+      ]
+    },
+    {
+      "name": "uf-color-white-71",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.71)"
       ]
     },
     {
@@ -1058,6 +2090,18 @@
       ]
     },
     {
+      "name": "uf-color-white-73",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.73)"
+      ]
+    },
+    {
       "name": "uf-color-white-74",
       "sheet": "color",
       "profile": "design-system",
@@ -1067,6 +2111,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.74)"
+      ]
+    },
+    {
+      "name": "uf-color-white-75",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.75)"
       ]
     },
     {
@@ -1082,6 +2138,18 @@
       ]
     },
     {
+      "name": "uf-color-white-77",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.77)"
+      ]
+    },
+    {
       "name": "uf-color-white-78",
       "sheet": "color",
       "profile": "design-system",
@@ -1091,6 +2159,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.78)"
+      ]
+    },
+    {
+      "name": "uf-color-white-79",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.79)"
       ]
     },
     {
@@ -1106,6 +2186,18 @@
       ]
     },
     {
+      "name": "uf-color-white-81",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.81)"
+      ]
+    },
+    {
       "name": "uf-color-white-82",
       "sheet": "color",
       "profile": "design-system",
@@ -1115,6 +2207,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.82)"
+      ]
+    },
+    {
+      "name": "uf-color-white-83",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.83)"
       ]
     },
     {
@@ -1130,6 +2234,18 @@
       ]
     },
     {
+      "name": "uf-color-white-85",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.85)"
+      ]
+    },
+    {
       "name": "uf-color-white-86",
       "sheet": "color",
       "profile": "design-system",
@@ -1139,6 +2255,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.86)"
+      ]
+    },
+    {
+      "name": "uf-color-white-87",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.87)"
       ]
     },
     {
@@ -1154,6 +2282,18 @@
       ]
     },
     {
+      "name": "uf-color-white-89",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.89)"
+      ]
+    },
+    {
       "name": "uf-color-white-90",
       "sheet": "color",
       "profile": "design-system",
@@ -1163,6 +2303,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.9)"
+      ]
+    },
+    {
+      "name": "uf-color-white-91",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.91)"
       ]
     },
     {
@@ -1178,6 +2330,18 @@
       ]
     },
     {
+      "name": "uf-color-white-93",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.93)"
+      ]
+    },
+    {
       "name": "uf-color-white-94",
       "sheet": "color",
       "profile": "design-system",
@@ -1187,6 +2351,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.94)"
+      ]
+    },
+    {
+      "name": "uf-color-white-95",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.95)"
       ]
     },
     {
@@ -1202,6 +2378,18 @@
       ]
     },
     {
+      "name": "uf-color-white-97",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.97)"
+      ]
+    },
+    {
       "name": "uf-color-white-98",
       "sheet": "color",
       "profile": "design-system",
@@ -1211,6 +2399,18 @@
       ],
       "values": [
         "rgba(255, 255, 255, 0.98)"
+      ]
+    },
+    {
+      "name": "uf-color-white-99",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "rgba(255, 255, 255, 0.99)"
       ]
     },
     {
@@ -1238,6 +2438,18 @@
       ]
     },
     {
+      "name": "black-1",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-1)"
+      ]
+    },
+    {
       "name": "black-2",
       "sheet": "color",
       "profile": "design-system",
@@ -1247,6 +2459,18 @@
       ],
       "values": [
         "var(--uf-color-black-2)"
+      ]
+    },
+    {
+      "name": "black-3",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-3)"
       ]
     },
     {
@@ -1262,6 +2486,18 @@
       ]
     },
     {
+      "name": "black-5",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-5)"
+      ]
+    },
+    {
       "name": "black-6",
       "sheet": "color",
       "profile": "design-system",
@@ -1271,6 +2507,18 @@
       ],
       "values": [
         "var(--uf-color-black-6)"
+      ]
+    },
+    {
+      "name": "black-7",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-7)"
       ]
     },
     {
@@ -1286,6 +2534,18 @@
       ]
     },
     {
+      "name": "black-9",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-9)"
+      ]
+    },
+    {
       "name": "black-10",
       "sheet": "color",
       "profile": "design-system",
@@ -1295,6 +2555,18 @@
       ],
       "values": [
         "var(--uf-color-black-10)"
+      ]
+    },
+    {
+      "name": "black-11",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-11)"
       ]
     },
     {
@@ -1310,6 +2582,18 @@
       ]
     },
     {
+      "name": "black-13",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-13)"
+      ]
+    },
+    {
       "name": "black-14",
       "sheet": "color",
       "profile": "design-system",
@@ -1319,6 +2603,18 @@
       ],
       "values": [
         "var(--uf-color-black-14)"
+      ]
+    },
+    {
+      "name": "black-15",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-15)"
       ]
     },
     {
@@ -1334,6 +2630,18 @@
       ]
     },
     {
+      "name": "black-17",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-17)"
+      ]
+    },
+    {
       "name": "black-18",
       "sheet": "color",
       "profile": "design-system",
@@ -1343,6 +2651,18 @@
       ],
       "values": [
         "var(--uf-color-black-18)"
+      ]
+    },
+    {
+      "name": "black-19",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-19)"
       ]
     },
     {
@@ -1358,6 +2678,18 @@
       ]
     },
     {
+      "name": "black-21",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-21)"
+      ]
+    },
+    {
       "name": "black-22",
       "sheet": "color",
       "profile": "design-system",
@@ -1367,6 +2699,18 @@
       ],
       "values": [
         "var(--uf-color-black-22)"
+      ]
+    },
+    {
+      "name": "black-23",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-23)"
       ]
     },
     {
@@ -1382,6 +2726,18 @@
       ]
     },
     {
+      "name": "black-25",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-25)"
+      ]
+    },
+    {
       "name": "black-26",
       "sheet": "color",
       "profile": "design-system",
@@ -1391,6 +2747,18 @@
       ],
       "values": [
         "var(--uf-color-black-26)"
+      ]
+    },
+    {
+      "name": "black-27",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-27)"
       ]
     },
     {
@@ -1406,6 +2774,18 @@
       ]
     },
     {
+      "name": "black-29",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-29)"
+      ]
+    },
+    {
       "name": "black-30",
       "sheet": "color",
       "profile": "design-system",
@@ -1415,6 +2795,18 @@
       ],
       "values": [
         "var(--uf-color-black-30)"
+      ]
+    },
+    {
+      "name": "black-31",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-31)"
       ]
     },
     {
@@ -1430,6 +2822,18 @@
       ]
     },
     {
+      "name": "black-33",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-33)"
+      ]
+    },
+    {
       "name": "black-34",
       "sheet": "color",
       "profile": "design-system",
@@ -1439,6 +2843,18 @@
       ],
       "values": [
         "var(--uf-color-black-34)"
+      ]
+    },
+    {
+      "name": "black-35",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-35)"
       ]
     },
     {
@@ -1454,6 +2870,18 @@
       ]
     },
     {
+      "name": "black-37",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-37)"
+      ]
+    },
+    {
       "name": "black-38",
       "sheet": "color",
       "profile": "design-system",
@@ -1463,6 +2891,18 @@
       ],
       "values": [
         "var(--uf-color-black-38)"
+      ]
+    },
+    {
+      "name": "black-39",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-39)"
       ]
     },
     {
@@ -1478,6 +2918,18 @@
       ]
     },
     {
+      "name": "black-41",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-41)"
+      ]
+    },
+    {
       "name": "black-42",
       "sheet": "color",
       "profile": "design-system",
@@ -1487,6 +2939,18 @@
       ],
       "values": [
         "var(--uf-color-black-42)"
+      ]
+    },
+    {
+      "name": "black-43",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-43)"
       ]
     },
     {
@@ -1502,6 +2966,18 @@
       ]
     },
     {
+      "name": "black-45",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-45)"
+      ]
+    },
+    {
       "name": "black-46",
       "sheet": "color",
       "profile": "design-system",
@@ -1511,6 +2987,18 @@
       ],
       "values": [
         "var(--uf-color-black-46)"
+      ]
+    },
+    {
+      "name": "black-47",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-47)"
       ]
     },
     {
@@ -1526,6 +3014,18 @@
       ]
     },
     {
+      "name": "black-49",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-49)"
+      ]
+    },
+    {
       "name": "black-50",
       "sheet": "color",
       "profile": "design-system",
@@ -1535,6 +3035,18 @@
       ],
       "values": [
         "var(--uf-color-black-50)"
+      ]
+    },
+    {
+      "name": "black-51",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-51)"
       ]
     },
     {
@@ -1550,6 +3062,18 @@
       ]
     },
     {
+      "name": "black-53",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-53)"
+      ]
+    },
+    {
       "name": "black-54",
       "sheet": "color",
       "profile": "design-system",
@@ -1559,6 +3083,18 @@
       ],
       "values": [
         "var(--uf-color-black-54)"
+      ]
+    },
+    {
+      "name": "black-55",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-55)"
       ]
     },
     {
@@ -1574,6 +3110,18 @@
       ]
     },
     {
+      "name": "black-57",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-57)"
+      ]
+    },
+    {
       "name": "black-58",
       "sheet": "color",
       "profile": "design-system",
@@ -1583,6 +3131,18 @@
       ],
       "values": [
         "var(--uf-color-black-58)"
+      ]
+    },
+    {
+      "name": "black-59",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-59)"
       ]
     },
     {
@@ -1598,6 +3158,18 @@
       ]
     },
     {
+      "name": "black-61",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-61)"
+      ]
+    },
+    {
       "name": "black-62",
       "sheet": "color",
       "profile": "design-system",
@@ -1607,6 +3179,18 @@
       ],
       "values": [
         "var(--uf-color-black-62)"
+      ]
+    },
+    {
+      "name": "black-63",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-63)"
       ]
     },
     {
@@ -1622,6 +3206,18 @@
       ]
     },
     {
+      "name": "black-65",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-65)"
+      ]
+    },
+    {
       "name": "black-66",
       "sheet": "color",
       "profile": "design-system",
@@ -1631,6 +3227,18 @@
       ],
       "values": [
         "var(--uf-color-black-66)"
+      ]
+    },
+    {
+      "name": "black-67",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-67)"
       ]
     },
     {
@@ -1646,6 +3254,18 @@
       ]
     },
     {
+      "name": "black-69",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-69)"
+      ]
+    },
+    {
       "name": "black-70",
       "sheet": "color",
       "profile": "design-system",
@@ -1655,6 +3275,18 @@
       ],
       "values": [
         "var(--uf-color-black-70)"
+      ]
+    },
+    {
+      "name": "black-71",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-71)"
       ]
     },
     {
@@ -1670,6 +3302,18 @@
       ]
     },
     {
+      "name": "black-73",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-73)"
+      ]
+    },
+    {
       "name": "black-74",
       "sheet": "color",
       "profile": "design-system",
@@ -1679,6 +3323,18 @@
       ],
       "values": [
         "var(--uf-color-black-74)"
+      ]
+    },
+    {
+      "name": "black-75",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-75)"
       ]
     },
     {
@@ -1694,6 +3350,18 @@
       ]
     },
     {
+      "name": "black-77",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-77)"
+      ]
+    },
+    {
       "name": "black-78",
       "sheet": "color",
       "profile": "design-system",
@@ -1703,6 +3371,18 @@
       ],
       "values": [
         "var(--uf-color-black-78)"
+      ]
+    },
+    {
+      "name": "black-79",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-79)"
       ]
     },
     {
@@ -1718,6 +3398,18 @@
       ]
     },
     {
+      "name": "black-81",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-81)"
+      ]
+    },
+    {
       "name": "black-82",
       "sheet": "color",
       "profile": "design-system",
@@ -1727,6 +3419,18 @@
       ],
       "values": [
         "var(--uf-color-black-82)"
+      ]
+    },
+    {
+      "name": "black-83",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-83)"
       ]
     },
     {
@@ -1742,6 +3446,18 @@
       ]
     },
     {
+      "name": "black-85",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-85)"
+      ]
+    },
+    {
       "name": "black-86",
       "sheet": "color",
       "profile": "design-system",
@@ -1751,6 +3467,18 @@
       ],
       "values": [
         "var(--uf-color-black-86)"
+      ]
+    },
+    {
+      "name": "black-87",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-87)"
       ]
     },
     {
@@ -1766,6 +3494,18 @@
       ]
     },
     {
+      "name": "black-89",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-89)"
+      ]
+    },
+    {
       "name": "black-90",
       "sheet": "color",
       "profile": "design-system",
@@ -1775,6 +3515,18 @@
       ],
       "values": [
         "var(--uf-color-black-90)"
+      ]
+    },
+    {
+      "name": "black-91",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-91)"
       ]
     },
     {
@@ -1790,6 +3542,18 @@
       ]
     },
     {
+      "name": "black-93",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-93)"
+      ]
+    },
+    {
       "name": "black-94",
       "sheet": "color",
       "profile": "design-system",
@@ -1799,6 +3563,18 @@
       ],
       "values": [
         "var(--uf-color-black-94)"
+      ]
+    },
+    {
+      "name": "black-95",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-95)"
       ]
     },
     {
@@ -1814,6 +3590,18 @@
       ]
     },
     {
+      "name": "black-97",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-97)"
+      ]
+    },
+    {
       "name": "black-98",
       "sheet": "color",
       "profile": "design-system",
@@ -1823,6 +3611,18 @@
       ],
       "values": [
         "var(--uf-color-black-98)"
+      ]
+    },
+    {
+      "name": "black-99",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-black-99)"
       ]
     },
     {
@@ -1850,6 +3650,18 @@
       ]
     },
     {
+      "name": "white-1",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-1)"
+      ]
+    },
+    {
       "name": "white-2",
       "sheet": "color",
       "profile": "design-system",
@@ -1859,6 +3671,18 @@
       ],
       "values": [
         "var(--uf-color-white-2)"
+      ]
+    },
+    {
+      "name": "white-3",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-3)"
       ]
     },
     {
@@ -1874,6 +3698,18 @@
       ]
     },
     {
+      "name": "white-5",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-5)"
+      ]
+    },
+    {
       "name": "white-6",
       "sheet": "color",
       "profile": "design-system",
@@ -1883,6 +3719,18 @@
       ],
       "values": [
         "var(--uf-color-white-6)"
+      ]
+    },
+    {
+      "name": "white-7",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-7)"
       ]
     },
     {
@@ -1898,6 +3746,18 @@
       ]
     },
     {
+      "name": "white-9",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-9)"
+      ]
+    },
+    {
       "name": "white-10",
       "sheet": "color",
       "profile": "design-system",
@@ -1907,6 +3767,18 @@
       ],
       "values": [
         "var(--uf-color-white-10)"
+      ]
+    },
+    {
+      "name": "white-11",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-11)"
       ]
     },
     {
@@ -1922,6 +3794,18 @@
       ]
     },
     {
+      "name": "white-13",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-13)"
+      ]
+    },
+    {
       "name": "white-14",
       "sheet": "color",
       "profile": "design-system",
@@ -1931,6 +3815,18 @@
       ],
       "values": [
         "var(--uf-color-white-14)"
+      ]
+    },
+    {
+      "name": "white-15",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-15)"
       ]
     },
     {
@@ -1946,6 +3842,18 @@
       ]
     },
     {
+      "name": "white-17",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-17)"
+      ]
+    },
+    {
       "name": "white-18",
       "sheet": "color",
       "profile": "design-system",
@@ -1955,6 +3863,18 @@
       ],
       "values": [
         "var(--uf-color-white-18)"
+      ]
+    },
+    {
+      "name": "white-19",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-19)"
       ]
     },
     {
@@ -1970,6 +3890,18 @@
       ]
     },
     {
+      "name": "white-21",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-21)"
+      ]
+    },
+    {
       "name": "white-22",
       "sheet": "color",
       "profile": "design-system",
@@ -1979,6 +3911,18 @@
       ],
       "values": [
         "var(--uf-color-white-22)"
+      ]
+    },
+    {
+      "name": "white-23",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-23)"
       ]
     },
     {
@@ -1994,6 +3938,18 @@
       ]
     },
     {
+      "name": "white-25",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-25)"
+      ]
+    },
+    {
       "name": "white-26",
       "sheet": "color",
       "profile": "design-system",
@@ -2003,6 +3959,18 @@
       ],
       "values": [
         "var(--uf-color-white-26)"
+      ]
+    },
+    {
+      "name": "white-27",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-27)"
       ]
     },
     {
@@ -2018,6 +3986,18 @@
       ]
     },
     {
+      "name": "white-29",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-29)"
+      ]
+    },
+    {
       "name": "white-30",
       "sheet": "color",
       "profile": "design-system",
@@ -2027,6 +4007,18 @@
       ],
       "values": [
         "var(--uf-color-white-30)"
+      ]
+    },
+    {
+      "name": "white-31",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-31)"
       ]
     },
     {
@@ -2042,6 +4034,18 @@
       ]
     },
     {
+      "name": "white-33",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-33)"
+      ]
+    },
+    {
       "name": "white-34",
       "sheet": "color",
       "profile": "design-system",
@@ -2051,6 +4055,18 @@
       ],
       "values": [
         "var(--uf-color-white-34)"
+      ]
+    },
+    {
+      "name": "white-35",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-35)"
       ]
     },
     {
@@ -2066,6 +4082,18 @@
       ]
     },
     {
+      "name": "white-37",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-37)"
+      ]
+    },
+    {
       "name": "white-38",
       "sheet": "color",
       "profile": "design-system",
@@ -2075,6 +4103,18 @@
       ],
       "values": [
         "var(--uf-color-white-38)"
+      ]
+    },
+    {
+      "name": "white-39",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-39)"
       ]
     },
     {
@@ -2090,6 +4130,18 @@
       ]
     },
     {
+      "name": "white-41",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-41)"
+      ]
+    },
+    {
       "name": "white-42",
       "sheet": "color",
       "profile": "design-system",
@@ -2099,6 +4151,18 @@
       ],
       "values": [
         "var(--uf-color-white-42)"
+      ]
+    },
+    {
+      "name": "white-43",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-43)"
       ]
     },
     {
@@ -2114,6 +4178,18 @@
       ]
     },
     {
+      "name": "white-45",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-45)"
+      ]
+    },
+    {
       "name": "white-46",
       "sheet": "color",
       "profile": "design-system",
@@ -2123,6 +4199,18 @@
       ],
       "values": [
         "var(--uf-color-white-46)"
+      ]
+    },
+    {
+      "name": "white-47",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-47)"
       ]
     },
     {
@@ -2138,6 +4226,18 @@
       ]
     },
     {
+      "name": "white-49",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-49)"
+      ]
+    },
+    {
       "name": "white-50",
       "sheet": "color",
       "profile": "design-system",
@@ -2147,6 +4247,18 @@
       ],
       "values": [
         "var(--uf-color-white-50)"
+      ]
+    },
+    {
+      "name": "white-51",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-51)"
       ]
     },
     {
@@ -2162,6 +4274,18 @@
       ]
     },
     {
+      "name": "white-53",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-53)"
+      ]
+    },
+    {
       "name": "white-54",
       "sheet": "color",
       "profile": "design-system",
@@ -2171,6 +4295,18 @@
       ],
       "values": [
         "var(--uf-color-white-54)"
+      ]
+    },
+    {
+      "name": "white-55",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-55)"
       ]
     },
     {
@@ -2186,6 +4322,18 @@
       ]
     },
     {
+      "name": "white-57",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-57)"
+      ]
+    },
+    {
       "name": "white-58",
       "sheet": "color",
       "profile": "design-system",
@@ -2195,6 +4343,18 @@
       ],
       "values": [
         "var(--uf-color-white-58)"
+      ]
+    },
+    {
+      "name": "white-59",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-59)"
       ]
     },
     {
@@ -2210,6 +4370,18 @@
       ]
     },
     {
+      "name": "white-61",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-61)"
+      ]
+    },
+    {
       "name": "white-62",
       "sheet": "color",
       "profile": "design-system",
@@ -2219,6 +4391,18 @@
       ],
       "values": [
         "var(--uf-color-white-62)"
+      ]
+    },
+    {
+      "name": "white-63",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-63)"
       ]
     },
     {
@@ -2234,6 +4418,18 @@
       ]
     },
     {
+      "name": "white-65",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-65)"
+      ]
+    },
+    {
       "name": "white-66",
       "sheet": "color",
       "profile": "design-system",
@@ -2243,6 +4439,18 @@
       ],
       "values": [
         "var(--uf-color-white-66)"
+      ]
+    },
+    {
+      "name": "white-67",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-67)"
       ]
     },
     {
@@ -2258,6 +4466,18 @@
       ]
     },
     {
+      "name": "white-69",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-69)"
+      ]
+    },
+    {
       "name": "white-70",
       "sheet": "color",
       "profile": "design-system",
@@ -2267,6 +4487,18 @@
       ],
       "values": [
         "var(--uf-color-white-70)"
+      ]
+    },
+    {
+      "name": "white-71",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-71)"
       ]
     },
     {
@@ -2282,6 +4514,18 @@
       ]
     },
     {
+      "name": "white-73",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-73)"
+      ]
+    },
+    {
       "name": "white-74",
       "sheet": "color",
       "profile": "design-system",
@@ -2291,6 +4535,18 @@
       ],
       "values": [
         "var(--uf-color-white-74)"
+      ]
+    },
+    {
+      "name": "white-75",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-75)"
       ]
     },
     {
@@ -2306,6 +4562,18 @@
       ]
     },
     {
+      "name": "white-77",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-77)"
+      ]
+    },
+    {
       "name": "white-78",
       "sheet": "color",
       "profile": "design-system",
@@ -2315,6 +4583,18 @@
       ],
       "values": [
         "var(--uf-color-white-78)"
+      ]
+    },
+    {
+      "name": "white-79",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-79)"
       ]
     },
     {
@@ -2330,6 +4610,18 @@
       ]
     },
     {
+      "name": "white-81",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-81)"
+      ]
+    },
+    {
       "name": "white-82",
       "sheet": "color",
       "profile": "design-system",
@@ -2339,6 +4631,18 @@
       ],
       "values": [
         "var(--uf-color-white-82)"
+      ]
+    },
+    {
+      "name": "white-83",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-83)"
       ]
     },
     {
@@ -2354,6 +4658,18 @@
       ]
     },
     {
+      "name": "white-85",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-85)"
+      ]
+    },
+    {
       "name": "white-86",
       "sheet": "color",
       "profile": "design-system",
@@ -2363,6 +4679,18 @@
       ],
       "values": [
         "var(--uf-color-white-86)"
+      ]
+    },
+    {
+      "name": "white-87",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-87)"
       ]
     },
     {
@@ -2378,6 +4706,18 @@
       ]
     },
     {
+      "name": "white-89",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-89)"
+      ]
+    },
+    {
       "name": "white-90",
       "sheet": "color",
       "profile": "design-system",
@@ -2387,6 +4727,18 @@
       ],
       "values": [
         "var(--uf-color-white-90)"
+      ]
+    },
+    {
+      "name": "white-91",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-91)"
       ]
     },
     {
@@ -2402,6 +4754,18 @@
       ]
     },
     {
+      "name": "white-93",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-93)"
+      ]
+    },
+    {
       "name": "white-94",
       "sheet": "color",
       "profile": "design-system",
@@ -2411,6 +4775,18 @@
       ],
       "values": [
         "var(--uf-color-white-94)"
+      ]
+    },
+    {
+      "name": "white-95",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-95)"
       ]
     },
     {
@@ -2426,6 +4802,18 @@
       ]
     },
     {
+      "name": "white-97",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-97)"
+      ]
+    },
+    {
       "name": "white-98",
       "sheet": "color",
       "profile": "design-system",
@@ -2435,6 +4823,18 @@
       ],
       "values": [
         "var(--uf-color-white-98)"
+      ]
+    },
+    {
+      "name": "white-99",
+      "sheet": "color",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-color-white-99)"
       ]
     },
     {
@@ -2459,8 +4859,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-24)",
-        "var(--uf-color-black-24)"
+        "var(--uf-theme-data-amber)",
+        "var(--uf-theme-data-amber)"
       ]
     },
     {
@@ -2473,8 +4873,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-32)",
-        "var(--uf-color-black-32)"
+        "var(--uf-theme-data-blue)",
+        "var(--uf-theme-data-blue)"
       ]
     },
     {
@@ -2487,8 +4887,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-38)",
-        "var(--uf-color-black-38)"
+        "var(--uf-theme-data-blue-soft)",
+        "var(--uf-theme-data-blue-soft)"
       ]
     },
     {
@@ -2501,8 +4901,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-44)",
-        "var(--uf-color-black-44)"
+        "var(--uf-theme-data-cyan)",
+        "var(--uf-theme-data-cyan)"
       ]
     },
     {
@@ -2515,8 +4915,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-50)",
-        "var(--uf-color-black-50)"
+        "var(--uf-theme-data-green)",
+        "var(--uf-theme-data-green)"
       ]
     },
     {
@@ -2529,8 +4929,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-56)",
-        "var(--uf-color-black-56)"
+        "var(--uf-theme-data-lime)",
+        "var(--uf-theme-data-lime)"
       ]
     },
     {
@@ -2543,8 +4943,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-62)",
-        "var(--uf-color-black-62)"
+        "var(--uf-theme-data-orange)",
+        "var(--uf-theme-data-orange)"
       ]
     },
     {
@@ -2557,8 +4957,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-68)",
-        "var(--uf-color-black-68)"
+        "var(--uf-theme-data-orange-soft)",
+        "var(--uf-theme-data-orange-soft)"
       ]
     },
     {
@@ -2571,8 +4971,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-74)",
-        "var(--uf-color-black-74)"
+        "var(--uf-theme-data-pink)",
+        "var(--uf-theme-data-pink)"
       ]
     },
     {
@@ -2585,8 +4985,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-80)",
-        "var(--uf-color-black-80)"
+        "var(--uf-theme-data-purple)",
+        "var(--uf-theme-data-purple)"
       ]
     },
     {
@@ -2599,8 +4999,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-86)",
-        "var(--uf-color-black-86)"
+        "var(--uf-theme-data-purple-soft)",
+        "var(--uf-theme-data-purple-soft)"
       ]
     },
     {
@@ -2613,8 +5013,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-92)",
-        "var(--uf-color-black-92)"
+        "var(--uf-theme-data-rose)",
+        "var(--uf-theme-data-rose)"
       ]
     },
     {
@@ -2627,8 +5027,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-100)",
-        "var(--uf-color-black-100)"
+        "var(--uf-theme-data-success)",
+        "var(--uf-theme-data-success)"
       ]
     },
     {
@@ -2641,8 +5041,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-72)",
-        "var(--uf-color-black-72)"
+        "var(--uf-theme-data-teal)",
+        "var(--uf-theme-data-teal)"
       ]
     },
     {
@@ -2655,8 +5055,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-88)",
-        "var(--uf-color-black-88)"
+        "var(--uf-theme-data-violet)",
+        "var(--uf-theme-data-violet)"
       ]
     },
     {
@@ -3214,6 +5614,30 @@
       ]
     },
     {
+      "name": "uf-icon-label-gap",
+      "sheet": "geometry",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/geometry.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "var(--uf-spacing-2)"
+      ]
+    },
+    {
+      "name": "uf-separator-inset-inline",
+      "sheet": "geometry",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/geometry.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "0px"
+      ]
+    },
+    {
       "name": "uf-motion-instant",
       "sheet": "motion",
       "profile": "design-system",
@@ -3307,8 +5731,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-12)",
-        "var(--uf-color-black-8)"
+        "var(--uf-theme-active)",
+        "var(--uf-theme-active)"
       ]
     },
     {
@@ -3335,8 +5759,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-8)",
-        "var(--uf-color-black-6)"
+        "var(--uf-theme-hover)",
+        "var(--uf-theme-hover)"
       ]
     },
     {
@@ -3391,8 +5815,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-88)",
-        "var(--uf-color-black-88)"
+        "var(--uf-theme-accent-hover)",
+        "var(--uf-theme-accent-hover)"
       ]
     },
     {
@@ -3405,8 +5829,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-88)",
-        "var(--uf-color-black-88)"
+        "var(--uf-theme-primary-hover-bg)",
+        "var(--uf-theme-primary-hover-bg)"
       ]
     },
     {
@@ -3478,6 +5902,20 @@
       ]
     },
     {
+      "name": "uf-color-slider-fill",
+      "sheet": "semantic-action",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-theme-slider-fill)",
+        "var(--uf-theme-slider-fill)"
+      ]
+    },
+    {
       "name": "uf-color-foreground",
       "sheet": "semantic-content",
       "profile": "design-system",
@@ -3487,8 +5925,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-92)",
-        "var(--uf-color-black-88)"
+        "var(--uf-theme-foreground)",
+        "var(--uf-theme-foreground)"
       ]
     },
     {
@@ -3529,8 +5967,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-68)",
-        "var(--uf-color-black-60)"
+        "var(--uf-theme-text-secondary)",
+        "var(--uf-theme-text-secondary)"
       ]
     },
     {
@@ -3543,8 +5981,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-text-secondary)",
-        "var(--uf-color-text-secondary)"
+        "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)",
+        "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)"
       ]
     },
     {
@@ -3571,8 +6009,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-100)",
-        "var(--uf-color-black-100)"
+        "var(--uf-theme-active-text)",
+        "var(--uf-theme-active-text)"
       ]
     },
     {
@@ -3585,8 +6023,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-100)",
-        "var(--uf-color-black-100)"
+        "var(--uf-theme-primary)",
+        "var(--uf-theme-primary)"
       ]
     },
     {
@@ -3599,8 +6037,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-100)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-primary-fg)",
+        "var(--uf-theme-primary-fg)"
       ]
     },
     {
@@ -3613,8 +6051,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-100)",
-        "var(--uf-color-black-100)"
+        "var(--uf-theme-success)",
+        "var(--uf-theme-success)"
       ]
     },
     {
@@ -3627,8 +6065,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-16)",
-        "var(--uf-color-black-12)"
+        "var(--uf-theme-success-soft)",
+        "var(--uf-theme-success-soft)"
       ]
     },
     {
@@ -3641,8 +6079,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-100)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-success-foreground)",
+        "var(--uf-theme-success-foreground)"
       ]
     },
     {
@@ -3669,8 +6107,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-88)",
-        "var(--uf-color-black-88)"
+        "var(--uf-theme-error)",
+        "var(--uf-theme-error)"
       ]
     },
     {
@@ -3683,8 +6121,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-20)",
-        "var(--uf-color-black-16)"
+        "var(--uf-theme-error-soft)",
+        "var(--uf-theme-error-soft)"
       ]
     },
     {
@@ -3697,8 +6135,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-100)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-error-foreground)",
+        "var(--uf-theme-error-foreground)"
       ]
     },
     {
@@ -3725,8 +6163,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-72)",
-        "var(--uf-color-black-72)"
+        "var(--uf-theme-warning)",
+        "var(--uf-theme-warning)"
       ]
     },
     {
@@ -3739,8 +6177,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-14)",
-        "var(--uf-color-black-12)"
+        "var(--uf-theme-warning-soft)",
+        "var(--uf-theme-warning-soft)"
       ]
     },
     {
@@ -3753,8 +6191,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-100)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-warning-foreground)",
+        "var(--uf-theme-warning-foreground)"
       ]
     },
     {
@@ -3781,8 +6219,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-60)",
-        "var(--uf-color-black-60)"
+        "var(--uf-theme-info)",
+        "var(--uf-theme-info)"
       ]
     },
     {
@@ -3795,8 +6233,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-12)",
-        "var(--uf-color-black-10)"
+        "var(--uf-theme-info-soft)",
+        "var(--uf-theme-info-soft)"
       ]
     },
     {
@@ -3809,8 +6247,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-100)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-info-foreground)",
+        "var(--uf-theme-info-foreground)"
       ]
     },
     {
@@ -3963,8 +6401,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-96)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-background)",
+        "var(--uf-theme-background)"
       ]
     },
     {
@@ -3991,8 +6429,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-96)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-panel)",
+        "var(--uf-theme-panel)"
       ]
     },
     {
@@ -4047,8 +6485,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-96)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-bg-code)",
+        "var(--uf-theme-bg-code)"
       ]
     },
     {
@@ -4061,8 +6499,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-20)",
-        "var(--uf-color-black-12)"
+        "var(--uf-theme-border)",
+        "var(--uf-theme-border)"
       ]
     },
     {
@@ -4075,8 +6513,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-24)",
-        "var(--uf-color-black-24)"
+        "var(--uf-theme-border-hover)",
+        "var(--uf-theme-border-hover)"
       ]
     },
     {
@@ -4089,8 +6527,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-8)",
-        "var(--uf-color-black-6)"
+        "var(--uf-theme-border-subtle)",
+        "var(--uf-theme-border-subtle)"
       ]
     },
     {
@@ -4103,8 +6541,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-88)",
-        "var(--uf-color-black-88)"
+        "var(--uf-theme-ring)",
+        "var(--uf-theme-ring)"
       ]
     },
     {
@@ -4117,8 +6555,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-40)",
-        "var(--uf-color-black-42)"
+        "var(--uf-theme-glyph-line)",
+        "var(--uf-theme-glyph-line)"
       ]
     },
     {
@@ -4131,8 +6569,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-0)",
-        "var(--uf-color-black-0)"
+        "var(--uf-theme-overlay-backdrop-bg)",
+        "var(--uf-theme-overlay-backdrop-bg)"
       ]
     },
     {
@@ -4159,8 +6597,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-96)",
-        "var(--uf-color-white-100)"
+        "var(--uf-theme-overlay-surface-underlay-bg)",
+        "var(--uf-theme-overlay-surface-underlay-bg)"
       ]
     },
     {
@@ -4187,8 +6625,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-0)",
-        "var(--uf-color-black-0)"
+        "var(--uf-theme-overlay-header-bg)",
+        "var(--uf-theme-overlay-header-bg)"
       ]
     },
     {
@@ -4271,8 +6709,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-overlay-surface-border)",
-        "var(--uf-overlay-surface-border)"
+        "var(--uf-theme-dropdown-surface-border)",
+        "var(--uf-theme-dropdown-surface-border)"
       ]
     },
     {
@@ -4313,8 +6751,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-92)",
-        "var(--uf-color-white-92)"
+        "var(--uf-theme-tooltip-fg)",
+        "var(--uf-theme-tooltip-fg)"
       ]
     },
     {
@@ -4327,8 +6765,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-20)",
-        "var(--uf-color-white-20)"
+        "var(--uf-theme-tooltip-border)",
+        "var(--uf-theme-tooltip-border)"
       ]
     },
     {
@@ -4442,7 +6880,7 @@
         ":root"
       ],
       "values": [
-        "4px"
+        "6px"
       ]
     },
     {
@@ -4454,7 +6892,7 @@
         ":root"
       ],
       "values": [
-        "8px"
+        "12px"
       ]
     },
     {
@@ -4466,7 +6904,7 @@
         ":root"
       ],
       "values": [
-        "12px"
+        "16px"
       ]
     },
     {
@@ -4478,7 +6916,7 @@
         ":root"
       ],
       "values": [
-        "16px"
+        "20px"
       ]
     },
     {
@@ -4878,6 +7316,762 @@
       ]
     },
     {
+      "name": "uf-theme-data-amber",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-24)",
+        "var(--uf-color-black-24)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-blue",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-32)",
+        "var(--uf-color-black-32)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-blue-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-38)",
+        "var(--uf-color-black-38)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-cyan",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-44)",
+        "var(--uf-color-black-44)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-green",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-50)",
+        "var(--uf-color-black-50)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-lime",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-56)",
+        "var(--uf-color-black-56)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-orange",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-62)",
+        "var(--uf-color-black-62)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-orange-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-68)",
+        "var(--uf-color-black-68)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-pink",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-74)",
+        "var(--uf-color-black-74)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-purple",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-80)",
+        "var(--uf-color-black-80)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-purple-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-86)",
+        "var(--uf-color-black-86)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-rose",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-92)",
+        "var(--uf-color-black-92)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-success",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-100)",
+        "var(--uf-color-black-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-teal",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-72)",
+        "var(--uf-color-black-72)"
+      ]
+    },
+    {
+      "name": "uf-theme-data-violet",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-88)",
+        "var(--uf-color-black-88)"
+      ]
+    },
+    {
+      "name": "uf-theme-active",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-12)",
+        "var(--uf-color-black-8)"
+      ]
+    },
+    {
+      "name": "uf-theme-hover",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-8)",
+        "var(--uf-color-black-6)"
+      ]
+    },
+    {
+      "name": "uf-theme-accent-hover",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-88)",
+        "var(--uf-color-black-88)"
+      ]
+    },
+    {
+      "name": "uf-theme-primary-hover-bg",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-88)",
+        "var(--uf-color-black-88)"
+      ]
+    },
+    {
+      "name": "uf-theme-slider-fill",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-16)",
+        "var(--uf-color-black-14)"
+      ]
+    },
+    {
+      "name": "uf-theme-foreground",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-92)",
+        "var(--uf-color-black-88)"
+      ]
+    },
+    {
+      "name": "uf-theme-text-secondary",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-68)",
+        "var(--uf-color-black-60)"
+      ]
+    },
+    {
+      "name": "uf-theme-active-text",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-100)",
+        "var(--uf-color-black-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-primary",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-100)",
+        "var(--uf-color-black-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-primary-fg",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-100)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-success",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-100)",
+        "var(--uf-color-black-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-success-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-16)",
+        "var(--uf-color-black-12)"
+      ]
+    },
+    {
+      "name": "uf-theme-success-foreground",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-100)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-error",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-88)",
+        "var(--uf-color-black-88)"
+      ]
+    },
+    {
+      "name": "uf-theme-error-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-20)",
+        "var(--uf-color-black-16)"
+      ]
+    },
+    {
+      "name": "uf-theme-error-foreground",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-100)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-warning",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-72)",
+        "var(--uf-color-black-72)"
+      ]
+    },
+    {
+      "name": "uf-theme-warning-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-14)",
+        "var(--uf-color-black-12)"
+      ]
+    },
+    {
+      "name": "uf-theme-warning-foreground",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-100)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-info",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-60)",
+        "var(--uf-color-black-60)"
+      ]
+    },
+    {
+      "name": "uf-theme-info-soft",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-12)",
+        "var(--uf-color-black-10)"
+      ]
+    },
+    {
+      "name": "uf-theme-info-foreground",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-100)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-background",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-96)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-panel",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-96)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-bg-code",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-96)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-border",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-20)",
+        "var(--uf-color-black-12)"
+      ]
+    },
+    {
+      "name": "uf-theme-border-hover",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-24)",
+        "var(--uf-color-black-24)"
+      ]
+    },
+    {
+      "name": "uf-theme-border-subtle",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-8)",
+        "var(--uf-color-black-6)"
+      ]
+    },
+    {
+      "name": "uf-theme-ring",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-88)",
+        "var(--uf-color-black-88)"
+      ]
+    },
+    {
+      "name": "uf-theme-glyph-line",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-40)",
+        "var(--uf-color-black-42)"
+      ]
+    },
+    {
+      "name": "uf-theme-overlay-backdrop-bg",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-0)",
+        "var(--uf-color-black-0)"
+      ]
+    },
+    {
+      "name": "uf-theme-overlay-surface-underlay-bg",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-96)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
+      "name": "uf-theme-overlay-header-bg",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-black-0)",
+        "var(--uf-color-black-0)"
+      ]
+    },
+    {
+      "name": "uf-theme-dropdown-surface-border",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-12)",
+        "var(--uf-color-black-4)"
+      ]
+    },
+    {
+      "name": "uf-theme-tooltip-fg",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-92)",
+        "var(--uf-color-white-92)"
+      ]
+    },
+    {
+      "name": "uf-theme-tooltip-border",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-20)",
+        "var(--uf-color-white-20)"
+      ]
+    },
+    {
+      "name": "uf-theme-type-quiet",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-64)",
+        "var(--uf-color-black-64)"
+      ]
+    },
+    {
+      "name": "uf-theme-type-rest",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-80)",
+        "var(--uf-color-black-80)"
+      ]
+    },
+    {
+      "name": "uf-theme-type-emphasis",
+      "sheet": "theme",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-100)",
+        "var(--uf-color-black-100)"
+      ]
+    },
+    {
       "name": "uf-control-font-size",
       "sheet": "themes",
       "profile": "design-system",
@@ -5222,7 +8416,7 @@
         ":root"
       ],
       "values": [
-        "500"
+        "300"
       ]
     },
     {
@@ -5258,7 +8452,7 @@
         ":root"
       ],
       "values": [
-        "10px"
+        "12px"
       ]
     },
     {
@@ -5270,7 +8464,7 @@
         ":root"
       ],
       "values": [
-        "11px"
+        "12px"
       ]
     },
     {
@@ -5378,7 +8572,7 @@
         ":root"
       ],
       "values": [
-        "400"
+        "300"
       ]
     },
     {
@@ -5390,7 +8584,7 @@
         ":root"
       ],
       "values": [
-        "500"
+        "400"
       ]
     },
     {
@@ -5402,7 +8596,7 @@
         ":root"
       ],
       "values": [
-        "600"
+        "500"
       ]
     },
     {
@@ -5415,6 +8609,432 @@
       ],
       "values": [
         "600"
+      ]
+    },
+    {
+      "name": "uf-type-small-size",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "12px"
+      ]
+    },
+    {
+      "name": "uf-type-small-line-height",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "16px"
+      ]
+    },
+    {
+      "name": "uf-type-small-weight",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "300"
+      ]
+    },
+    {
+      "name": "uf-type-text-size",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "14px"
+      ]
+    },
+    {
+      "name": "uf-type-text-line-height",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "20px"
+      ]
+    },
+    {
+      "name": "uf-type-text-weight",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "300"
+      ]
+    },
+    {
+      "name": "uf-type-text-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-theme-type-rest)",
+        "var(--uf-theme-type-rest)"
+      ]
+    },
+    {
+      "name": "uf-type-code-size",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "14px"
+      ]
+    },
+    {
+      "name": "uf-type-code-line-height",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "20px"
+      ]
+    },
+    {
+      "name": "uf-type-code-weight",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "300"
+      ]
+    },
+    {
+      "name": "uf-type-control-size",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "14px"
+      ]
+    },
+    {
+      "name": "uf-type-control-line-height",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "20px"
+      ]
+    },
+    {
+      "name": "uf-type-control-weight",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "300"
+      ]
+    },
+    {
+      "name": "uf-type-control-weight-emphasis",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "400"
+      ]
+    },
+    {
+      "name": "uf-type-control-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-theme-type-quiet)",
+        "var(--uf-theme-type-quiet)"
+      ]
+    },
+    {
+      "name": "uf-type-control-hover-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-theme-type-emphasis)",
+        "var(--uf-theme-type-emphasis)"
+      ]
+    },
+    {
+      "name": "uf-type-control-active-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-theme-type-emphasis)",
+        "var(--uf-theme-type-emphasis)"
+      ]
+    },
+    {
+      "name": "uf-type-icon-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-type-text-color)",
+        "var(--uf-type-text-color)"
+      ]
+    },
+    {
+      "name": "uf-type-icon-control-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-type-control-color)",
+        "var(--uf-type-control-color)"
+      ]
+    },
+    {
+      "name": "uf-type-icon-control-hover-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-type-control-hover-color)",
+        "var(--uf-type-control-hover-color)"
+      ]
+    },
+    {
+      "name": "uf-type-icon-control-active-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-type-control-active-color)",
+        "var(--uf-type-control-active-color)"
+      ]
+    },
+    {
+      "name": "uf-type-heading-size",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "14px"
+      ]
+    },
+    {
+      "name": "uf-type-heading-line-height",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "20px"
+      ]
+    },
+    {
+      "name": "uf-type-heading-weight",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "600"
+      ]
+    },
+    {
+      "name": "uf-type-heading-color",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-theme-type-rest)",
+        "var(--uf-theme-type-rest)"
+      ]
+    },
+    {
+      "name": "uf-type-prose-size",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "14px"
+      ]
+    },
+    {
+      "name": "uf-type-prose-line-height",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "22px"
+      ]
+    },
+    {
+      "name": "uf-type-prose-weight",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "300"
+      ]
+    },
+    {
+      "name": "uf-line-height-16",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "16px"
+      ]
+    },
+    {
+      "name": "uf-line-height-20",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "20px"
+      ]
+    },
+    {
+      "name": "uf-line-height-22",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "22px"
+      ]
+    },
+    {
+      "name": "uf-line-height-24",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "24px"
+      ]
+    },
+    {
+      "name": "uf-line-height-26",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "26px"
+      ]
+    },
+    {
+      "name": "uf-line-height-32",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "32px"
       ]
     },
     {
@@ -5615,10 +9235,12 @@
       "profile": "design-system",
       "generatedPath": "design-system/tokens/typography.css",
       "selectors": [
-        ":root,\n[data-theme='light'],\n[data-theme='dark']"
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-foreground)"
+        "var(--uf-type-text-color)",
+        "var(--uf-type-text-color)"
       ]
     },
     {
@@ -5774,7 +9396,7 @@
         ":root"
       ],
       "values": [
-        "var(--uf-font-weight-semibold)"
+        "var(--uf-type-heading-weight)"
       ]
     },
     {
@@ -5907,6 +9529,30 @@
       ],
       "values": [
         "0"
+      ]
+    },
+    {
+      "name": "uf-text-quiet-opacity",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "0.8"
+      ]
+    },
+    {
+      "name": "uf-text-section-opacity",
+      "sheet": "typography",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/typography.css",
+      "selectors": [
+        ":root"
+      ],
+      "values": [
+        "0.6"
       ]
     }
   ]

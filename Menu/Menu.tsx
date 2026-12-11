@@ -22,6 +22,7 @@ import {
   type FloatingAlign,
   type FloatingSide,
 } from '../assets/adapters/react/use-floating-position'
+import { useHoverIntent } from '../assets/adapters/react/use-hover-intent'
 import { useIsomorphicLayoutEffect } from '../assets/adapters/react/use-isomorphic-layout-effect'
 import { useLayer } from '../assets/adapters/react/use-layer'
 import { usePortalTarget } from '../assets/adapters/react/use-portal-target'
@@ -61,6 +62,7 @@ import { cn } from '../assets/utils'
 import { Card } from '../Card/Card'
 import { Icon } from '../Icon/Icon'
 import { Text } from '../Text/Text'
+import { Separator } from '../Separator/Separator'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -108,8 +110,8 @@ export interface MenuProps
   items?: readonly MenuItemEntry[]
   /** Called when the user activates an enabled item, then the menu closes; `event` is the click, whose `preventDefault()` cancels only a link item's navigation. */
   onSelect?: (details: { value: string; event: MouseEvent<HTMLElement> }) => void
-  /** Opens on a click of the trigger, or on its context menu at the pointer. Default click. */
-  openOn?: 'click' | 'context'
+  /** Opens on click, pointer hover (with click fallback), or a context menu at the pointer. Default click. Hover preserves trigger focus until keyboard entry. */
+  openOn?: 'click' | 'hover' | 'context'
   /** Controlled visibility; a disabled Menu, or one without a trigger, stays closed. */
   open?: boolean
   /** Visibility on mount when `open` is not set; read once. */
@@ -209,6 +211,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       ...rest
     } = props
     const context = openOn === 'context'
+    const hoverMenu = openOn === 'hover'
+    const lateral = hoverMenu && (side === 'left' || side === 'right')
     const strings = resolveLabels(defaultLabels, labels, 'Menu')
 
     // Items: groups and separators structure the list; only items take focus.
@@ -285,6 +289,21 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
     const listRef = useRef<HTMLDivElement | null>(null)
     const pointRef = useRef<HTMLSpanElement | null>(null)
     const listRefs = useComposedRefs(listRef, ref)
+    const hover = useHoverIntent({
+      value: isOpen ? 'menu' : null,
+      onValueChange: (next) => {
+        if (next !== null) request(true)
+        // A menu entered by keyboard stays available wherever the pointer rests.
+        else if (entry === null) close()
+      },
+      openDelay: 0,
+      closeDelay: 150,
+      focus: false,
+      disabled: !hoverMenu || !available || isSheet,
+    })
+    const hoverTrigger = hover.trigger('menu')
+    const triggerRefs = useComposedRefs(triggerRef, hoverTrigger.ref)
+    const contentRefs = useComposedRefs(contentRef, hover.content.ref)
     const [direction, setDirection] = useState<Direction>('ltr')
     useIsomorphicLayoutEffect(() => {
       if (shows) setDirection(readDirection(triggerRef.current))
@@ -329,7 +348,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       // A press in a context area outside the menu is outside it; focus returns where it was on open.
       triggerRef: context ? undefined : triggerRef,
       modal: isSheet,
-      autoFocus: true,
+      autoFocus: !hoverMenu || entry !== null || isSheet,
       initialFocus: () => {
         const key = entry ? edgeKey(entry) : undefined
         const node =
@@ -355,6 +374,14 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       query.current = null
     }, [shows])
     const onListKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+      const inlineMove = keyToMove(event, 'horizontal', readDirection(triggerRef.current))
+      if (lateral && inlineMove === 'prev' && !event.nativeEvent.isComposing) {
+        event.preventDefault()
+        event.stopPropagation()
+        close()
+        triggerRef.current?.focus()
+        return
+      }
       roving.root.onKeyDown(event)
       if (event.defaultPrevented) return
       const target = event.target as HTMLElement
@@ -417,15 +444,18 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
           'aria-haspopup': isSheet ? ('dialog' as const) : ('menu' as const),
           'aria-expanded': isOpen,
           'aria-controls': shows ? (isSheet ? contentId : listId) : undefined,
-          onClick: () => request(!isOpen),
+          onPointerEnter: hoverTrigger.onPointerEnter,
+          onPointerLeave: hoverTrigger.onPointerLeave,
+          onClick: () => request(hoverMenu || !isOpen),
           onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
             const to = keyToMove(event, 'vertical', 'ltr')
-            if (!available || (!to && event.key !== 'Enter' && event.key !== ' '))
+            const entersSide = lateral && keyToMove(event, 'horizontal', readDirection(triggerRef.current)) === 'next'
+            if (!available || (!to && !entersSide && event.key !== 'Enter' && event.key !== ' '))
               return
             event.preventDefault()
             const key = edgeKey(edgeOf(to))
-            if (!isOpen) request(true, edgeOf(to))
-            else if (key !== undefined) roving.focus(key)
+            if (!isOpen || hoverMenu) request(true, edgeOf(to))
+            if (isOpen && key !== undefined) roving.focus(key)
           },
         }
 
@@ -498,12 +528,9 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
         if (kind === 'item') return renderItem(entry)
         if (kind === 'separator')
           return (
-            <div
-              key={entry.key}
-              {...part('separator')}
-              role="separator"
-              className="uf-menu-separator"
-            />
+            <div key={entry.key} {...part('separator')} role="separator">
+              <Separator className="uf-menu-separator" />
+            </div>
           )
         const { label } = entry.item as ItemGroup<unknown>
         const labelId = domId(listId, 'group', entry.key)
@@ -567,7 +594,9 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
     const content = (
       <div
         {...part('content')}
-        ref={contentRef}
+        ref={contentRefs}
+        onPointerEnter={hover.content.onPointerEnter}
+        onPointerLeave={hover.content.onPointerLeave}
         id={contentId}
         role={isSheet ? 'dialog' : undefined}
         aria-modal={isSheet || undefined}
@@ -608,6 +637,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       <span
         {...part('root')}
         className="uf-menu"
+        dir={dir}
         data-state={isOpen ? 'open' : 'closed'}
         data-surface={resolved}
         data-open-on={openOn}
@@ -615,7 +645,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
         <Trigger
           {...part('trigger')}
           {...triggerProps}
-          ref={triggerRef}
+          ref={triggerRefs}
           id={triggerId}
           data-state={isOpen ? 'open' : 'closed'}
           disabled={disabled || undefined}

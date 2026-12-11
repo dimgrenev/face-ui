@@ -56,7 +56,7 @@ table[data-scope] {
   min-height: var(--uf-control-height);
   height: auto;
   width: 100%;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border-radius: var(--uf-radius);
   border: none;
@@ -99,7 +99,7 @@ table[data-scope] {
   align-items: center;
   min-height: var(--uf-control-height);
   height: auto;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border-radius: var(--uf-radius);
   border: none;

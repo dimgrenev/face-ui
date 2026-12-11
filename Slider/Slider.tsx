@@ -1,10 +1,8 @@
 import {
   forwardRef,
-  useCallback,
   useId,
   useMemo,
   useRef,
-  useState,
   type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent,
@@ -12,6 +10,7 @@ import {
   type RefAttributes,
 } from 'react'
 import { cn } from '../assets/utils'
+import { Text } from '../Text/Text'
 import { createAnatomy } from '../assets/anatomy'
 import { hasSlotContent } from '../assets/slot-content'
 import { createRange } from '../assets/runtime/range'
@@ -28,6 +27,7 @@ import { useFormReset } from '../assets/adapters/react/use-form-reset'
 import { useIsomorphicLayoutEffect } from '../assets/adapters/react/use-isomorphic-layout-effect'
 import {
   FieldLayout,
+  FieldLabel,
   idList,
   useField,
   type FieldProps,
@@ -99,6 +99,8 @@ interface SliderBaseProps
       | 'aria-valuetext'
       | 'aria-orientation'
     > {
+  /** Shared field compatibility; Slider labels remain inside the control for either value. */
+  labelPosition?: 'top' | 'start'
   /** Lower end of the scale and origin of the step grid; crossed or non-finite bounds use 0..100. Defaults to 0. */
   min?: number
   /** Upper end of the scale; crossed or non-finite bounds use 0..100. Defaults to 100. */
@@ -115,7 +117,7 @@ interface SliderBaseProps
   'aria-labelledby'?: string
   /** Complete accessible names for individual thumbs and crop boundaries. */
   labels?: SliderLabels
-  /** Shows each primary value inside its thumb. */
+  /** Shows the formatted value at the inline end of the control. Defaults to true. */
   showValue?: boolean
   /** Text of each shown value and its aria-valuetext, units included; blank or non-text output shows the number. */
   formatValue?: (details: SliderFormatDetails) => string
@@ -205,7 +207,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
       disabled = false,
       orientation = 'horizontal',
       labels,
-      showValue = false,
+      showValue = true,
       formatValue,
       crop = false,
       cropRange,
@@ -380,39 +382,6 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
     })
     useFocusRecovery(rootRef, () => controls().find(isAvailable))
 
-    const [size, setSize] = useState({ inline: 0, block: 0 })
-    const measure = useCallback(() => {
-      const root = rootRef.current
-      if (!root) return
-      let inline = 0,
-        block = 0
-      root
-        .querySelectorAll<HTMLElement>('[data-part="thumb"] .uf-slider__control')
-        .forEach((node) => {
-          const box = node.parentElement?.hasAttribute('data-membrane-disabled')
-            ? node
-            : node.parentElement!
-          // CSS layout sizes exclude transforms and viewport-coordinate rounding.
-          const style = root.ownerDocument.defaultView!.getComputedStyle(box)
-          inline = Math.max(inline, Number.parseFloat(style.width) || 0)
-          block = Math.max(block, Number.parseFloat(style.height) || 0)
-        })
-      if (size.inline !== inline || size.block !== block)
-        setSize({ inline, block })
-    }, [size])
-    // Value text can change width before ResizeObserver delivers its next frame.
-    useIsomorphicLayoutEffect(measure)
-    useIsomorphicLayoutEffect(() => {
-      const root = rootRef.current
-      const Observer = root?.ownerDocument.defaultView?.ResizeObserver
-      if (!root || !Observer) return
-      const observer = new Observer(measure)
-      root
-        .querySelectorAll('[data-part="thumb"] .uf-slider__control')
-        .forEach((node) => observer.observe(node))
-      return () => observer.disconnect()
-    }, [measure, showValue, membrane, values.length])
-
     const navigate = (event: KeyboardEvent<HTMLDivElement>) => {
       const input = event.target as HTMLInputElement
       if (
@@ -502,7 +471,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
       input.focus({ preventScroll: true })
       if (event.isTrusted) input.setPointerCapture?.(event.pointerId)
       // Grabbing a thumb off-center keeps that offset instead of jumping.
-      const offset = hit ? point - at(input) : 0
+      const offset = hit && (kind === 'crop' || latest.current.values.length > 1) ? point - at(input) : 0
       const pointerId = event.pointerId
       const captured = input.hasPointerCapture?.(pointerId) === true
       const update = (x: number, y: number) => {
@@ -555,7 +524,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
     const field = useField({
       id: fieldId,
       label: hasSlotContent(label, { trimText: true }) ? (
-        <span id={nameId}>{label}</span>
+        <Text as="span" id={nameId} inset="none" membrane={false} truncate>{label}</Text>
       ) : (
         label
       ),
@@ -574,6 +543,18 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
       field.labelledBy === field.labelId ? nameId : field.labelledBy
     const groupLabel = field.controlProps['aria-label']
 
+    const displayText = (n: number, index: number, kind: Kind) =>
+      resolveLabel(formatValue?.({ value: n, index, kind }), '', 'Slider', 'formatValue') || String(n)
+    const valueTexts = values.map((n, index) => displayText(n, index, 'value'))
+    const cropTexts = crop ? selection.map((n, index) => displayText(n, index, 'crop')) : []
+    // Separate adjacent paints preserve token opacity and follow CSS direction.
+    const renderSurface = (from: number, to: number) => (
+      <span className="uf-slider__surface" aria-hidden="true">
+        <span style={{ flexBasis: `${from * 100}%` }} />
+        <span className="uf-slider__fill" style={{ flexBasis: `${(to - from) * 100}%` }} />
+        <span style={{ flexBasis: `${(1 - to) * 100}%` }} />
+      </span>
+    )
     const renderHandle = (n: number, index: number, kind: Kind) => {
       const isCrop = kind === 'crop'
       const own = isCrop ? (index ? 'cropEnd' : 'cropStart') : undefined
@@ -591,9 +572,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
       const [low, high] = isCrop
         ? index ? [selection[0], grid.max] : [grid.min, selection[1]]
         : [values[index - 1] ?? lower, values[index + 1] ?? upper]
-      const formatted = formatValue?.({ value: n, index, kind })
-      const text =
-        resolveLabel(formatted, '', 'Slider', 'formatValue') || String(n)
+      const text = isCrop ? cropTexts[index] : valueTexts[index]
       const first = !isCrop && index === 0
       return (
         <span
@@ -649,21 +628,6 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
                   if (native) setTimeout(finish, 0)
                 }}
               />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'uf-slider__visual',
-                  isCrop
-                    ? 'uf-slider__marker'
-                    : showValue
-                      ? 'uf-slider__number'
-                      : 'uf-slider__dot',
-                )}
-              >
-                {!isCrop && showValue && (
-                  <bdi className="uf-slider__valueText">{text}</bdi>
-                )}
-              </span>
             </span>
           </Membrane>
           {suffix && (
@@ -690,20 +654,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
         data-crop={crop ? '' : undefined}
         data-show-value={showValue ? '' : undefined}
         aria-disabled={disabled || undefined}
-        style={
-          {
-            ...(size.inline
-              ? {
-                  '--uf-slider-thumb-inline': `${size.inline}px`,
-                  '--uf-slider-thumb-block': `${size.block}px`,
-                }
-              : {}),
-            ...(!membrane && {
-              '--uf-slider-crop-size': 'var(--uf-slider-target)',
-            }),
-            ...style,
-          } as CSSProperties
-        }
+        style={style}
         onKeyDown={composeHandlers(onKeyDown, navigate)}
         onKeyUp={(event) => {
           onKeyUp?.(event)
@@ -719,9 +670,11 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
         })}
         onPointerDown={composeHandlers(onPointerDown, pointerDown)}
       >
-        <FieldLayout field={field}>
+        <FieldLayout field={field} renderLabel={false}>
           <div className="uf-slider__body" data-slider-body="">
-            <div {...part('track')} ref={trackRef} className="uf-slider__track">
+            <div {...part('track')} ref={trackRef} className="uf-slider__track"
+              style={{ '--uf-slider-start': start, '--uf-slider-end': end } as CSSProperties}>
+              {renderSurface(start, end)}
               <span
                 {...part('range')}
                 className="uf-slider__range"
@@ -737,7 +690,9 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
                 <div
                   className="uf-slider__crop-track"
                   data-slider-crop-track=""
+                  style={{ '--uf-slider-start': grid.ratio(selection[0]), '--uf-slider-end': grid.ratio(selection[1]) } as CSSProperties}
                 >
+                  {renderSurface(grid.ratio(selection[0]), grid.ratio(selection[1]))}
                   <span
                     className="uf-slider__selection"
                     style={
@@ -747,9 +702,18 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
                       } as CSSProperties
                     }
                   />
+                  <Text as="span" inset="none" membrane={false} aria-hidden="true" className="uf-slider__crop-values" truncate>
+                    <bdi>{cropTexts.join(' – ')}</bdi>
+                  </Text>
                   {selection.map((n, i) => renderHandle(n, i, 'crop'))}
                 </div>
               )}
+            </div>
+            <div className="uf-slider__header">
+              <FieldLabel field={field} />
+            {showValue && <Text as="span" inset="none" membrane={false} aria-hidden="true" className="uf-slider__number" truncate>
+              <bdi className="uf-slider__valueText">{valueTexts.join(' – ')}</bdi>
+            </Text>}
             </div>
           </div>
         </FieldLayout>

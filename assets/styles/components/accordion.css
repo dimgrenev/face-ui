@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   box-sizing: border-box;
   width: 100%;
   min-height: var(--uf-control-height);
@@ -18,7 +18,7 @@
   padding-inline-end: var(--uf-control-pad-icon);
   border: none;
   background: var(--uf-color-black-0);
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-color);
   font: inherit;
   font-weight: var(--uf-font-weight);
   cursor: pointer;
@@ -26,6 +26,13 @@
   box-shadow: none;
   outline: none;
   text-align: start;
+}
+[data-scope="accordion"][data-part="trigger"]:hover:not([data-disabled]) {
+  color: var(--uf-type-control-hover-color);
+}
+[data-scope="accordion"][data-part="trigger"][data-state="open"],
+[data-scope="accordion"][data-part="item"][data-state="open"] > .uf-membrane > [data-part="trigger"] {
+  color: var(--uf-type-control-active-color);
 }
 [data-scope="accordion"][data-part="trigger"][data-icon-start] {
   --uf-accordion-trigger-pad-start: var(--uf-control-pad-icon);

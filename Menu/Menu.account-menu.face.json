@@ -102,9 +102,10 @@
       "name": "openOn",
       "type": "select",
       "required": false,
-      "description": "Opens on a click of the trigger, or on its context menu at the pointer. Default click.",
+      "description": "Opens on click, pointer hover (with click fallback), or a context menu at the pointer. Default click. Hover preserves trigger focus until keyboard entry.",
       "options": [
         "click",
+        "hover",
         "context"
       ],
       "defaultValue": "click"

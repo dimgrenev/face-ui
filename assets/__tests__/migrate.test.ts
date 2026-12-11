@@ -112,7 +112,7 @@ describe('migrate', () => {
     for (const { migration } of again.findings) expect('codemod' in migration && migration.codemod).toBe('manual')
     expect(once.tsx).toContain('<Select aria-label="Font" multiple surface="side" />')
     expect(once.tsx).toContain('<Switcher label="Sync" truncate />')
-    expect(JSON.parse(once.json)).toContainEqual({ __componentName__: 'Tabs', variant: 'underline' })
+    expect(JSON.parse(once.json)).toContainEqual({ __componentName__: 'Tabs' })
   })
 
   it('rewrites only Face UI components, through any import form', async () => {

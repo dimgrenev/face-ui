@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   min-width: 0;
   max-width: 100%;
   min-height: var(--uf-control-height);
@@ -68,7 +68,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--uf-color-fg);
+  color: currentColor;
   background: var(--uf-color-black-0);
   border: none;
   box-shadow: none;

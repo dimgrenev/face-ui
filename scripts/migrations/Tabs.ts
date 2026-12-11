@@ -7,9 +7,9 @@ export default [
     kind: 'remove-prop',
     component: 'Tabs',
     prop: 'withLine',
-    use: '`variant="underline"`',
+    use: 'The underline is gone. `border` draws the dropdown stroke around each tab',
     codemod: 'auto',
-    values: { true: 'variant="underline"', false: '' },
+    values: { true: '', false: '' },
   },
   {
     kind: 'remove-prop',

@@ -56,7 +56,7 @@ Use the manifest to inspect actual token names and values. Do not copy an invent
 | Icon size / icon-only control | `--uf-icon-size` / `--uf-icon-only-size`              | 20px / 32px |
 | Outer membrane                | `--uf-membrane`                                       | 1px         |
 | Content inset                 | `--uf-content-inset`                                  | 12px        |
-| Stable interactive weight     | `--uf-interactive-weight`                             | 500         |
+| Stable interactive weight     | `--uf-interactive-weight`                             | 300         |
 
 A default single-line control with a membrane occupies 34px externally. A membrane is not content padding or an arbitrary layout gap. Text wrapping, labels and descriptions may increase component height. `Membrane.tsx` is the only implementation of its interaction and outer-spacing boundary. The wrapper remains mounted when disabled and uses `display: contents`, preserving the inner control and its state; semantics and refs belong to the inner control.
 

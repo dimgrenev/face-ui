@@ -821,3 +821,66 @@ describe('Menu keyboard and focus', () => {
     expect(focused()).toBe('archive')
   })
 })
+
+
+describe('Menu hover entry', () => {
+  it('opens on pointer hover without moving focus, keeps a trigger click open, and closes after leaving', async () => {
+    vi.useFakeTimers()
+    try {
+      await render({ openOn: 'hover', side: 'right' })
+      trigger().focus()
+      expect(menu()).toBeNull()
+      await pointer(trigger(), 'pointerover')
+      expect(menu()).not.toBeNull()
+      expect(document.activeElement).toBe(trigger())
+      await click(trigger())
+      expect(menu()).not.toBeNull()
+      await pointer(trigger(), 'pointerout', { relatedTarget: document.body })
+      await act(async () => vi.advanceTimersByTime(200))
+      expect(menu()).toBeNull()
+    } finally { vi.useRealTimers() }
+  })
+
+  it.each(['ltr', 'rtl'] as const)('enters and leaves a lateral hover menu with inline arrows (%s)', async dir => {
+    await render({ openOn: 'hover', side: 'right', dir })
+    trigger().focus()
+    await key(trigger(), dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight')
+    expect(menu()).not.toBeNull()
+    expect(focused()).toBe('copy')
+    await press(dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft')
+    expect(menu()).toBeNull()
+    expect(document.activeElement).toBe(trigger())
+  })
+
+  it('ignores touch hover while retaining click entry and disabled protection', async () => {
+    await render({ openOn: 'hover', side: 'right' })
+    await act(async () => {
+      const event = new MouseEvent('pointerover', { bubbles: true })
+      Object.defineProperty(event, 'pointerType', { value: 'touch' })
+      trigger().dispatchEvent(event)
+    })
+    expect(menu()).toBeNull()
+    await click(trigger())
+    expect(menu()).not.toBeNull()
+    await render({ openOn: 'hover', side: 'right', disabled: true })
+    expect(menu()).toBeNull()
+    await pointer(trigger(), 'pointerover')
+    expect(menu()).toBeNull()
+  })
+})
+
+it('keeps a hover-open menu available after keyboard entry even when the pointer leaves', async () => {
+  vi.useFakeTimers()
+  try {
+    await render({ openOn: 'hover', side: 'right' })
+    trigger().focus()
+    await pointer(trigger(), 'pointerover')
+    await key(trigger(), 'ArrowRight')
+    expect(focused()).toBe('copy')
+    await pointer(trigger(), 'pointerout', { relatedTarget: document.body })
+    await act(async () => vi.advanceTimersByTime(200))
+    expect(menu()).not.toBeNull()
+    await press('Escape')
+    expect(menu()).toBeNull()
+  } finally { vi.useRealTimers() }
+})

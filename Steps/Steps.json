@@ -194,6 +194,7 @@
       "--uf-control-pad-icon",
       "--uf-control-pad-text",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-control-font-size",
       "--uf-icon-size",
       "--uf-membrane",

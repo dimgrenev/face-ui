@@ -85,6 +85,39 @@ for (const theme of ['light', 'dark'] as const) {
 
 const render = (page: Page, props: MountProps<'Button'>) =>
   mount(page, 'Button', props)
+
+test('Button ellipsizes composed Text at the label boundary while preserving explicit wrapping', { tag: ['@layout', '@css', '@react'] }, async ({ page }) => {
+  await open(page, 'mount')
+  for (const dir of ['ltr', 'rtl']) for (const membrane of [false, true]) {
+    await page.evaluate(({ dir, membrane }) => {
+      document.documentElement.dir = dir
+      const { React: R, renderProps, propComponents: { Text } } = window as unknown as MountWindow
+      renderProps('Button', { id: 'composed-overflow', icon: 'user', style: { width: 180 },
+        children: R.createElement(Text, { as: 'span', inset: 'none', membrane }, 'A long composed control label that must end in an ellipsis') })
+    }, { dir, membrane })
+    const button = page.locator('#composed-overflow')
+    await expect(button).toBeVisible()
+    const measured = await button.evaluate(node => {
+      const label = node.querySelector('[data-part="label"]')!
+      const content = label.querySelector<HTMLElement>('.uf-text__content')!
+      const rect = content.getBoundingClientRect(), bounds = label.getBoundingClientRect()
+      return { ellipsis: getComputedStyle(content).textOverflow, overflow: getComputedStyle(content).overflow,
+        nowrap: getComputedStyle(content).whiteSpace, scroll: content.scrollWidth, client: content.clientWidth,
+        left: rect.left, right: rect.right, bounds: { left: bounds.left, right: bounds.right } }
+    })
+    expect(measured.ellipsis).toBe('ellipsis')
+    expect(measured.overflow).toBe('hidden')
+    expect(measured.nowrap).toBe('nowrap')
+    expect(measured.scroll).toBeGreaterThan(measured.client)
+    expect(measured.left).toBeGreaterThanOrEqual(measured.bounds.left)
+    expect(measured.right).toBeLessThanOrEqual(measured.bounds.right)
+  }
+  await page.addStyleTag({ content: '#composed-overflow [data-part="label"]{white-space:normal}' })
+  await expect(page.locator('#composed-overflow .uf-text__content')).toHaveCSS('white-space', 'normal')
+  const content = page.locator('#composed-overflow .uf-text__content')
+  expect(await content.evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThan(30)
+})
+
 test.beforeEach(async ({ page }) => {
   await open(page, 'mount')
 })

@@ -7,7 +7,7 @@
       "title": "Color",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "color",
-      "tokenCount": 219,
+      "tokenCount": 419,
       "selectors": [
         ":root",
         ":root,\n[data-theme='dark']",
@@ -15,11 +15,11 @@
       ],
       "sampleTokens": [
         "uf-color-black-0",
+        "uf-color-black-1",
         "uf-color-black-2",
+        "uf-color-black-3",
         "uf-color-black-4",
-        "uf-color-black-6",
-        "uf-color-black-8",
-        "uf-color-black-10"
+        "uf-color-black-5"
       ]
     },
     {
@@ -70,7 +70,7 @@
       "title": "Geometry",
       "generatedPath": "design-system/tokens/geometry.css",
       "previewKind": "geometry",
-      "tokenCount": 10,
+      "tokenCount": 12,
       "selectors": [
         ":root"
       ],
@@ -108,7 +108,7 @@
       "title": "Semantic / Action",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "semantic",
-      "tokenCount": 13,
+      "tokenCount": 14,
       "selectors": [
         ":root,\n[data-theme='dark']",
         ":root[data-theme='light'],\n[data-theme='light']",
@@ -223,6 +223,26 @@
       ]
     },
     {
+      "sheet": "theme",
+      "profile": "design-system",
+      "title": "Theme",
+      "generatedPath": "design-system/tokens/colors.css",
+      "previewKind": "theme",
+      "tokenCount": 54,
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "sampleTokens": [
+        "uf-theme-data-amber",
+        "uf-theme-data-blue",
+        "uf-theme-data-blue-soft",
+        "uf-theme-data-cyan",
+        "uf-theme-data-green",
+        "uf-theme-data-lime"
+      ]
+    },
+    {
       "sheet": "themes",
       "profile": "design-system",
       "title": "Themes",
@@ -248,10 +268,11 @@
       "title": "Typography",
       "generatedPath": "design-system/tokens/typography.css",
       "previewKind": "typography",
-      "tokenCount": 57,
+      "tokenCount": 93,
       "selectors": [
         ":root",
-        ":root,\n[data-theme='light'],\n[data-theme='dark']"
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "sampleTokens": [
         "uf-font-family-base",

@@ -104,7 +104,7 @@ test('the marker sits on the current entry at the inline start and follows it', 
 
 test('with motion opted in, the marker appears on mount without sliding and then follows selection', { tag: ['@layout'] }, async ({ page }) => {
   const frames = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
-  const sliding = () => page.evaluate(() => document.getAnimations().length)
+  const sliding = () => page.evaluate(() => document.getAnimations().filter(animation => { const effect = animation.effect as KeyframeEffect | null; return (animation as CSSTransition).transitionProperty === 'transform' && effect?.target instanceof Element && effect.target.matches('.uf-toc-list') }).length)
   // A slide would still be running whenever it is looked for.
   await page.evaluate(() => {
     document.documentElement.classList.add('uf-animated')
@@ -123,7 +123,7 @@ test('with motion opted in, the marker appears on mount without sliding and then
   await onCurrent(page)
   // A move between entries does slide.
   await entry(page, 'Introduction').click()
-  expect(await sliding()).toBe(1)
+  await expect.poll(sliding).toBe(1)
 })
 
 test('the marker keeps the height of a label that wraps as the sidebar narrows', { tag: ['@layout'] }, async ({ page }) => {

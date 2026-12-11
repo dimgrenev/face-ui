@@ -8,7 +8,8 @@ export default [
       orientation: 'horizontal',
       activationMode: 'automatic',
       defaultValue: 'overview',
-      variant: 'underline',
+      variant: 'pill',
+      border: true,
       membrane: true,
       renderPanels: true,
       items: [

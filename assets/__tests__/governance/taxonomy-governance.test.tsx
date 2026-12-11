@@ -116,10 +116,7 @@ function isAllowedMonochromeColorLiteral(literal: string): boolean {
   if (!Number.isFinite(alpha) || alpha < 0 || alpha > 1) return false
 
   const percent = alpha * 100
-  return (
-    Math.abs(Math.round(percent) - percent) < 0.0001 &&
-    Math.round(percent) % 2 === 0
-  )
+  return Math.abs(Math.round(percent) - percent) < 0.0001
 }
 
 function findNonMonochromeColorLiterals(source: string): string[] {
@@ -180,7 +177,7 @@ describe('taxonomy and governance', () => {
     expectCssBlockContains(componentsCss, selectTriggerSelector,
       'min-height: var(--uf-control-height);')
     expectCssBlockContains(componentsCss, selectTriggerSelector,
-      'padding-inline-end: var(--uf-select-indicator-edge-gap);')
+      'padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-select-indicator-edge-gap)) + var(--uf-pill-extra-end, 0px));')
     expectCssBlockContains(componentsCss, `${selectTriggerSelector}:hover`,
       'background: var(--uf-color-hover-bg);')
   })
@@ -270,7 +267,7 @@ describe('taxonomy and governance', () => {
     )
   })
 
-  it('keeps every runtime and design-system color on the monochrome 2% atom scale', () => {
+  it('keeps every runtime and design-system color on the complete monochrome 1% atom scale', () => {
     const sources = {
       'assets/styles/tokens.css': tokensCss,
       'design-system/tokens/colors.css': designSystemColorCss,
@@ -285,12 +282,24 @@ describe('taxonomy and governance', () => {
       ...findFeedbackSourceOffenders(semanticFeedbackSource),
     ]
 
-    for (let opacity = 0; opacity <= 100; opacity += 2) {
+    const authored = JSON.parse(colorSystemSource).tokens as Array<{ name: string; variants: Array<{selector: string; value: string}> }>
+    for (let opacity = 0; opacity <= 100; opacity += 1) {
       expect(tokensCss).toContain(`--uf-color-black-${opacity}:`)
       expect(tokensCss).toContain(`--uf-color-white-${opacity}:`)
       expect(designSystemColorCss).toContain(`--uf-color-black-${opacity}:`)
       expect(designSystemColorCss).toContain(`--uf-color-white-${opacity}:`)
+      for (const color of ['black', 'white']) {
+        const value = opacity === 100 ? (color === 'black' ? '#000000' : '#ffffff')
+          : `rgba(${color === 'black' ? '0, 0, 0' : '255, 255, 255'}, ${opacity / 100})`
+        const name = `--uf-color-${color}-${opacity}`
+        expect(authored.find(token => token.name === name)?.variants).toEqual([{ selector: ':root', value }])
+        expect(tokensCss).toContain(`${name}: ${value};`)
+        expect(designSystemColorCss).toContain(`${name}: ${value};`)
+        for (const css of [tokensCss, designSystemColorCss]) expect(css).toContain(`--${color}-${opacity}: var(${name});`)
+      }
     }
+
+    expect(findNonMonochromeColorLiterals('rgba(255, 255, 255, 0.005)')).toEqual(['rgba(255, 255, 255, 0.005)'])
 
     expect(tokensCss).toContain('--uf-color-new: var(--uf-color-foreground);')
     expect(designSystemColorCss).toContain(
@@ -398,7 +407,7 @@ describe('taxonomy and governance', () => {
     )
     expect(tileBlock).toContain('padding-top: var(--uf-tile-pad-y);')
     expect(tileBlock).toContain(
-      'padding-inline-start: var(--uf-tile-pad-start);',
+      'padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-tile-pad-start)) + var(--uf-pill-extra-start, 0px));',
     )
     expect(
       readCssBlock(
@@ -429,7 +438,7 @@ describe('taxonomy and governance', () => {
         componentsCss,
         selectTriggerSelector,
       ),
-    ).toContain('padding-inline-end: var(--uf-select-indicator-edge-gap);')
+    ).toContain('padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-select-indicator-edge-gap)) + var(--uf-pill-extra-end, 0px));')
     expect(readCssBlock(componentsCss, '.uf-badge[data-scope]')).toContain(
       'padding: var(--uf-control-pad-y) var(--uf-control-pad-text);',
     )
@@ -588,7 +597,7 @@ describe('taxonomy and governance', () => {
     expect(componentsCss).toContain(
       '.uf-text[data-scope][data-variant="markdown"]',
     )
-    expect(componentsCss).toContain('--uf-text-markdown-line-height: 24px;')
+    expect(componentsCss).toContain('--uf-text-markdown-line-height: var(--uf-type-prose-line-height);')
     expect(componentsCss).toContain(
       '.uf-text[data-scope][data-variant="markdown"] .uf-text__content',
     )
@@ -607,22 +616,17 @@ describe('taxonomy and governance', () => {
     expectCssBlockContains(
       componentsCss,
       '.uf-text[data-scope][data-variant="label"]',
-      'font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-text-label-font-size, 12px)));',
+      'font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-small-size)));',
     )
     expectCssBlockContains(
       componentsCss,
       '.uf-text[data-scope][data-variant="label"]',
-      'line-height: var(--uf-text-line-height, max(var(--uf-text-label-line-height, 16px), 1.25em));',
+      'line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));',
     )
     expectCssBlockContains(
       componentsCss,
       '.uf-text[data-scope][data-variant="label"]',
-      '--uf-text-size-font-size',
-    )
-    expectCssBlockContains(
-      componentsCss,
-      '.uf-text[data-scope][data-variant="label"]',
-      '--uf-text-label-line-height',
+      'font-weight: var(--uf-type-small-weight);',
     )
     expectCssBlockContains(
       componentsCss,
@@ -666,7 +670,7 @@ describe('taxonomy and governance', () => {
       expect(tokensCss).toContain(`${token}:`)
       expect(componentsCss).toMatch(
         new RegExp(
-          String.raw`\.uf-text\[data-scope\]\[data-size="${size}"\]\s*{\s*--uf-text-size-font-size:\s*var\(${token}\);\s*}`,
+          String.raw`\.uf-text\[data-scope\]\[data-size="${size}"\]\s*{\s*--uf-text-size-font-size:\s*var\(${token}\);[^}]*}`,
         ),
       )
     }
@@ -709,10 +713,13 @@ describe('taxonomy and governance', () => {
       '--uf-overlay-surface-bg: var(--uf-color-white-100);',
     )
     expect(tokensCss).toContain(
-      '--uf-overlay-surface-underlay-bg: var(--uf-color-black-96);',
+      '--uf-theme-overlay-surface-underlay-bg: var(--uf-color-black-96);',
     )
     expect(tokensCss).toContain(
-      '--uf-overlay-surface-underlay-bg: var(--uf-color-white-100);',
+      '--uf-theme-overlay-surface-underlay-bg: var(--uf-color-white-100);',
+    )
+    expect(tokensCss).toContain(
+      '--uf-overlay-surface-underlay-bg: var(--uf-theme-overlay-surface-underlay-bg);',
     )
     expect(tokensCss).toContain(
       '--uf-overlay-surface-background: linear-gradient(var(--uf-overlay-surface-bg), var(--uf-overlay-surface-bg)), var(--uf-overlay-surface-underlay-bg);',
@@ -744,15 +751,22 @@ describe('taxonomy and governance', () => {
     expect(tokensCss).toContain(
       '--uf-tooltip-background: linear-gradient(var(--uf-tooltip-bg), var(--uf-tooltip-bg)), var(--uf-color-black-96);',
     )
-    expect(tokensCss).toContain('--uf-tooltip-fg: var(--uf-color-white-92);')
+    expect(tokensCss).toContain('--uf-theme-tooltip-fg: var(--uf-color-white-92);')
+    expect(tokensCss).toContain('--uf-tooltip-fg: var(--uf-theme-tooltip-fg);')
     expect(tokensCss).toContain(
-      '--uf-tooltip-border: var(--uf-color-white-20);',
+      '--uf-theme-tooltip-border: var(--uf-color-white-20);',
+    )
+    expect(tokensCss).toContain(
+      '--uf-tooltip-border: var(--uf-theme-tooltip-border);',
     )
     expect(designSystemColorCss).toContain(
       '--uf-tooltip-bg: var(--uf-color-surface-sidebar, var(--uf-color-white-14));',
     )
     expect(designSystemColorCss).toContain(
-      '--uf-tooltip-fg: var(--uf-color-white-92);',
+      '--uf-theme-tooltip-fg: var(--uf-color-white-92);',
+    )
+    expect(designSystemColorCss).toContain(
+      '--uf-tooltip-fg: var(--uf-theme-tooltip-fg);',
     )
     expect(componentsCss).toContain(
       '.uf-card[data-scope][data-card-variant="code"]',

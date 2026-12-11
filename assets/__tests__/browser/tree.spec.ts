@@ -177,7 +177,7 @@ test('a click selects and toggles; a click on the arrow only toggles; the membra
   ])
 })
 
-test('selection is marked apart from hover; the arrow turns; levels and leaves align', { tag: ['@css'] }, async ({
+test('selection stays emphasized after hover leaves; the arrow turns; levels and leaves align', { tag: ['@css'] }, async ({
   page,
 }) => {
   await render(page, { defaultExpanded: ['src', 'components'], defaultValue: 'index' })
@@ -189,8 +189,10 @@ test('selection is marked apart from hover; the arrow turns; levels and leaves a
     })
   const chosen = await look('index')
   const hovered = await look('button')
-  expect(chosen.background).not.toBe(hovered.background)
-  expect(Number(chosen.weight)).toBeGreaterThan(Number(hovered.weight))
+  expect(chosen.background).toBe(hovered.background)
+  await expect.poll(async () => Number((await look('button')).weight)).toBe(Number(chosen.weight))
+  await page.mouse.move(700, 500)
+  await expect.poll(async () => Number((await look('index')).weight) - Number((await look('button')).weight)).toBeGreaterThan(0)
   const turn = (value: string) =>
     item(page, value)
       .locator('.uf-tree-indicator')

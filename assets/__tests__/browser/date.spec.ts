@@ -1928,7 +1928,14 @@ test.describe('focus', () => {
           ),
         ).toBe(
           await button(page, grid.end).evaluate(
-            (node) => getComputedStyle(node).color,
+            (node) => {
+              const probe = document.createElement('span')
+              probe.style.color = 'var(--uf-color-fg)'
+              node.append(probe)
+              const color = getComputedStyle(probe).color
+              probe.remove()
+              return color
+            },
           ),
         )
         await page.keyboard.press('Control+End')

@@ -224,6 +224,7 @@
       "--uf-control-pad-y",
       "--uf-control-pad-text",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-radius",
       "--uf-font-size-xs",
       "--uf-font-weight-bold",

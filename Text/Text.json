@@ -279,6 +279,7 @@
       "--uf-text-blockquote-border-width"
     ],
     "semanticFallbacks": [
+      "--uf-icon-label-gap",
       "--uf-control-height",
       "--uf-control-pad-y",
       "--uf-control-pad-text",

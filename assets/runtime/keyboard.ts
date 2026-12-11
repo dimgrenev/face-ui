@@ -32,6 +32,11 @@ export function readDirection(node: Element | null | undefined): Direction {
     : 'ltr'
 }
 
+/** Convert physical inline-edge measurements using the shared direction owner. */
+export function logicalInlineEdges<T>(node: Element, left: T, right: T): [T, T] {
+  return readDirection(node) === 'rtl' ? [right, left] : [left, right]
+}
+
 /** Shortcuts (Alt, Ctrl, Meta) and IME composition belong to someone else. */
 const foreign = (e: KeyLike) =>
   !!(

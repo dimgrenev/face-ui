@@ -62,8 +62,12 @@
   position: absolute;
   width: 20px;
   height: 20px;
-  color: var(--uf-color-fg);
+  color: var(--uf-type-control-color);
   pointer-events: none;
+}
+.uf-rating__option[data-scope="rating"]:hover .uf-rating__glyph,
+.uf-rating__option[data-scope="rating"]:has(input:checked) .uf-rating__glyph {
+  color: var(--uf-type-control-hover-color);
 }
 .uf-rating__glyph > .uf-icon {
   fill: none;

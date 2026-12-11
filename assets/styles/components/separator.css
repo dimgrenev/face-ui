@@ -18,7 +18,8 @@
 .uf-separator[data-scope][data-orientation="horizontal"] {
   block-size: var(--uf-separator-line-width);
   min-block-size: var(--uf-separator-line-width);
-  inline-size: 100%;
+  inline-size: max(0px, calc(100% - 2 * var(--uf-separator-inset-inline)));
+  margin-inline: var(--uf-separator-inset-inline);
   min-inline-size: 0;
   flex: 0 1 auto;
   align-self: center;
@@ -41,6 +42,15 @@
   align-self: stretch;
   min-block-size: calc(var(--uf-control-height) + 2 * var(--uf-membrane));
 }
+/* Dropdown lines align to the controls' inner content edges. Their own
+   membrane remains independent of the surface and control padding. */
+:where(.uf-menu-contentPanel, .uf-select__contentPanel,
+  .uf-overlay-content[data-trigger="click"], [data-uf-dropdown-surface])
+  .uf-separator[data-scope] {
+  --uf-separator-inset-inline: var(--uf-control-pad-text);
+  background: var(--uf-dropdown-surface-border);
+}
+
 /* Forced colors repaint backgrounds with Canvas, which would erase the line. */
 @media (forced-colors: active) {
   .uf-separator[data-scope] {

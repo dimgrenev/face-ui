@@ -1,14 +1,15 @@
 /**
- * Design System Tokens - Main Entry Point
+ * Design system tokens.
  *
- * Импортирует все токены дизайн-системы в правильном порядке
+ * Layer order, matching the product cascade:
+ * 1. Primitive — raw ramps and measures inside each foundation file.
+ * 2. Theme — dark/light choices, `--uf-theme-*`, mapped from primitives.
+ * 3. Semantic — `--uf-color-*`, type, space, and shape names mapped from theme.
+ * 4. Component classes live outside this folder and read semantic names only.
  *
- * Порядок импорта важен:
- * 1. Colors (базовые цвета)
- * 2. Typography (типографика)
- * 3. Spacing (отступы)
- * 4. Shadows (тени)
- * 5. Borders (границы)
+ * Color theme and semantic records share colors.css. A semantic name points at
+ * `--uf-theme-*`, and that theme name points at a primitive. Later files do
+ * not restate those colors.
  */
 
 @import './colors.css';

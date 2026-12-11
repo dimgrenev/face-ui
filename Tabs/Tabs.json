@@ -43,12 +43,17 @@
     "variant": {
       "type": "enum",
       "required": false,
-      "description": "Pill background or an underline that follows the selected tab's geometry.",
+      "description": "Selected tab uses the pill background.",
       "options": [
-        "pill",
-        "underline"
+        "pill"
       ],
       "default": "pill"
+    },
+    "border": {
+      "type": "boolean",
+      "required": false,
+      "description": "Draws the dropdown surface stroke around each tab.",
+      "default": false
     },
     "wrap": {
       "type": "boolean",
@@ -278,12 +283,15 @@
     "semanticFallbacks": [
       "--uf-control-height",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-control-pad-y",
       "--uf-control-pad-text",
       "--uf-radius-full",
       "--uf-border-width-base",
       "--uf-icon-size-sm",
       "--uf-membrane",
+      "--uf-dropdown-surface-border",
+      "--uf-dropdown-surface-border-width",
       "--uf-color-fg",
       "--uf-color-fg-muted",
       "--uf-color-hover-bg",
@@ -293,7 +301,7 @@
     ],
     "notes": [
       "Tab labels are plain slot content inside the native tab button; primitive panel content renders through Text.",
-      "The underline indicator is the selected slot border (--uf-border-width-base, --uf-color-fg); forced colors switch the selected tab to Highlight/HighlightText."
+      "border draws the dropdown surface stroke (--uf-dropdown-surface-border, --uf-dropdown-surface-border-width) around each tab. Forced colors switch the selected tab to Highlight/HighlightText."
     ]
   },
   "platform": {},

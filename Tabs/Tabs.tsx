@@ -68,8 +68,10 @@ interface TabsBaseProps extends Omit<
   disabled?: boolean
   /** Called once per user selection; `value` updates and recovery from a removed tab never call it. */
   onValueChange?: (details: { value: string }) => void
-  /** Pill background or an underline that follows the selected tab's geometry. */
-  variant?: 'pill' | 'underline'
+  /** Selected tab uses the pill background. */
+  variant?: 'pill'
+  /** Draws the dropdown surface stroke around each tab. */
+  border?: boolean
   /** Wraps the tab list instead of scrolling along its axis. */
   wrap?: boolean
   /** Shared outer spacing around each tab; toggling preserves DOM and focus. */
@@ -113,6 +115,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       disabled = false,
       onValueChange,
       variant = 'pill',
+      border = false,
       wrap = false,
       membrane = true,
       renderPanels = true,
@@ -213,6 +216,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
         data-part="root"
         data-orientation={orientation}
         data-variant={variant}
+        data-border={border || undefined}
         data-wrap={wrap || undefined}
         data-disabled={disabled || undefined}
         onClick={composeHandlers(onClick, select)}
@@ -237,8 +241,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
             const icon =
               typeof item.icon === 'string' ? item.icon.trim() : item.icon
             return (
-              <span key={key} className="uf-tabs-tabSlot" data-state={state}>
-                <Membrane enabled={membrane} interactive>
+                <Membrane key={key} className="uf-tabs-tabSlot" data-state={state} enabled={membrane} interactive>
                   <button
                     {...roving.item(key)}
                     id={tabId(item, key)}
@@ -267,7 +270,6 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                     )}
                   </button>
                 </Membrane>
-              </span>
             )
           })}
         </div>

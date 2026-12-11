@@ -201,6 +201,7 @@
       "--uf-control-pad-icon",
       "--uf-control-pad-text",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-radius",
       "--uf-color-hover-bg",
       "--uf-color-fg",

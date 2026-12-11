@@ -10,14 +10,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--uf-control-gap);
+  gap: var(--uf-icon-label-gap);
   min-height: var(--uf-control-height);
   height: auto;
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
+  padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-control-pad-text)) + var(--uf-pill-extra-start, 0px));
+  padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-control-pad-text)) + var(--uf-pill-extra-end, 0px));
   font-size: var(--uf-control-font-size);
-  font-weight: var(--uf-font-weight-bold);
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
   line-height: var(--uf-control-line-height);
-  border-radius: var(--uf-radius-full);
+  --uf-pill: 1;
+  border-radius: var(--uf-pill-radius, var(--uf-radius-full));
   white-space: nowrap;
   background: var(--uf-badge-bg);
   color: var(--uf-badge-fg);
@@ -52,4 +56,11 @@
   background: var(--uf-color-black-0);
   color: var(--uf-color-fg);
   box-shadow: inset 0 0 0 var(--uf-badge-outline-width) var(--uf-badge-border);
+}
+
+/* Rich badge content uses the same pictogram/label rhythm as controls. */
+.uf-badge[data-scope] > .uf-text__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uf-icon-label-gap);
 }

@@ -10,10 +10,9 @@ test.beforeEach(async ({ page }) => {
   await open(page, 'tabs')
 })
 for (const orientation of ['horizontal', 'vertical'] as const)
-  for (const variant of ['pill', 'underline'] as const)
-    for (const direction of ['ltr', 'rtl'])
+  for (const direction of ['ltr', 'rtl'])
       for (const theme of ['light', 'dark'])
-        test(`tab geometry ${orientation}/${variant}/${direction}/${theme}`, { tag: ['@layout', '@css'] }, async ({
+        test(`tab geometry ${orientation}/${direction}/${theme}`, { tag: ['@layout', '@css'] }, async ({
           page,
         }) => {
           await page.setViewportSize({ width: 360, height: 800 })
@@ -21,7 +20,6 @@ for (const orientation of ['horizontal', 'vertical'] as const)
             page,
             {
               orientation,
-              variant,
               defaultValue: 'a',
               items: [
                 {
@@ -60,23 +58,6 @@ for (const orientation of ['horizontal', 'vertical'] as const)
             expect(metrics[1].y).toBeGreaterThan(metrics[0].y)
             expect(Math.abs(metrics[1].x - metrics[0].x)).toBeLessThan(1)
           } else expect(Math.abs(metrics[1].y - metrics[0].y)).toBeLessThan(1)
-          if (variant === 'underline') {
-            const borders = await page
-              .locator('.uf-tabs-tabSlot')
-              .evaluateAll(
-                (nodes, orientation) =>
-                  nodes.map((n) => {
-                    const s = getComputedStyle(n)
-                    return orientation === 'vertical'
-                      ? [s.borderInlineEndColor, s.borderInlineEndWidth]
-                      : [s.borderBottomColor, s.borderBottomWidth]
-                  }),
-                orientation,
-              )
-            expect(borders[1][0]).not.toBe('rgba(0, 0, 0, 0)')
-            expect(parseFloat(borders[1][1])).toBeGreaterThan(0)
-            expect(borders[0][0]).toBe('rgba(0, 0, 0, 0)')
-          }
         })
 for (const membrane of [true, false])
   test(`density16 targets and wrapped long titles membrane=${membrane}`, { tag: ['@layout'] }, async ({
@@ -92,7 +73,6 @@ for (const membrane of [true, false])
     await render(page, {
       wrap: true,
       membrane,
-      variant: 'underline',
       items: [
         { value: 'a', label: 'A'.repeat(100) },
         { value: 'b', label: 'Long configuration' },
@@ -313,43 +293,27 @@ test('keyboard reveals clipped tabs instantly without scrolling the page', { tag
   await expect(page.getByRole('tablist')).toHaveCSS('scroll-behavior', 'auto')
 })
 for (const orientation of ['horizontal', 'vertical'] as const)
-  for (const variant of ['pill', 'underline'] as const)
-    test(`forced colors keeps ${orientation} ${variant} selection visible apart from focus`, { tag: ['@forced-colors', '@css'] }, async ({
+    test(`forced colors keeps ${orientation} selection visible apart from focus`, { tag: ['@forced-colors', '@css'] }, async ({
       page,
     }) => {
       await page.emulateMedia({ forcedColors: 'active' })
       await render(page, {
         orientation,
-        variant,
         defaultValue: 'a',
         activationMode: 'manual',
       })
       await tabs(page).first().focus()
-      const states = await tabs(page).evaluateAll(
-        (nodes, orientation) =>
-          nodes.map((node) => {
-            const style = getComputedStyle(node)
-            const slot = getComputedStyle(node.closest('.uf-tabs-tabSlot')!)
-            return {
-              background: style.backgroundColor,
-              color: style.color,
-              decoration: style.textDecorationLine,
-              // The indicator side: block end, or inline end (right in LTR) when vertical.
-              border:
-                orientation === 'vertical'
-                  ? slot.borderRightColor
-                  : slot.borderBottomColor,
-            }
-          }),
-        orientation,
+      const states = await tabs(page).evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node)
+          return {
+            background: style.backgroundColor,
+            color: style.color,
+            decoration: style.textDecorationLine,
+          }
+        }),
       )
       expect(states[1]).not.toEqual(states[2])
-      // Forced colors would otherwise paint every transparent slot border.
-      const canvas = await page.evaluate(
-        () => getComputedStyle(document.body).backgroundColor,
-      )
-      expect(states[2].border).toBe(canvas)
-      if (variant === 'underline') expect(states[1].border).not.toBe(canvas)
       // An adjusted tab gets a Canvas text backplate that hides HighlightText.
       await expect(tabs(page).nth(1)).toHaveCSS('forced-color-adjust', 'none')
       await expect(tabs(page).first()).toHaveCSS('outline-style', 'solid')
@@ -384,7 +348,6 @@ for (const theme of ['light', 'dark'])
     await render(
       page,
       {
-        variant: 'underline',
         'aria-labelledby': 'heading',
         'aria-describedby': 'description',
       },

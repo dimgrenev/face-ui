@@ -371,6 +371,7 @@
       "--uf-control-pad-text",
       "--uf-control-pad-icon",
       "--uf-control-gap",
+      "--uf-icon-label-gap",
       "--uf-radius",
       "--uf-membrane",
       "--uf-font-size-xs",

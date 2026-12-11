@@ -864,7 +864,7 @@ describe('component smoke', () => {
       ),
     ).not.toBeNull()
     expect(libraryCss()).toContain(
-      'padding-inline-end: var(--uf-select-indicator-edge-gap);',
+      'padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-select-indicator-edge-gap)) + var(--uf-pill-extra-end, 0px));',
     )
 
     await act(async () => {

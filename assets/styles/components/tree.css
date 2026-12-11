@@ -25,10 +25,11 @@
 .uf-tree-item[data-scope]:hover {
   background: var(--uf-color-hover-bg);
 }
-/* Only the selected item is marked: a step stronger than hover, and bold, so hover never looks like it. */
+/* Selected uses the same surface as hover. Weight is what marks the row. */
 .uf-tree-item[data-scope][aria-selected="true"] {
-  background: var(--uf-color-active-bg);
-  font-weight: var(--uf-font-weight-bold);
+  background: var(--uf-color-hover-bg);
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
 }
 /* Inherit from the nearest HTML direction boundary; CSS minifiers may lower :dir() to :lang(). */
 :where([dir="ltr"]) {

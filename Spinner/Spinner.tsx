@@ -25,7 +25,7 @@ export const Spinner = forwardRef<SVGSVGElement, SpinnerProps>(
         focusable="false" className={cn('uf-spinner', className)} style={{ ...style, width: 20, height: 20 }}>
         {title ? <title>{title}</title> : null}
         <g {...spinnerAnatomy.getPartAttrs('rotor')}>
-          <circle {...spinnerAnatomy.getPartAttrs('arc')} cx="10" cy="10" r="7.5" pathLength="100"
+          <circle {...spinnerAnatomy.getPartAttrs('arc')} cx="10" cy="10" r="6.5" pathLength="100"
             stroke="currentColor" strokeWidth="1.625" strokeLinecap="round" strokeDasharray="28 72" />
         </g>
       </svg>

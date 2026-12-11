@@ -2,7 +2,7 @@
  * TILE — interactive row with nested actions
  * ================================================================= */
 .uf-tile[data-scope="tile"] {
-  --uf-tile-content-gap: calc(var(--uf-control-gap) - var(--uf-spacing-1, 4px));
+  --uf-tile-content-gap: var(--uf-icon-label-gap);
   --uf-tile-pad: calc(var(--uf-membrane) * 3);
   --uf-tile-pad-y: var(--uf-tile-pad);
   --uf-tile-pad-x: var(--uf-tile-pad);
@@ -15,7 +15,9 @@
   --uf-tile-selector-indicator-hover-opacity: 0.7;
   --uf-tile-indicator-opacity: var(--uf-tile-selector-indicator-opacity);
   --uf-tile-bg: var(--uf-color-black-0);
-  --uf-tile-fg: var(--uf-color-fg);
+  --uf-tile-fg: var(--uf-type-control-color);
+  --uf-tile-emphasis-fg: var(--uf-type-control-hover-color);
+  --uf-tile-active-fg: var(--uf-type-control-active-color);
   --uf-tile-hover-bg: var(--uf-color-hover-bg);
   position: relative;
   display: inline-flex;
@@ -26,19 +28,20 @@
   box-sizing: border-box;
   padding-top: var(--uf-tile-pad-y);
   padding-bottom: var(--uf-tile-pad-y);
-  padding-inline-start: var(--uf-tile-pad-start);
-  padding-inline-end: var(--uf-tile-pad-end);
-  border-radius: var(--uf-radius);
+  padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-tile-pad-start)) + var(--uf-pill-extra-start, 0px));
+  padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-tile-pad-end)) + var(--uf-pill-extra-end, 0px));
+  border-radius: var(--uf-pill-radius, var(--uf-radius));
   outline: none;
   border: none;
   font: inherit;
   font-family: var(--uf-font-family-base);
   font-size: var(--uf-control-font-size);
-  font-weight: var(--uf-font-weight);
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
   line-height: var(--uf-control-line-height);
   cursor: default;
   user-select: text;
-  transition: font-weight var(--face-runtime-transition-duration-emphasis) var(--uf-motion-ease-emphasized);
+  transition: var(--uf-type-weight-transition);
   text-decoration: none;
   white-space: nowrap;
   min-width: 0;
@@ -52,13 +55,29 @@
   user-select: none;
 }
 .uf-tile[data-scope="tile"][data-density="spacious"] {
-  --uf-tile-content-gap: var(--uf-control-gap);
   --uf-tile-pad: var(--uf-control-pad-y);
   --uf-tile-pad-y: var(--uf-tile-pad);
   --uf-tile-pad-x: calc(var(--uf-control-pad-text) + var(--uf-spacing-1, 4px));
 }
 .uf-tile[data-scope="tile"][data-icon-start] {
   --uf-tile-pad-start: var(--uf-control-pad-icon);
+}
+/* A leading icon-only Button contributes its own glyph inset and membrane.
+   Subtract that facing inset from layout gap, keeping the icon-to-label gap
+   equal to a direct icon while preserving the full interactive Button box. */
+.uf-tile[data-scope="tile"][data-leading] {
+  --uf-tile-pad-start: var(--uf-control-pad-icon);
+}
+.uf-tile[data-scope="tile"]:has(> [data-part="leading"] .uf-button[data-icon-only]) {
+  --uf-tile-leading-membrane: 0px;
+  --uf-tile-leading-glyph-inset: calc((var(--uf-tile-action-size) - var(--uf-icon-size-md)) / 2 + var(--uf-tile-leading-membrane));
+  --uf-tile-pad-start: max(0px, calc(var(--uf-control-pad-icon) - var(--uf-tile-leading-glyph-inset)));
+}
+.uf-tile[data-scope="tile"]:has(> [data-part="leading"] .uf-membrane:not([data-membrane-disabled]) > .uf-button[data-icon-only]) {
+  --uf-tile-leading-membrane: var(--uf-membrane);
+}
+.uf-tile[data-scope="tile"]:has(> [data-part="leading"] .uf-button[data-icon-only]) > [data-part="leading"] {
+  margin-inline-end: calc(-1 * var(--uf-tile-leading-glyph-inset));
 }
 .uf-tile[data-scope="tile"][data-icon-end] {
   --uf-tile-pad-end: var(--uf-control-pad-icon);
@@ -83,8 +102,22 @@
 .uf-tile[data-scope="tile"][data-indent] {
   padding-inline-start: calc(var(--uf-tile-pad-start) + var(--face-runtime-option-level, 0) * var(--uf-option-indent) + min(var(--face-runtime-option-level, 0), 1) * var(--uf-tile-level-compensation));
 }
+.uf-tile[data-scope="tile"] :is(.uf-text, .uf-text-body, .uf-text__content, .uf-tile__label) {
+  transition: var(--uf-type-weight-transition);
+}
+.uf-tile[data-scope="tile"][data-interactive]:not([data-primary-disabled]):hover,
+.uf-tile[data-scope="tile"][data-active] {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+.uf-tile[data-scope="tile"][data-interactive]:not([data-primary-disabled]):hover :is(.uf-text, .uf-text-body, .uf-text__content),
+.uf-tile[data-scope="tile"][data-active] :is(.uf-text, .uf-text-body, .uf-text__content) {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
 .uf-tile[data-scope="tile"][data-interactive]:not([data-primary-disabled]):hover {
   background: var(--uf-tile-hover-bg);
+  color: var(--uf-tile-emphasis-fg);
 }
 :where(:root:not([data-uf-focus-modality="pointer"])) .uf-tile[data-scope="tile"]:focus-visible {
   outline: none;
@@ -92,6 +125,7 @@
 }
 .uf-tile[data-scope="tile"][data-active] {
   background: var(--uf-tile-hover-bg);
+  color: var(--uf-tile-active-fg);
 }
 .uf-tile[data-scope="tile"][data-primary-disabled] {
   cursor: not-allowed;
@@ -106,18 +140,26 @@
 }
 .uf-tile[data-scope="tile"][data-tone="muted"] {
   --uf-tile-fg: var(--uf-color-fg-muted);
+  --uf-tile-emphasis-fg: var(--uf-color-fg-muted);
+  --uf-tile-active-fg: var(--uf-color-fg-muted);
 }
 .uf-tile[data-scope="tile"][data-tone="accent"] {
-  --uf-tile-hover-bg: var(--uf-color-active-bg);
+  --uf-tile-hover-bg: var(--uf-color-hover-bg);
 }
 .uf-tile[data-scope="tile"][data-tone="positive"] {
   --uf-tile-fg: var(--uf-color-success);
+  --uf-tile-emphasis-fg: var(--uf-color-success);
+  --uf-tile-active-fg: var(--uf-color-success);
 }
 .uf-tile[data-scope="tile"][data-tone="warning"] {
   --uf-tile-fg: var(--uf-color-warning);
+  --uf-tile-emphasis-fg: var(--uf-color-warning);
+  --uf-tile-active-fg: var(--uf-color-warning);
 }
 .uf-tile[data-scope="tile"][data-tone="destructive"] {
   --uf-tile-fg: var(--uf-color-destructive);
+  --uf-tile-emphasis-fg: var(--uf-color-destructive);
+  --uf-tile-active-fg: var(--uf-color-destructive);
   --uf-tile-hover-bg: var(--uf-color-destructive-soft);
 }
 
@@ -127,6 +169,8 @@
 
 .uf-tile[data-scope="tile"][data-primary-disabled] {
   --uf-tile-fg: var(--uf-color-fg-muted);
+  --uf-tile-emphasis-fg: var(--uf-color-fg-muted);
+  --uf-tile-active-fg: var(--uf-color-fg-muted);
 }
 
 /* Parts */
@@ -303,9 +347,23 @@
 }
 
 .uf-tile[data-scope="tile"] > [data-part="text"] {
-  --uf-text-color: var(--uf-tile-fg);
+  --uf-text-color: currentColor;
   color: inherit;
   text-align: inherit;
+}
+.uf-tile[data-scope="tile"] > [data-part="text"] :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content),
+.uf-tile[data-scope="tile"] :is(.uf-icon, [data-part="icon"]) {
+  color: currentColor;
+  font-weight: var(--uf-type-control-weight);
+  font-variation-settings: "wght" var(--uf-type-control-weight);
+}
+.uf-tile[data-scope="tile"][data-interactive]:is(:hover, [data-active]) :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content) {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
+.uf-tile[data-scope="tile"] > [data-part="leading"] .uf-button[data-scope][data-icon-only],
+.uf-tile[data-scope="tile"] > [data-part="leading"] .uf-button[data-scope][data-icon-only]:is(:hover, :focus-visible, :active, [data-active]) {
+  color: inherit;
 }
 .uf-tile[data-scope="tile"]:not([data-truncate]) > [data-part="text"],
 .uf-tile[data-scope="tile"]:not([data-truncate]) > [data-part="text"] > .uf-tile__label {

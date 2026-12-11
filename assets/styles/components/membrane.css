@@ -7,6 +7,8 @@
 /* The membrane token sits outside the control rhythm and never mutates the
    inner control's own padding. */
 .uf-membrane {
+  --uf-membrane-outset-start: 0px;
+  --uf-membrane-outset-end: 0px;
   display: inline-flex;
   box-sizing: border-box;
   padding: var(--uf-membrane);
@@ -61,5 +63,39 @@
 .uf-membrane.uf-membrane--truncate {
   display: flex;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
+
+/* Paint projects outside the nominal cell. Clearance between neighbours is a
+   trailing layout margin, never an inset that moves the cell's content. */
+.uf-membrane > [data-uf-pill-active] {
+  margin-inline-start: calc(-1 * var(--uf-pill-extra-start, 0px));
+  margin-inline-end: calc(-1 * var(--uf-pill-extra-end, 0px));
+  max-inline-size: calc(100% + var(--uf-pill-extra-start, 0px) + var(--uf-pill-extra-end, 0px));
+}
+.uf-membrane:has(> [data-uf-pill-active]) {
+  position: relative;
+  isolation: isolate;
+}
+/* Preserve the interactive membrane around projected paint without making its
+   nominal layout cell larger. The pseudo hits the existing wrapper handler. */
+.uf-membrane[data-membrane-interactive]:has(> [data-uf-pill-active])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--uf-membrane-outset-start));
+  inset-inline-end: calc(-1 * var(--uf-membrane-outset-end));
+}
+.uf-membrane.uf-membrane--full > [data-uf-pill-active] {
+  width: calc(100% + var(--uf-pill-extra-start, 0px) + var(--uf-pill-extra-end, 0px));
+  max-inline-size: calc(100% + var(--uf-pill-extra-start, 0px) + var(--uf-pill-extra-end, 0px));
+}
+.uf-membrane[data-membrane-disabled]:has(> [data-uf-pill-active]) {
+  display: inline-flex;
+  padding: 0;
+}
+.uf-membrane.uf-membrane--full[data-membrane-disabled]:has(> [data-uf-pill-active]) { display: flex; }
+/* Explicit authored margins, including auto alignment, retain precedence. */
+:where([data-uf-outset-after="end"]) { margin-inline-end: var(--uf-outset-gap-after); }
+:where([data-uf-outset-after="start"]) { margin-inline-start: var(--uf-outset-gap-after); }
