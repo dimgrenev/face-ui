@@ -64,11 +64,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "color-mix(in srgb, var(--uf-color-foreground) 48%, transparent)"
+          "value": "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "color-mix(in srgb, var(--uf-color-foreground) 48%, transparent)"
+          "value": "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)"
         }
       ]
     },

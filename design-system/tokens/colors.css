@@ -442,7 +442,7 @@
   --uf-color-fg: var(--uf-color-foreground);
   --uf-color-text-primary: var(--uf-color-foreground);
   --uf-color-text-secondary: var(--uf-theme-text-secondary);
-  --uf-color-fg-muted: color-mix(in srgb, var(--uf-color-foreground) 48%, transparent);
+  --uf-color-fg-muted: color-mix(in srgb, var(--uf-color-foreground) 64%, transparent);
   --uf-color-text-code: var(--uf-color-foreground);
   --uf-color-active-text: var(--uf-theme-active-text);
   --uf-color-primary: var(--uf-theme-primary);
@@ -592,7 +592,7 @@
   --uf-color-fg: var(--uf-color-foreground);
   --uf-color-text-primary: var(--uf-color-foreground);
   --uf-color-text-secondary: var(--uf-theme-text-secondary);
-  --uf-color-fg-muted: color-mix(in srgb, var(--uf-color-foreground) 48%, transparent);
+  --uf-color-fg-muted: color-mix(in srgb, var(--uf-color-foreground) 64%, transparent);
   --uf-color-text-code: var(--uf-color-foreground);
   --uf-color-active-text: var(--uf-theme-active-text);
   --uf-color-primary: var(--uf-theme-primary);

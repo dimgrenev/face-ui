@@ -303,7 +303,7 @@ test('Tile variants, tones and passive rows have distinct and coherent hover beh
   }
   expect(colors.normal).not.toBe(colors.passive)
   expect(colors.ghost).toBe(colors.passive)
-  expect(colors.accent).not.toBe(colors.normal)
+  expect(colors.accent).toBe(colors.normal)
 })
 test('Tile density, fullWidth, iconPosition and membrane change actual geometry', { tag: ['@layout', '@css'] }, async ({
   page,

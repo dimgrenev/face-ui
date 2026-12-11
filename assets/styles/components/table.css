@@ -262,3 +262,8 @@
   border-start-end-radius: var(--uf-radius);
   border-end-end-radius: var(--uf-radius);
 }
+
+/* A rich badge label keeps its flex rhythm normally; a table cell owns the single text line it truncates. */
+.uf-table__cellSlot[data-truncate] .uf-badge[data-scope] > .uf-text__content {
+  display: block;
+}

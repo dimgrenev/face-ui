@@ -5981,8 +5981,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "color-mix(in srgb, var(--uf-color-foreground) 48%, transparent)",
-        "color-mix(in srgb, var(--uf-color-foreground) 48%, transparent)"
+        "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)",
+        "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)"
       ]
     },
     {

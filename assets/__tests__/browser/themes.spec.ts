@@ -22,11 +22,11 @@ test('nested themes resolve text, border, surface and compatibility aliases loca
         }
         const failures: string[] = []
         for (const [alias, semantic] of [
-          ['--uf-text-color', '--uf-color-fg'],
+          ['--uf-text-color', '--uf-type-text-color'],
           ['--foreground', '--uf-color-foreground'],
           ['--background', '--uf-color-background'],
           ['--border', '--uf-color-border'],
-          ['--uf-tile-fg', '--uf-color-fg'],
+          ['--uf-tile-fg', '--uf-type-control-color'],
           ['--uf-badge-fg', '--uf-color-fg'],
           ['--uf-badge-bg', '--uf-color-hover-bg'],
           ['--uf-card-bg', '--uf-overlay-surface-bg'],
@@ -35,7 +35,7 @@ test('nested themes resolve text, border, surface and compatibility aliases loca
           if (color(`var(${alias})`) !== color(`var(${semantic})`))
             failures.push(alias)
         const text = node.querySelector(':scope > .uf-membrane > .uf-text')!
-        if (getComputedStyle(text).color !== color('var(--uf-color-fg)'))
+        if (getComputedStyle(text).color !== color('var(--uf-type-text-color)'))
           failures.push('actual Text')
         probe.style.border = 'var(--uf-border-default)'
         if (

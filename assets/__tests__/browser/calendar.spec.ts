@@ -393,8 +393,7 @@ test.describe('civil', () => {
       await expect(day(page, date)).toHaveCSS('outline-style', 'solid')
       await expect(today(page)).toHaveAttribute('data-date', date)
       await expect(today(page)).toHaveAttribute('aria-current', 'date')
-      expect(
-        await today(page)
+      await expect.poll(() => today(page)
           .locator('.uf-button__label')
           .evaluate((node) => Number(getComputedStyle(node).fontWeight)),
       ).toBeGreaterThan(

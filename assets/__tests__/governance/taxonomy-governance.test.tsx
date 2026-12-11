@@ -616,12 +616,12 @@ describe('taxonomy and governance', () => {
     expectCssBlockContains(
       componentsCss,
       '.uf-text[data-scope][data-variant="label"]',
-      'font-size: var(--uf-type-small-size);',
+      'font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-small-size)));',
     )
     expectCssBlockContains(
       componentsCss,
       '.uf-text[data-scope][data-variant="label"]',
-      'line-height: var(--uf-type-small-line-height);',
+      'line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));',
     )
     expectCssBlockContains(
       componentsCss,
@@ -670,7 +670,7 @@ describe('taxonomy and governance', () => {
       expect(tokensCss).toContain(`${token}:`)
       expect(componentsCss).toMatch(
         new RegExp(
-          String.raw`\.uf-text\[data-scope\]\[data-size="${size}"\]\s*{\s*--uf-text-size-font-size:\s*var\(${token}\);\s*}`,
+          String.raw`\.uf-text\[data-scope\]\[data-size="${size}"\]\s*{\s*--uf-text-size-font-size:\s*var\(${token}\);[^}]*}`,
         ),
       )
     }

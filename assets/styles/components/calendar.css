@@ -146,6 +146,10 @@
   font-weight: var(--uf-type-control-weight-emphasis);
   font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
 }
+[data-scope="calendar"] [data-part="day"][data-today] .uf-button__label {
+  font-weight: var(--uf-type-control-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+}
 [data-scope="calendar"] [data-part="day"][data-selected] {
   background: var(--uf-color-fg);
   color: var(--uf-color-bg);

@@ -28,7 +28,7 @@
 }
 .uf-text[data-scope][data-size="xs"],
 .uf-text[data-scope][data-size="sm"] {
-  line-height: var(--uf-type-small-line-height);
+  line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));
   font-weight: var(--uf-type-small-weight);
 }
 .uf-text[data-scope][data-size="md"] {
@@ -67,8 +67,8 @@
   color: var(--uf-color-fg-muted);
 }
 .uf-text[data-scope][data-variant="label"] {
-  font-size: var(--uf-type-small-size);
-  line-height: var(--uf-type-small-line-height);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-small-size)));
+  line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));
   font-weight: var(--uf-type-small-weight);
 }
 .uf-text[data-scope][data-variant="label"]:not([data-inset="none"]) {
@@ -78,7 +78,7 @@
   padding-bottom: var(--uf-text-label-pad-y, var(--uf-spacing-1));
 }
 .uf-text[data-scope][data-variant="heading"] {
-  font-size: var(--uf-font-size-xl);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-xl)));
   line-height: var(--uf-line-height-24);
   font-weight: var(--uf-type-heading-weight);
   font-variation-settings: "wght" var(--uf-type-heading-weight);
@@ -89,8 +89,8 @@
   align-items: center;
   height: var(--uf-text-kbd-height);
   min-height: auto;
-  font-size: var(--uf-type-small-size);
-  line-height: var(--uf-type-small-line-height);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-small-size)));
+  line-height: max(var(--uf-type-small-line-height), var(--uf-text-size-font-size, 0px));
   font-weight: var(--uf-type-small-weight);
   font-family: inherit;
   background: var(--uf-color-hover-bg);
@@ -107,7 +107,7 @@
 }
 .uf-text[data-scope][data-variant="markdown"] {
   --uf-text-markdown-line-height: var(--uf-type-prose-line-height);
-  font-size: var(--uf-type-prose-size);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-prose-size)));
   font-weight: var(--uf-type-prose-weight);
   line-height: var(--uf-text-markdown-line-height);
 }
@@ -122,28 +122,28 @@
 }
 /* Heading levels (match Markdown heading hierarchy) */
 .uf-text[data-scope][data-variant="h1"] {
-  font-size: var(--uf-font-size-3xl);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-3xl)));
   font-weight: var(--uf-type-heading-weight);
   font-variation-settings: "wght" var(--uf-type-heading-weight);
   line-height: var(--uf-line-height-32);
   color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h2"] {
-  font-size: var(--uf-font-size-2xl);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-2xl)));
   font-weight: var(--uf-type-heading-weight);
   font-variation-settings: "wght" var(--uf-type-heading-weight);
   line-height: var(--uf-line-height-26);
   color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h3"] {
-  font-size: var(--uf-font-size-xl);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-xl)));
   font-weight: var(--uf-type-heading-weight);
   font-variation-settings: "wght" var(--uf-type-heading-weight);
   line-height: var(--uf-line-height-24);
   color: var(--uf-type-heading-color);
 }
 .uf-text[data-scope][data-variant="h4"] {
-  font-size: var(--uf-font-size-lg);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-font-size-lg)));
   font-weight: var(--uf-type-heading-weight);
   font-variation-settings: "wght" var(--uf-type-heading-weight);
   line-height: var(--uf-line-height-20);
@@ -151,7 +151,7 @@
 }
 .uf-text[data-scope][data-variant="h5"],
 .uf-text[data-scope][data-variant="h6"] {
-  font-size: var(--uf-type-heading-size);
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-type-heading-size)));
   font-weight: var(--uf-type-heading-weight);
   font-variation-settings: "wght" var(--uf-type-heading-weight);
   line-height: var(--uf-type-heading-line-height);
@@ -224,5 +224,5 @@
   line-height: var(--uf-text-line-height, var(--uf-text-body-line-height, var(--uf-control-line-height)));
   letter-spacing: var(--uf-text-letter-spacing, var(--uf-control-letter-spacing));
   font-weight: var(--uf-text-font-weight, var(--uf-font-weight));
-  color: var(--uf-type-text-color);
+  color: var(--uf-text-color, var(--uf-type-text-color));
 }

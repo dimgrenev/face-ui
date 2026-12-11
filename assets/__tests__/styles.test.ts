@@ -130,7 +130,7 @@ function ownsSharedSemanticRule(file: string, selector: string, body: string): b
   if (!control || classes.some(name => !CONTROL_TYPOGRAPHY_CLASSES.has(name))
     || roles.some(name => !['select', 'accordion', 'switcher'].includes(name))) return false
   return declarations.length > 0 && declarations.every(value => (
-    /^(?:font-weight: var\(--uf-type-control-weight(?:-emphasis)?\)|font-variation-settings: "wght" var\(--uf-type-control-weight(?:-emphasis)?\)|color: (?:currentColor|var\(--uf-color-fg-muted\)))$/.test(value)
+    /^(?:font-weight: var\(--uf-type-control-weight(?:-emphasis)?\)|font-variation-settings: "wght" var\(--uf-type-control-weight(?:-emphasis)?\)|color: (?:currentColor|var\(--uf-color-fg-muted\)|var\(--uf-text-color,\s*currentColor\)))$/.test(value)
   ))
 }
 
