@@ -231,8 +231,7 @@ function ruleList(css: string): string[] {
  *  engine's computed style, so they are read by name. */
 const CUSTOM_PROPERTIES = [
   '--uf-membrane',
-  '--uf-responsive-overlay-zero-blur',
-  '--uf-overlay-backdrop-blur',
+  '--uf-overlay-backdrop-bg',
   '--uf-button-inline-sign',
   '--uf-carousel-inline-sign',
   '--uf-icon-only-size',

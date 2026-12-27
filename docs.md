@@ -212,7 +212,7 @@ nominal rail; vertical stacks need no inline reserve. Authored margins take
 precedence. Composed fields declare their cell; nested controls own theirs.
 The reserve never changes `--uf-membrane`.
 
-Button accent/outline, Badge and Tabs declare pills. Radius tokens also support
+Button outline, Badge and Tabs declare pills. Radius tokens also support
 Button, Tile, Text, Input controls and Select triggers. `uf-rounded-full` rounds
 the actual Input control or Select trigger, not its transparent root. Decorative
 circles, avatars and switch tracks acquire no text padding.
@@ -714,7 +714,7 @@ Two to five choices: one radio choice or independently pressed options.
 
 ### Select
 
-A trigger that opens a list to choose one value, or several with `multiple`.
+Choose one value, or several with `multiple`.
 
 ```tsx
 <Select label="Region" name="region" defaultValue="eu"
@@ -723,10 +723,11 @@ A trigger that opens a list to choose one value, or several with `multiple`.
 <Select label="Teams" multiple value={teams} items={allTeams} />
 ```
 
-- `multiple` uses `string[]`, keeps selection open and submits one entry per selected item.
-- It submits and resets like a native select: `name`, `form` and `required` work inside a `<form>`.
-- `iconOnly` makes a square trigger without a chevron: put an icon in `displayValue` and name it with `aria-label`.
-- `contentMinWidth` sizes popovers only, capped by the viewport.
+- `multiple` uses `string[]`, stays open and submits one entry per choice.
+- Native form submission and reset support `name`, `form` and `required`.
+- `iconOnly` hides the chevron. Set a `displayValue` icon and an `aria-label`.
+- Select and Menu popovers fit content with a 160px minimum where space permits.
+  `contentMinWidth` can raise the Select minimum.
 - `membrane` applies to trigger and options; the layer keeps its own spacing.
 
 `SelectTrigger`: the same trigger.
@@ -855,17 +856,16 @@ Tabs that switch sibling panels.
 
 ### Text
 
-Every piece of visible copy. `variant` chooses the presentation and `as` the element.
+Every visible string. `variant` selects typography; `as` selects semantics.
 
 ```tsx
-<Text variant="h2">Revenue overview</Text>
-<Text variant="muted" size="sm" as="small">Updated 2 minutes ago.</Text>
-<Text as="p" heightMode="content" inset="none" membrane={false}>Long-form paragraph.</Text>
+<Text truncate revealOnHover>Long conversation title</Text>
 ```
 
-- Keep heading order when `variant` and `as` differ, and use `htmlFor` when the element resolves to a `<label>`.
-- Defaults align with controls; editorial `heightMode="content" inset="none"` sizes by line boxes.
-- `variant="markdown"` only supplies paragraph rhythm — parsing a Markdown string is `Markdown`.
+- Keep heading order; labels use `htmlFor`. `heightMode="content" inset="none"` fits prose.
+- `markdown` supplies rhythm; use `Markdown` to parse.
+- `truncate` fades hidden ends; `overflowIndicator="ellipsis"` uses dots. `revealOnHover` reads on hover/focus, respecting reduced motion. Full text stays in the DOM.
+- `uf-overflow-mask`: owner sets `data-uf-overflow-start`, `data-uf-overflow-end` and `data-uf-overflow-rtl`. `data-uf-overflow-axis="block"` fades vertically, sized by `--uf-overflow-block-fade-size`.
 
 ### Tile
 
@@ -924,7 +924,7 @@ Compatibility adapter, exported only from `@userface/face-ui-react/compat`. Use 
 
 ### Tooltip
 
-A non-interactive hint shown on hover and keyboard focus.
+A non-interactive hover/focus hint in the browser's top layer. Uses dropdown padding and Text membranes.
 
 ```tsx
 <Tooltip content="Search workspace — Cmd K">
@@ -932,7 +932,7 @@ A non-interactive hint shown on hover and keyboard focus.
 </Tooltip>
 ```
 
-- The content must stay non-interactive: anything with a control belongs in `Popover`.
+- Non-interactive content only; put controls in `Popover`.
 - A tooltip is not an accessible name — an icon-only trigger still needs its own `aria-label`.
 - `openDelay`/`closeDelay` use milliseconds; `side` flips for more room.
 

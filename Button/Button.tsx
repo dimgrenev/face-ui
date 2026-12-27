@@ -13,8 +13,10 @@ import { copyText as copyToClipboard } from '../assets/runtime/clipboard'
 import { readNumber } from '../assets/runtime/props'
 import { Icon } from '../Icon/Icon'
 import { Membrane } from '../assets/adapters/react/Membrane'
+import { useBorderedControl } from '../assets/adapters/react/control-appearance'
 import { hasSlotContent } from '../assets/slot-content'
 import { Spinner } from '../Spinner/Spinner'
+import { OverflowLabel } from '../assets/internal/OverflowLabel'
 
 // ---------------------------------------------------------------------------
 // Anatomy
@@ -55,6 +57,8 @@ export interface ButtonProps extends Omit<
   meta?: ReactNode
   /** Visual variant. */
   variant?: ButtonVariant
+  /** Transparent surface with a persistent inset border and standard hover fill. Overrides the provider default. */
+  bordered?: boolean
   /** Icon (string from registry, ReactNode, or SVG element). */
   icon?: ReactNode
   /** Icon at the start or end of the label, following text direction. Default: start. */
@@ -131,6 +135,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       meta,
       variant = 'default',
+      bordered,
       icon,
       iconPosition = 'start',
       iconOnly = false,
@@ -151,6 +156,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ...rest
     } = props
 
+    const isBordered = useBorderedControl(bordered)
     const steps =
       indent == null
         ? undefined
@@ -194,8 +200,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           aria-busy={loading ? true : undefined}
           {...buttonAnatomy.getPartAttrs('root')}
           data-variant={variant}
+          data-bordered={isBordered || undefined}
           data-icon-only={isIconOnly ? '' : undefined}
           data-stretch-text={stretchText ? '' : undefined}
+          data-uf-caption-boundary=""
           data-full-width={fullWidth ? '' : undefined}
           data-align={align}
           data-icon-start={
@@ -231,12 +239,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           )}
           {(hasLabel || hasMeta) && !isIconOnly && (
             <span {...buttonAnatomy.getPartAttrs('text')}>
-              <span
+              <OverflowLabel
                 {...buttonAnatomy.getPartAttrs('label')}
                 className="uf-button__label"
               >
                 {children}
-              </span>
+              </OverflowLabel>
               {hasMeta && (
                 <span
                   {...buttonAnatomy.getPartAttrs('meta')}

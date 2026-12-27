@@ -301,6 +301,7 @@
       "--uf-color-fg-muted",
       "--uf-color-hover-bg",
       "--uf-overlay-surface-bg",
+      "--uf-floating-surface-bg",
       "--uf-overlay-surface-border",
       "--uf-overlay-surface-blur",
       "--uf-overlay-surface-shadow"

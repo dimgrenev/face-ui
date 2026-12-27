@@ -292,6 +292,32 @@ describe('Menu trigger (children)', () => {
 })
 
 describe('Menu items', () => {
+  it('opens a submenu from its item and reports the nested selection', async () => {
+    const onSelect = vi.fn()
+    await render({
+      defaultOpen: true,
+      onSelect,
+      items: [
+        { value: 'copy', label: 'Copy' },
+        { type: 'submenu', value: 'help', label: 'Help', textValue: 'Help', items: [
+          { value: 'docs', label: 'Docs' },
+          { value: 'shortcuts', label: 'Shortcuts' },
+        ] },
+      ],
+    })
+    const help = item('help')
+    expect(help.getAttribute('aria-haspopup')).toBe('menu')
+    expect(help.querySelector('.uf-menu-itemSubmenu')).not.toBeNull()
+    await click(help)
+    expect(help.getAttribute('aria-expanded')).toBe('true')
+    const nested = [...document.querySelectorAll<HTMLElement>('[role="menu"]')]
+      .find((node) => node !== menu())
+    expect(nested?.textContent).toContain('Docs')
+    await click(nested!.querySelector('[data-value="docs"]')!)
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ value: 'docs' }))
+    expect(menu()).toBeNull()
+  })
+
   it('renders items, separators and labelled groups in order with menu roles', async () => {
     await render({
       defaultOpen: true,

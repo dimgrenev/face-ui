@@ -34,6 +34,11 @@
       "required": false,
       "description": "Choices in list and keyboard order; an item repeating an earlier value is dropped."
     },
+    "bordered": {
+      "type": "boolean",
+      "required": false,
+      "description": "Keep an inset border around the trigger through hover. Overrides the provider default."
+    },
     "placeholder": {
       "type": "string",
       "required": false,
@@ -388,11 +393,10 @@
       "--uf-color-border",
       "--uf-color-hover-bg",
       "--uf-overlay-backdrop-bg",
-      "--uf-overlay-backdrop-blur",
-      "--uf-overlay-surface-bg",
-      "--uf-overlay-surface-border",
-      "--uf-overlay-surface-blur",
-      "--uf-overlay-surface-shadow",
+      "--uf-dropdown-surface-bg",
+      "--uf-dropdown-surface-border",
+      "--uf-dropdown-surface-blur",
+      "--uf-dropdown-surface-shadow",
       "--uf-overlay-enter-y",
       "--uf-overlay-enter-scale"
     ],

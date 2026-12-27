@@ -15,6 +15,8 @@ import {
 import { createPortal } from 'react-dom'
 import { FormValue } from '../assets/adapters/react/FormValue'
 import { Membrane } from '../assets/adapters/react/Membrane'
+import { useBorderedControl } from '../assets/adapters/react/control-appearance'
+import { OverflowLabel } from '../assets/internal/OverflowLabel'
 import { composeHandlers } from '../assets/adapters/react/merge-props'
 import { useBodyScrollLock } from '../assets/adapters/react/use-body-scroll-lock'
 import { useComposedRefs } from '../assets/adapters/react/use-composed-refs'
@@ -32,8 +34,7 @@ import {
   useNameReport,
   type FieldProps,
 } from '../assets/internal/field'
-import { readFlatCollection } from '../assets/internal/flat-collection'
-import type { CollectionItem } from '../assets/internal/item'
+import { readFlatCollection, type CollectionItem } from '../assets/internal/flat-collection'
 import { ResponsiveSheetHeader } from '../assets/ResponsiveSheetHeader'
 import {
   domId,
@@ -52,8 +53,9 @@ import { Icon } from '../Icon/Icon'
 import { Text } from '../Text/Text'
 import {
   SELECT_SIDE_VISIBLE_OPTION_COUNT,
-} from './select-side-position'
-import { SELECT_SIDE_VIEWPORT_SELECTOR as VIEWPORT, useSelectSidePosition } from '../assets/internal/useSelectSidePosition'
+  SELECT_SIDE_VIEWPORT_SELECTOR as VIEWPORT,
+  useSelectSidePosition,
+} from '../assets/internal/useSelectSidePosition'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -75,6 +77,8 @@ export interface SelectTriggerProps extends Omit<
 > {
   /** The already resolved selected label, placeholder, or custom display value. */
   children?: ReactNode
+  /** Keep an inset border around the trigger through hover. Overrides the provider default. */
+  bordered?: boolean
   /** Current popup visibility; this component never changes it. */
   open?: boolean
   /** Resolved popup presentation; side triggers always point to the inline end. */
@@ -124,6 +128,8 @@ interface SelectBaseProps
     > {
   /** Choices in list and keyboard order; an item repeating an earlier value is dropped. */
   items?: readonly SelectItem[]
+  /** Keep an inset border around the trigger through hover. Overrides the provider default. */
+  bordered?: boolean
   /** Text in the trigger while nothing is selected and `displayValue` is empty. */
   placeholder?: string
   /** Replaces the selected labels in the trigger, for example with a count or an icon. */
@@ -226,31 +232,22 @@ function plainText(node: ReactNode): string {
     .join('')
 }
 
-function renderLabel(node: ReactNode, className?: string) {
+function renderLabel(node: ReactNode, className?: string, truncate = false) {
   if (!hasSlotContent(node)) return null
   return typeof node === 'string' || typeof node === 'number' ? (
-    <Text as="span" membrane={false} inset="none" className={className}>
+    <Text as="span" membrane={false} inset="none" className={className} truncate={truncate}>
       {String(node)}
     </Text>
   ) : (
-    <span className={className}>{node}</span>
+    <OverflowLabel className={className} enabled={truncate}>{node}</OverflowLabel>
   )
 }
-
-/** A CSS length: a number is pixels; anything else but a nonblank string is ignored. */
-const cssSize = (value: unknown) =>
-  typeof value === 'number'
-    ? Number.isFinite(value) && value >= 0
-      ? `${value}px`
-      : undefined
-    : typeof value === 'string'
-      ? value.trim() || undefined
-      : undefined
 
 /** The same controlled trigger used by Select and externally owned popups. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
   function SelectTrigger({
     children,
+    bordered,
     open = false,
     surface = 'popover',
     isPlaceholder = false,
@@ -265,6 +262,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     className,
     ...rest
   }, ref) {
+    const isBordered = useBorderedControl(bordered)
     return (
       <Membrane
         enabled={membrane}
@@ -283,10 +281,12 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
           aria-expanded={open}
           aria-disabled={unavailable ? true : rest['aria-disabled']}
           data-state={open ? 'open' : 'closed'}
+          data-bordered={isBordered || undefined}
           data-disabled={unavailable || disabled || undefined}
           data-surface={surface}
           data-placeholder={isPlaceholder || undefined}
           data-stretch-text={stretchText || undefined}
+          data-uf-caption-boundary=""
           data-icon-only={iconOnly || undefined}
           data-icon-start={hasSlotContent(icon) ? '' : undefined}
           data-full-width={fullWidth || undefined}
@@ -302,7 +302,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             )}
           >
             {hasSlotContent(icon) ? <span className="uf-select__icon" aria-hidden="true">{icon}</span> : null}
-            {renderLabel(children)}
+            {renderLabel(children, undefined, true)}
           </span>
           {!iconOnly && (
             <span
@@ -541,9 +541,10 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     const isSheet = resolvedSurface === 'sheet'
     const portalTarget = usePortalTarget()
     const [direction, setDirection] = useState<Direction>('ltr')
-    useIsomorphicLayoutEffect(() =>
-      setDirection(readDirection(triggerElRef.current)),
-    )
+    useIsomorphicLayoutEffect(() => {
+      const next = readDirection(triggerElRef.current)
+      if (next !== direction) setDirection(next)
+    })
     const { style: floatingStyle } = useFloatingPosition({
       open: isOpen && portalTarget !== null && resolvedSurface === 'popover',
       triggerRef: triggerElRef,
@@ -551,7 +552,6 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       side: 'bottom',
       align,
       sideOffset: 4,
-      matchTriggerWidth: true,
     })
     const sideStyle = useSelectSidePosition(
       isOpen && isSide,
@@ -635,7 +635,6 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       resolvedSurface === 'popover'
         ? ({
             ...floatingStyle,
-            minWidth: `min(max(${cssSize(floatingStyle.minWidth) ?? '0px'}, ${minWidth ?? (iconOnly ? '10rem' : '0px')}), ${cssSize(floatingStyle.maxWidth) ?? 'calc(100vw - 16px)'})`,
             '--face-runtime-select-content-min-width': minWidth,
           } as CSSProperties)
         : isSide
@@ -707,7 +706,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         data-state="open"
         dir={direction}
         lang={lang}
-        className={cn('uf-select__content', contentClassName)}
+        className={cn('uf-select__content', 'uf-overlay-dropdown', contentClassName)}
         data-surface={resolvedSurface}
         data-icon-only={iconOnly || undefined}
         data-uf-select-scrollable={

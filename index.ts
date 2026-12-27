@@ -1,5 +1,7 @@
 // @userface/face-ui-react - main barrel export
 
+export { FaceUiControlProvider } from './assets/adapters/react/control-appearance'
+export type { FaceUiControlProviderProps } from './assets/adapters/react/control-appearance'
 export { FaceUiOverlayProvider } from './assets/adapters/react/overlay-context'
 export type { FaceUiOverlayProviderProps } from './assets/adapters/react/overlay-context'
 
@@ -65,7 +67,7 @@ export type { MarkdownProps } from './Markdown/Markdown'
 export { Media } from './Media/Media'
 export type { MediaProps } from './Media/Media'
 export { Menu } from './Menu/Menu'
-export type { MenuItem, MenuItemEntry, MenuLabels, MenuProps } from './Menu/Menu'
+export type { MenuItem, MenuItemEntry, MenuLabels, MenuProps, MenuSubmenu } from './Menu/Menu'
 export { Panel } from './Panel/Panel'
 export type { PanelProps, PanelItem, PanelLabels } from './Panel/Panel'
 export { Scroll } from './Scroll/Scroll'

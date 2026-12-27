@@ -7,6 +7,8 @@ import { useIsomorphicLayoutEffect } from './use-isomorphic-layout-effect'
 
 interface MembraneProps extends HTMLAttributes<HTMLElement> {
   as?: 'span' | 'div'
+  /** Standard DOM passthrough, including React 18's earlier DOM typings. */
+  popover?: '' | 'auto' | 'manual' | 'hint'
   /** Disable the spacing box without remounting its contents. */
   enabled?: boolean
   /** Only control membranes forward padding interactions. Containers are passive. */

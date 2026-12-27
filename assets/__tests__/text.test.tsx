@@ -14,6 +14,16 @@ beforeEach(() => {
 })
 
 describe('Text and Badge content contracts', () => {
+  it('releases idle captions without forcing scroll layout during removal', async () => {
+    await render(<Text truncate>Caption</Text>)
+    const caption = host.querySelector<HTMLElement>('[data-uf-overflow]')!
+    const get = vi.fn(() => 0), set = vi.fn()
+    Object.defineProperty(caption, 'scrollLeft', { get, set, configurable: true })
+    await render(null)
+    expect(get).not.toHaveBeenCalled()
+    expect(set).not.toHaveBeenCalled()
+  })
+
   it('keeps content sizing independent from inset, semantics and ref forwarding', async () => {
     const ref = createRef<HTMLElement>()
     await render(<Text ref={ref} as="h2" heightMode="content" membrane={false}>A heading</Text>)

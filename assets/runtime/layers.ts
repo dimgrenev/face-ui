@@ -19,10 +19,16 @@ const documents = new WeakMap<
 >()
 const modalListeners = new WeakMap<Document, Set<() => void>>()
 
+/** A closed native popover is attached but still hidden. It can be shown
+ * before it becomes available to the focus manager. */
+export function isLayerConnected(node: HTMLElement | null | undefined): node is HTMLElement {
+  return !!node?.isConnected
+}
+
 /** The active modal surface for one overlay scope, if one is registered. */
 export function activeModal(doc: Document, scope?: object): HTMLElement | null {
   const layers = documents.get(doc)?.layers ?? []
-  return layers.findLast((entry) => entry.scope === scope && !!entry.modal?.()?.isConnected)
+  return layers.findLast((entry) => entry.scope === scope && isLayerConnected(entry.modal?.()))
     ?.modal?.() ?? null
 }
 
@@ -56,7 +62,7 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
 /** True when `node` is connected, enabled and rendered: it can hold focus, whatever its tab order. */
 export function isAvailable(node: HTMLElement): boolean {
   if (
-    !node.isConnected ||
+    !isLayerConnected(node) ||
     node.matches(':disabled, input[type="hidden"]') ||
     node.closest('[hidden], [inert], [aria-hidden="true"]')
   )
@@ -106,7 +112,7 @@ export function registerLayer(doc: Document, layer: Layer): () => void {
     const modalIndexFor = (scope: object | undefined) =>
       layers.findLastIndex(
         (entry) =>
-          entry.scope === scope && !!entry.modal?.()?.isConnected,
+          entry.scope === scope && isLayerConnected(entry.modal?.()),
       )
     const update = () => {
       restoreInert()

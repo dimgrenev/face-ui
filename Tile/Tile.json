@@ -158,8 +158,18 @@
     "truncate": {
       "type": "boolean",
       "required": false,
-      "description": "Truncate overflowing text content with ellipsis.",
+      "description": "Keep the plain caption on one clipped line. Rich content keeps its own layout.",
       "default": true
+    },
+    "overflowIndicator": {
+      "type": "enum",
+      "required": false,
+      "description": "Overflow cue for the plain caption. Composed Text owns its own cue. Default: fade.",
+      "options": [
+        "fade",
+        "ellipsis"
+      ],
+      "default": "fade"
     },
     "membrane": {
       "type": "boolean",
@@ -281,6 +291,7 @@
   },
   "tokenMapping": {
     "component": [
+      "--uf-text-overflow-fade-width",
       "--uf-tile-pad",
       "--uf-tile-level-compensation",
       "--uf-tile-action-size",

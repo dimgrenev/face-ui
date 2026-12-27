@@ -1,10 +1,12 @@
 import { createRoot } from 'react-dom/client'
+import { useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
 import { Popover, type PopoverProps } from '../../../../Popover/Popover'
 import { Tooltip, type TooltipProps } from '../../../../Tooltip/Tooltip'
 import { Button } from '../../../../Button/Button'
 import { Text } from '../../../../Text/Text'
 import { Overlay, type OverlayProps } from '../../../../Overlay/Overlay'
+import { FaceUiOverlayProvider } from '../../../../overlay-provider'
 import type { Flat } from '../helpers'
 const root = createRoot(document.getElementById('root')!)
 Object.assign(document.body.style, {
@@ -13,6 +15,18 @@ Object.assign(document.body.style, {
   background: 'var(--uf-color-bg)',
 })
 const events: unknown[] = []
+function ScopedTooltip({ props }: { props?: TooltipProps }) {
+  const [host,setHost] = useState<HTMLDivElement | null>(null)
+  return <div id="scroll-owner" ref={setHost} style={{position:'absolute',top:120,left:80,width:220,height:140,
+    overflow:'auto',transform:'translate(0px)', '--uf-tooltip-fg':'rgb(17, 34, 51)'} as CSSProperties}>
+    <FaceUiOverlayProvider scopeRoot={host} portalContainer={host}>
+      <Tooltip content="Full conversation title and its project location, retained inside its authored CSS scope"
+        side="right" openDelay={0} {...props}>
+        <Button id="trigger">Conversation</Button>
+      </Tooltip>
+    </FaceUiOverlayProvider>
+  </div>
+}
 const renderFloating = (
   options: {
     kind?: 'tooltip' | 'popover' | 'hovercard'
@@ -28,9 +42,14 @@ const renderFloating = (
     optionRows?: readonly number[]
     attachment?: { width: number; height: number; gap?: string; triggerLeft?: number }
     underlay?: boolean
+    scoped?: boolean
   } = {},
 ) => {
   if (options.reset) events.length = 0
+  if (options.scoped) {
+    flushSync(() => root.render(<ScopedTooltip props={options.props as TooltipProps} />))
+    return
+  }
   const Component =
     options.kind === 'popover'
       ? Popover

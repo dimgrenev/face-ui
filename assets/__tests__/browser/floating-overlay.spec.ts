@@ -5,6 +5,26 @@ const { renderFloating: render } = hooks<Hooks>()
 test.beforeEach(async ({ page }) => {
   await open(page, 'floating-overlay')
 })
+test('Tooltip paint leaves scoped panel scrolling unchanged and shares dropdown padding and Text membranes', {tag:['@layout','@css','@pointer','@react']}, async ({page}) => {
+  await render(page,{scoped:true})
+  const owner=page.locator('#scroll-owner'), trigger=page.locator('#trigger')
+  const metrics=()=>owner.evaluate(node=>({width:node.clientWidth,scrollWidth:node.scrollWidth,height:node.clientHeight,scrollHeight:node.scrollHeight}))
+  const before=await metrics()
+  await trigger.hover()
+  const tooltip=page.getByRole('tooltip')
+  await expect(tooltip).toBeVisible()
+  await expect.poll(()=>tooltip.locator('..').evaluate(node=>node.matches(':popover-open'))).toBe(true)
+  expect(await metrics()).toEqual(before)
+  await expect(tooltip).toHaveCSS('color','rgb(17, 34, 51)')
+  expect(await tooltip.locator('[data-scope="text"]').evaluate(node=>node.closest('.uf-membrane')?.hasAttribute('data-membrane-disabled'))).toBe(false)
+  await owner.evaluate(node=>node.style.setProperty('--uf-dropdown-surface-padding','9px'))
+  for(const side of ['top','right','bottom','left'])await expect(tooltip).toHaveCSS(`padding-${side}`,'9px')
+  expect(await metrics()).toEqual(before)
+  await trigger.focus()
+  await page.keyboard.press('Escape')
+  await expect(tooltip).toBeHidden()
+  expect(await metrics()).toEqual(before)
+})
 test('noninteractive Tooltip content, nested Text and membrane pass ordinary clicks to the control underneath', { tag: ['@pointer', '@css'] }, async ({ page }) => {
   await render(page, {
     underlay: true,

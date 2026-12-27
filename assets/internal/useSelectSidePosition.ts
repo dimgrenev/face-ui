@@ -5,6 +5,8 @@ import { useIsomorphicLayoutEffect } from '../adapters/react/use-isomorphic-layo
 import { readDirection } from '../runtime/keyboard'
 import { SELECT_SIDE_VIEWPORT_INSET, computeSelectSideOptionViewportHeight, computeSelectSidePosition } from '../../Select/select-side-position'
 
+export { SELECT_SIDE_VISIBLE_OPTION_COUNT } from '../../Select/select-side-position'
+
 export const SELECT_SIDE_PANEL_SELECTOR = '.uf-select__contentPanel'
 export const SELECT_SIDE_VIEWPORT_SELECTOR = '[data-part="listbox"]'
 const PANEL = SELECT_SIDE_PANEL_SELECTOR

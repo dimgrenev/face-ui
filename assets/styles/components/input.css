@@ -58,13 +58,11 @@
 [data-scope="input"] [data-part="textarea"]:focus {
   color: var(--uf-type-control-active-color);
 }
-/* Editable fields match :focus-visible even after a pointer click. Keep their
-   editing indicator quieter than the shared keyboard ring on action controls. */
+/* Use fill and active text for editing, including keyboard focus. */
 .uf-input[data-scope="input"] [data-part="input"]:focus,
 .uf-input[data-scope="input"] [data-part="textarea"]:focus {
   background: var(--uf-color-hover-bg);
-  outline: var(--uf-membrane) solid var(--uf-color-border-hover);
-  outline-offset: calc(-1 * var(--uf-membrane));
+  outline: none;
   border: none;
   box-shadow: none;
 }

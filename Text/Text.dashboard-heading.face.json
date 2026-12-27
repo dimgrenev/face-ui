@@ -46,6 +46,12 @@
       "truncate": {
         "$ref": "props.truncate"
       },
+      "overflowIndicator": {
+        "$ref": "props.overflowIndicator"
+      },
+      "revealOnHover": {
+        "$ref": "props.revealOnHover"
+      },
       "htmlFor": {
         "$ref": "props.htmlFor"
       }
@@ -207,7 +213,25 @@
       "name": "truncate",
       "type": "boolean",
       "required": false,
-      "description": "Truncate text with ellipsis when it overflows.",
+      "description": "Keep one clipped line when text overflows. Full content remains in the DOM.",
+      "defaultValue": false
+    },
+    {
+      "name": "overflowIndicator",
+      "type": "select",
+      "required": false,
+      "description": "Overflow cue for a truncated caption. Default: fade; ellipsis is an explicit typographic alternative.",
+      "options": [
+        "fade",
+        "ellipsis"
+      ],
+      "defaultValue": "fade"
+    },
+    {
+      "name": "revealOnHover",
+      "type": "boolean",
+      "required": false,
+      "description": "Reveal a truncated caption on hover or keyboard focus. Reduced motion keeps the static caption. Default: false.",
       "defaultValue": false
     },
     {

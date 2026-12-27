@@ -14,6 +14,7 @@ import { useComposedRefs } from '../assets/adapters/react/use-composed-refs'
 import { useControllableState } from '../assets/adapters/react/use-controllable-state'
 import { useRovingFocus } from '../assets/adapters/react/use-roving-focus'
 import { FieldLayout, idList, useField, type FieldProps } from '../assets/internal/field'
+import { OverflowLabel } from '../assets/internal/OverflowLabel'
 import { readFlatCollection } from '../assets/internal/flat-collection'
 import type { CollectionItem } from '../assets/internal/item'
 import { readKeys } from '../assets/runtime/collection'
@@ -261,7 +262,7 @@ export const SegmentedControl = forwardRef<
                   data-autofocus={autoFocus && tab.tabIndex === 0 ? '' : undefined}
                   className="uf-toggle-item uf-option uf-control"
                 >
-                  {item.label}
+                  <OverflowLabel>{item.label}</OverflowLabel>
                 </button>
               </Membrane>
             )

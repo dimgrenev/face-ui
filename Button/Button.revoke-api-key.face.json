@@ -16,6 +16,9 @@
       "variant": {
         "$ref": "props.variant"
       },
+      "bordered": {
+        "$ref": "props.bordered"
+      },
       "icon": {
         "$ref": "props.icon"
       },
@@ -96,6 +99,12 @@
         "destructive"
       ],
       "defaultValue": "default"
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "required": false,
+      "description": "Transparent surface with a persistent inset border and standard hover fill. Overrides the provider default."
     },
     {
       "name": "icon",

@@ -169,7 +169,7 @@
       "title": "Semantic / Surface",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "semantic",
-      "tokenCount": 30,
+      "tokenCount": 32,
       "selectors": [
         ":root,\n[data-theme='dark']",
         ":root[data-theme='light'],\n[data-theme='light']"

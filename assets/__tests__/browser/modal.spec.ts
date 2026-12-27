@@ -23,6 +23,26 @@ test.beforeEach(async ({ page }) => {
   await open(page, 'modal')
 })
 
+test('dialogs dim without filtering and use an opaque floating surface in both themes', { tag: ['@css'] }, async ({ page }) => {
+  await renderModal(page)
+  await button(page, 'Open dialog').click()
+  const backdrop = page.locator('.uf-modal-backdrop')
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate((theme) => { document.documentElement.dataset.theme = theme }, theme)
+    await expect(backdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.8)')
+    for (const layer of [backdrop, dialog(page)]) {
+      await expect(layer).toHaveCSS('backdrop-filter', 'none')
+    }
+    const pixel = await dialog(page).evaluate((node) => {
+      const ctx = document.createElement('canvas').getContext('2d')!
+      ctx.fillStyle = getComputedStyle(node).backgroundColor
+      ctx.fillRect(0, 0, 1, 1)
+      return [...ctx.getImageData(0, 0, 1, 1).data]
+    })
+    expect(pixel).toEqual(theme === 'dark' ? [26, 26, 26, 255] : [255, 255, 255, 255])
+  }
+})
+
 test('a scoped modal covers only its instance and leaves its sibling interactive', { tag: ['@layout', '@pointer', '@focus'] }, async ({ page }) => {
   await renderScopedModal(page)
   await button(page, 'Open scoped dialog').click()

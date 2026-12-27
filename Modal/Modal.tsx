@@ -65,6 +65,10 @@ export interface ModalProps extends Omit<
   trigger?: ReactNode
   /** Heading of the dialog, which also gives the dialog its accessible name. */
   title?: ReactNode
+  /** Icon rendered at the start of the title, inside the same title control. */
+  titleIcon?: ReactNode | string
+  /** Title text variant. Default: body. */
+  titleVariant?: 'body' | 'label' | 'heading'
   /** Text under the title, announced as the dialog's description. */
   description?: ReactNode
   /** Body of the dialog, mounted while it is open; text renders as body copy. */
@@ -135,6 +139,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       onOpenChange,
       trigger,
       title,
+      titleIcon,
+      titleVariant = 'body',
       description,
       children,
       footer,
@@ -314,9 +320,11 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
                     id={titleId}
                     data-scope="modal"
                     data-part="title"
-                    as="div"
+                    as={titleVariant === 'heading' ? 'h1' : 'div'}
                     fullWidth
                     align="start"
+                    variant={titleVariant}
+                    icon={titleIcon}
                     className="uf-modal-title"
                   >
                     {title}

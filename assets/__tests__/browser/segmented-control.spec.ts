@@ -53,13 +53,13 @@ for (const orientation of ['horizontal', 'vertical'] as const)
             }),
           )
           const frame = (await page.locator('#frame').boundingBox())!
-          // The bordered strip keeps its natural width inside the field root.
+          // The strip keeps its natural width inside the field root.
           const list = (await page.locator('.uf-toggle-list').boundingBox())!
           expect(list.x).toBeGreaterThanOrEqual(frame.x - 1)
           expect(list.x + list.width).toBeLessThanOrEqual(frame.x + frame.width + 1)
           for (const r of rects) {
             expect(r.width).toBeGreaterThanOrEqual(24)
-            expect(r.height).toBeGreaterThanOrEqual(24)
+            expect(r.height).toBe(24)
             expect(r.x).toBeGreaterThanOrEqual(frame.x)
             expect(r.x + r.width).toBeLessThanOrEqual(
               frame.x + frame.width + 1,
@@ -90,6 +90,41 @@ for (const orientation of ['horizontal', 'vertical'] as const)
           })
           expect(violations).toEqual([])
         })
+for (const theme of ['dark', 'light'])
+  test(`borderless choices share control paint and membrane spacing in ${theme}`, { tag: ['@css', '@layout'] }, async ({ page }) => {
+    await render(page, { defaultValue: 'grid' }, { theme })
+    const list = page.locator('.uf-toggle-list')
+    await expect(list).toHaveCSS('border-width', '0px')
+    const choices = await buttons(page).evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect()
+      const cell = node.parentElement!.getBoundingClientRect()
+      return { height: rect.height, left: rect.left, right: rect.right, outer: cell.height,
+        start: cell.left, end: cell.right, border: getComputedStyle(node).borderWidth }
+    }))
+    for (const [index, choice] of choices.entries()) {
+      expect(choice.height).toBe(32)
+      expect(choice.outer).toBe(34)
+      expect(choice.border).toBe('0px')
+      if (index) {
+        expect(choice.start).toBe(choices[index - 1].end)
+        expect(choice.left - choices[index - 1].right).toBe(2)
+      }
+    }
+    const paint = (token: string) => page.locator('#before').evaluate((node, token) => {
+      node.style.backgroundColor = `var(${token})`
+      return getComputedStyle(node).backgroundColor
+    }, token)
+    const rest = await paint('--uf-control-surface-bg')
+    const pressed = await paint('--uf-color-hover-bg')
+    expect(rest).not.toBe(pressed)
+    expect(rest).not.toBe('rgba(0, 0, 0, 0)')
+    await expect(buttons(page).first()).toHaveCSS('background-color', rest)
+    await expect(selected(page)).toHaveCSS('background-color', pressed)
+    await buttons(page).first().click()
+    await page.mouse.move(0, 0)
+    await expect(buttons(page).first()).toHaveCSS('background-color', pressed)
+    await expect(buttons(page).nth(1)).toHaveCSS('background-color', rest)
+  })
 test('selection never moves adjacent targets, including proportional fonts', { tag: ['@layout', '@css', '@pointer'] }, async ({
   page,
 }) => {

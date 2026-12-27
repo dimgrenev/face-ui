@@ -7,6 +7,7 @@ const menuItems: readonly MenuItemEntry[] = [
   { value: 'grid', label: 'Grid', checked: true },
   { type: 'separator' },
   { type: 'group', label: <strong>Danger</strong>, items: [{ value: 'delete', label: 'Delete', tone: 'destructive' }] },
+  { type: 'submenu', value: 'help', label: 'Help', items: [{ value: 'docs', label: 'Docs' }] },
 ]
 const one: MenuItem = { value: 'x', label: <em>X</em>, textValue: 'X', disabled: true }
 export const menu = (

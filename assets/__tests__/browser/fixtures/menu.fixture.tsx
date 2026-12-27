@@ -24,7 +24,7 @@ const items: MenuItemEntry[] = [
   { value: 'delete', label: 'Delete', tone: 'destructive' },
 ]
 
-type Props = Omit<MenuProps, 'children' | 'onSelect' | 'onOpenChange' | 'items'>
+type Props = Omit<MenuProps, 'children' | 'onSelect' | 'onOpenChange'>
 interface Layout {
   /** Puts the trigger at the bottom edge of the viewport. */
   bottom?: boolean

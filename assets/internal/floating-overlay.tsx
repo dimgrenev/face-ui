@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { usePortalTarget } from '../adapters/react/use-portal-target'
+import { useTopLayer } from './use-top-layer'
 import { Trigger, getTriggerChild } from '../adapters/react/Trigger'
 import { useLayer } from '../adapters/react/use-layer'
 import { useFloatingPosition } from '../adapters/react/use-floating-position'
@@ -99,6 +100,7 @@ export function useFloatingOverlay(
   const triggerId = typeof childId === 'string' ? childId : generatedTriggerId
   const id = rest.id ?? contentId
   const portalTarget = usePortalTarget()
+  useTopLayer({ ref: positionRef, open: isOpen, enabled: tooltip, portalContainer: portalTarget })
   const position = useFloatingPosition({
     open: isOpen && portalTarget !== null,
     triggerRef,
@@ -129,7 +131,7 @@ export function useFloatingOverlay(
   const state = isOpen ? 'open' : 'closed'
   const contentNode =
     typeof content === 'string' || typeof content === 'number' ? (
-      <Text as="div" fullWidth membrane={false} inset="none" align="start">
+      <Text as="div" fullWidth membrane={tooltip} inset={tooltip ? 'control' : 'none'} align="start">
         {content}
       </Text>
     ) : (
@@ -142,13 +144,14 @@ export function useFloatingOverlay(
         as="div"
         className="uf-overlay-contentMembrane"
         data-interactive={!tooltip}
+        popover={tooltip ? 'manual' : undefined}
         style={position.style}
         hidden={!isOpen}
       >
         <div
           {...getCardSurfaceProps({
             variant: 'default',
-            padding: 'control',
+            padding: tooltip ? 'default' : 'control',
             radius: 'md',
             border: true,
             hoverable: false,

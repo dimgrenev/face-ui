@@ -7,6 +7,11 @@
  * component's file instead.
  * ================================================================= */
 
+/* A painted inset keeps control metrics and membrane spacing unchanged. */
+:is(.uf-button, .uf-select-trigger)[data-scope][data-part][data-bordered] {
+  box-shadow: inset 0 0 0 var(--uf-border-width-thin) var(--uf-color-border);
+}
+
 /* All owned keyboard stops share one high-contrast indicator. The document's
    interaction owner excludes pointer focus, including script-forwarded focus
    that some browsers also classify as :focus-visible. A composite can

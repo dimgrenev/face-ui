@@ -43,6 +43,113 @@ test('a click menu opens below its trigger and flips above it at the bottom edge
   expect(surface.y).toBeGreaterThanOrEqual(0)
 })
 
+test('a short menu keeps a 160px visible floor independent of the trigger and root font', { tag: ['@layout'] }, async ({ page }) => {
+  await render(page, { surface: 'popover' })
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '12px'
+    document.getElementById('trigger')!.style.width = '300px'
+  })
+  await page.locator('#trigger').click()
+  const panel = page.locator('.uf-menu-contentPanel')
+  await expect(panel).toHaveCSS('width', '160px')
+  await item(page, 'Copy').evaluate(node => { node.textContent = 'A much longer menu item that must fit on one line' })
+  await expect.poll(async () => (await panel.boundingBox())!.width).toBeGreaterThan(200)
+})
+
+test('a top menu can take the trigger width and stay above it', { tag: ['@layout'] }, async ({ page }) => {
+  await render(page, { side: 'top', align: 'start', matchTriggerWidth: true, sideOffset: 4 }, { bottom: true })
+  await page.locator('#trigger').evaluate(node => { node.style.width = '280px' })
+  await page.locator('#trigger').click()
+  const trigger = await box(page, '#trigger')
+  const surface = await surfaceBox(page)
+  await expect(page.locator('.uf-menu-content')).toHaveAttribute('data-side', 'top')
+  expect(Math.abs(surface.width - trigger.width)).toBeLessThanOrEqual(1)
+  expect(surface.y + surface.height).toBeLessThanOrEqual(trigger.y - 3)
+  expect(surface.height).toBeGreaterThan(40)
+  await page.locator('#trigger').evaluate(node => { node.style.width = '220px' })
+  await expect.poll(async () => Math.abs((await surfaceBox(page)).width - 220)).toBeLessThanOrEqual(1)
+})
+
+test('a top menu can take the attachment panel width instead of the trigger', { tag: ['@layout'] }, async ({ page }) => {
+  await render(page, {
+    side: 'top', align: 'start', matchTriggerWidth: true, sideOffset: 4,
+    attachmentSelector: '#attachment',
+  }, { attachment: { left: 24, width: 320, top: 520 } })
+  await page.locator('#trigger').evaluate(node => { node.style.width = '180px' })
+  await page.locator('#trigger').click()
+  const panel = await box(page, '#attachment')
+  const trigger = await box(page, '#trigger')
+  const surface = await surfaceBox(page)
+  const inset = trigger.x - panel.x
+  expect(inset).toBeGreaterThan(8)
+  expect(Math.abs(surface.x - trigger.x)).toBeLessThanOrEqual(1)
+  expect(Math.abs((panel.x + panel.width - (surface.x + surface.width)) - inset)).toBeLessThanOrEqual(1)
+  expect(Math.abs(surface.width - (panel.width - inset * 2))).toBeLessThanOrEqual(1)
+  expect(surface.width).toBeGreaterThan(trigger.width + 8)
+  expect(surface.y + surface.height).toBeLessThanOrEqual(trigger.y + 1)
+})
+
+test('a submenu shares the parent border line and aligns its first option with the selector', { tag: ['@layout'] }, async ({ page }) => {
+  const submenuItems = {
+    align: 'start' as const,
+    items: [
+      { value: 'copy', label: 'Copy' },
+      { type: 'submenu' as const, value: 'help', label: 'Help', textValue: 'Help', items: [
+        { value: 'report', label: 'Report' },
+        { value: 'docs', label: 'Docs' },
+      ] },
+    ],
+  }
+  const measure = () => page.evaluate(() => {
+    const parentNode = document.querySelector<HTMLElement>('.uf-menu-content:not([data-submenu]) .uf-menu-contentPanel')!
+    const panelNode = document.querySelector<HTMLElement>('[data-submenu] .uf-menu-contentPanel')!
+    const parent = parentNode.getBoundingClientRect()
+    const panel = panelNode.getBoundingClientRect()
+    const option = document.querySelector('[data-submenu] [role="menuitem"]')!.getBoundingClientRect()
+    const trigger = document.querySelector('[data-value="help"]')!.getBoundingClientRect()
+    const style = getComputedStyle(parentNode)
+    const paint = getComputedStyle(parentNode, '::before')
+    const border = Number.parseFloat(style.borderRightWidth)
+    const paintedBorder = Number.parseFloat(paint.borderRightWidth)
+    const spread = [...paint.boxShadow.matchAll(/-?\d*\.?\d+px/g)].map((match) => Number.parseFloat(match[0]))
+    const stroke = border > 0 ? border : paintedBorder > 0 ? paintedBorder : spread[3] ?? 0
+    return {
+      stroke,
+      border,
+      borderDelta: Math.abs(panel.left - (parent.right - stroke)),
+      optionDelta: Math.abs(option.top - trigger.top),
+      panelAboveTrigger: panel.top < trigger.top - 1,
+    }
+  })
+
+  await render(page, submenuItems)
+  await page.locator('#trigger').click()
+  await item(page, 'Help').hover()
+  await expect(page.locator('[data-submenu]')).toBeVisible()
+  await expect(page.locator('[data-submenu]')).not.toHaveCSS('top', '-9999px')
+  const native = await measure()
+  expect(native.stroke).toBeGreaterThan(0)
+  expect(native.borderDelta).toBeLessThanOrEqual(1)
+  expect(native.optionDelta).toBeLessThanOrEqual(1)
+  expect(native.panelAboveTrigger).toBe(true)
+
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('menu')).toHaveCount(0)
+  await page.locator('html').evaluate((node) => node.setAttribute('data-uf-surface-geometry', 'stable'))
+  await render(page, submenuItems)
+  await page.locator('#trigger').click()
+  await item(page, 'Help').hover()
+  await expect(page.locator('[data-submenu]')).toBeVisible()
+  await expect(page.locator('[data-submenu]')).not.toHaveCSS('top', '-9999px')
+  const stable = await measure()
+  expect(stable.border).toBe(0)
+  expect(stable.stroke).toBeGreaterThan(0)
+  expect(stable.borderDelta).toBeLessThanOrEqual(1)
+  expect(stable.optionDelta).toBeLessThanOrEqual(1)
+  expect(stable.panelAboveTrigger).toBe(true)
+})
+
 test('side places a click menu beside its trigger', { tag: ['@layout'] }, async ({ page }) => {
   await render(page, { side: 'right', align: 'start', sideOffset: 8 })
   await page.locator('#trigger').click()
@@ -203,6 +310,38 @@ test('an outside press closes the menu through the layer stack and the pressed c
   await expect(menu(page)).toHaveCount(0)
   await expect(page.locator('#before')).toBeFocused()
   expect((await events(page)).at(-1)).toEqual({ type: 'open', open: false })
+})
+
+test('menus and sheets paint the same solid surface and only sheets dim the page', { tag: ['@css'] }, async ({ page }) => {
+  for (const surface of ['popover', 'sheet'] as const) {
+    await render(page, { surface })
+    await page.locator('#trigger').click()
+    const backdrop = page.locator('.uf-responsive-overlay-backdrop')
+    if (surface === 'sheet') {
+      await expect(backdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.8)')
+      await expect(backdrop).toHaveCSS('backdrop-filter', 'none')
+    } else {
+      await expect(backdrop).toHaveCount(0)
+    }
+    const panel = page.locator('.uf-menu-contentPanel')
+    await expect(panel).toHaveCSS('opacity', '1')
+    for (const theme of ['dark', 'light']) {
+      await page.evaluate((theme) => { document.documentElement.dataset.theme = theme }, theme)
+      // Sample the painted top padding away from text, borders and rounded corners.
+      const png = await panel.screenshot()
+      const pixel = await page.evaluate(async (data) => {
+        const image = new Image()
+        image.src = 'data:image/png;base64,' + data
+        await image.decode()
+        const ctx = document.createElement('canvas').getContext('2d')!
+        ctx.drawImage(image, -Math.floor(image.width / 2), -2)
+        return [...ctx.getImageData(0, 0, 1, 1).data]
+      }, png.toString('base64'))
+      expect(pixel).toEqual(theme === 'dark' ? [26, 26, 26, 255] : [255, 255, 255, 255])
+    }
+    await page.keyboard.press('Escape')
+    await expect(menu(page)).toHaveCount(0)
+  }
 })
 
 test('a pointer open shows no focus ring around the menu list, in a popover or a sheet', { tag: ['@css', '@focus'] }, async ({

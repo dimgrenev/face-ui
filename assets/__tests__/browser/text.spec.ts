@@ -184,7 +184,8 @@ test('Text alignment, width, membrane, stretching and truncation have independen
       icon: 'user',
     })
     const content = node.locator('.uf-text__content')
-    await expect(content).toHaveCSS('text-overflow', 'ellipsis')
+    await expect(content).toHaveCSS('text-overflow', 'clip')
+    await expect(content).toHaveAttribute('data-uf-overflow-end', '')
     expect(await content.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(
       true,
     )

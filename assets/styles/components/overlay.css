@@ -4,6 +4,17 @@
 .uf-overlay-contentMembrane {
   z-index: var(--uf-z-overlay);
 }
+.uf-overlay-contentMembrane[popover] {
+  inset: auto;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.uf-overlay-contentMembrane[popover]::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
 .uf-overlay-content[data-scope] {
   --uf-overlay-content-max-w: 15rem;
   box-sizing: border-box;
@@ -62,6 +73,11 @@
   pointer-events: none;
 }
 /* Tooltip variant */
+.uf-overlay-content[data-scope][data-trigger="hover"][data-interactive="false"] {
+  --uf-card-pad: var(--uf-dropdown-surface-padding);
+  --uf-surface-pad-block: var(--uf-dropdown-surface-padding);
+  --uf-surface-pad-inline: var(--uf-dropdown-surface-padding);
+}
 .uf-overlay-content[data-scope][data-trigger="hover"] {
   --uf-card-bg: var(--uf-tooltip-bg);
   --uf-card-background: var(--uf-tooltip-background);
@@ -69,4 +85,21 @@
   --uf-text-color: var(--uf-tooltip-fg);
   color: var(--uf-tooltip-fg);
   font-size: var(--uf-control-font-size);
+}
+/* The painted card owns the minimum. Its positioning box also contains the
+   two outer membrane edges. Only available screen space can lower the floor. */
+.uf-overlay-dropdown[data-scope][data-surface="popover"] {
+  width: max-content;
+  min-width: min(
+    max(
+      calc(var(--uf-dropdown-min-width) + 2 * var(--uf-membrane)),
+      var(--face-runtime-select-content-min-width, var(--uf-menu-min-w))
+    ),
+    var(--face-runtime-floating-max-width, 100vw)
+  );
+}
+/* A matched menu follows the trigger, or the attachment panel inset by the trigger's start padding. */
+.uf-overlay-dropdown[data-scope][data-surface="popover"][data-match-trigger-width] {
+  width: var(--face-runtime-floating-trigger-width);
+  min-width: var(--face-runtime-floating-trigger-width);
 }

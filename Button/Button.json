@@ -29,6 +29,11 @@
       ],
       "default": "default"
     },
+    "bordered": {
+      "type": "boolean",
+      "required": false,
+      "description": "Transparent surface with a persistent inset border and standard hover fill. Overrides the provider default."
+    },
     "icon": {
       "type": "ReactNode",
       "required": false,

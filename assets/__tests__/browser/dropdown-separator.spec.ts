@@ -32,7 +32,7 @@ test('dropdown separators retain their membrane and align to the controls’ inn
         overflow: node.scrollWidth > node.clientWidth }
     })
     const color = theme === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.04)'
-    expect(geometry.controlRadius).toBe('6px')
+    expect(geometry.controlRadius).toBe('8px')
     expect(geometry.surfaceRadius).toBe('12px')
     expect(geometry.borderColor).toBe(color)
     expect(geometry.separatorColor).toBe(color)

@@ -116,6 +116,29 @@ const render = (props: TreeProps = {}) =>
 const show = (ui: ReactElement) =>
   act(async () => root.render(<StrictMode>{ui}</StrictMode>))
 const click = (node: HTMLElement) => act(async () => node.click())
+it('projects a controlled selection and keeps row actions outside activation', async () => {
+  const onValueChange = vi.fn()
+  const onExpandedChange = vi.fn()
+  await render({
+    value: 'readme',
+    selectedValues: ['src', 'readme'],
+    onValueChange,
+    onExpandedChange,
+    renderActions: ({ item, selected }) => (
+      <button data-tool={item.value} aria-pressed={selected}>Lock</button>
+    ),
+  })
+  expect(host.querySelector('[role="tree"]')?.getAttribute('aria-multiselectable')).toBe('true')
+  expect(host.querySelectorAll('[role="treeitem"][aria-selected="true"]')).toHaveLength(2)
+  const action = host.querySelector<HTMLButtonElement>('[data-tool="src"]')!
+  expect(action.closest('[role="treeitem"]')).toBeNull()
+  expect(action.getAttribute('aria-pressed')).toBe('true')
+  await click(action)
+  expect(onValueChange).not.toHaveBeenCalled()
+  expect(onExpandedChange).not.toHaveBeenCalled()
+  await render({ value: 'readme', selectedValues: [] })
+  expect(selectedOf(host)).toBeNull()
+})
 const focused = () =>
   (document.activeElement as HTMLElement | null)?.dataset.value ?? null
 /** Dispatches a keydown on the focused element; true when it was prevented. */

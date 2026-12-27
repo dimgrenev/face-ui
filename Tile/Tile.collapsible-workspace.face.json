@@ -67,6 +67,9 @@
       "truncate": {
         "$ref": "props.truncate"
       },
+      "overflowIndicator": {
+        "$ref": "props.overflowIndicator"
+      },
       "membrane": {
         "$ref": "props.membrane"
       },
@@ -262,8 +265,19 @@
       "name": "truncate",
       "type": "boolean",
       "required": false,
-      "description": "Truncate overflowing text content with ellipsis.",
+      "description": "Keep the plain caption on one clipped line. Rich content keeps its own layout.",
       "defaultValue": true
+    },
+    {
+      "name": "overflowIndicator",
+      "type": "select",
+      "required": false,
+      "description": "Overflow cue for the plain caption. Composed Text owns its own cue. Default: fade.",
+      "options": [
+        "fade",
+        "ellipsis"
+      ],
+      "defaultValue": "fade"
     },
     {
       "name": "membrane",

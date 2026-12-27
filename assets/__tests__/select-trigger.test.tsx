@@ -1,7 +1,29 @@
 import React, { act, createRef } from 'react'
 import { expect, it, vi } from 'vitest'
 import { Select, SelectTrigger } from '../../Select/Select'
+import { Button } from '../../Button/Button'
+import { FaceUiControlProvider } from '../../assets/adapters/react/control-appearance'
 import { mount } from './harness'
+
+it('scopes bordered controls to their provider and respects explicit overrides', async () => {
+  const { host, root } = mount()
+  await act(async () => root.render(<>
+    <Button>Outside</Button>
+    <SelectTrigger bordered>Standalone</SelectTrigger>
+    <FaceUiControlProvider bordered>
+      <Button chevron="down">Actions</Button>
+      <SelectTrigger>External</SelectTrigger>
+      <Select aria-label="Plan" items={[{ value: 'a', label: 'Alpha' }]} />
+      <Select aria-label="Other" bordered={false} />
+      <Button bordered={false}>Plain</Button>
+    </FaceUiControlProvider>
+  </>))
+  const controls = [...host.querySelectorAll('.uf-button, .uf-select-trigger')]
+  expect(controls.map(node => node.hasAttribute('data-bordered'))).toEqual([
+    false, true, true, true, true, false, false,
+  ])
+  expect(host.querySelector('[bordered]')).toBeNull()
+})
 
 it('lets an external dialog own visibility and interactions without creating a list or form proxy', async () => {
   const { host, root } = mount()

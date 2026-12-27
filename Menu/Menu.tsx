@@ -32,11 +32,8 @@ import {
 } from '../assets/adapters/react/use-responsive-overlay-surface'
 import { useRovingFocus } from '../assets/adapters/react/use-roving-focus'
 import { createAnatomy } from '../assets/anatomy'
-import type {
-  CollectionItem,
-  ItemGroup,
-  ItemSeparator,
-} from '../assets/internal/item'
+import type { ItemGroup } from '../assets/internal/item'
+import type { MenuItem, MenuSubmenu, MenuItemEntry } from '../assets/internal/menu-items'
 import { ResponsiveSheetHeader } from '../assets/ResponsiveSheetHeader'
 import {
   domId,
@@ -63,26 +60,13 @@ import { Card } from '../Card/Card'
 import { Icon } from '../Icon/Icon'
 import { Text } from '../Text/Text'
 import { Separator } from '../Separator/Separator'
+import { MenuSubmenuSurface } from './MenuSubmenu'
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
-/** One action of a Menu. */
-export interface MenuItem extends CollectionItem {
-  /** Makes the item a link to this URL: activation follows it, and modifier keys open it elsewhere as for any link. */
-  href?: string
-  /** Makes the item a checkbox item that shows a check and is announced as checked while true. */
-  checked?: boolean
-  /** `destructive` marks an action that deletes or cannot be undone. Default neutral. */
-  tone?: 'neutral' | 'destructive'
-}
-
-/** What `items` holds: items, separators, and labelled groups of them. */
-export type MenuItemEntry =
-  | MenuItem
-  | ItemSeparator
-  | ItemGroup<MenuItem | ItemSeparator>
+export type { MenuItem, MenuSubmenu, MenuItemEntry } from '../assets/internal/menu-items'
 
 /** Strings Menu renders itself. */
 export type MenuLabels = Pick<CommonLabels, 'close'>
@@ -106,7 +90,7 @@ export interface MenuProps
   > {
   /** The trigger: one element that takes the trigger props and ref, or text shown as a Button; without it nothing renders. */
   children?: ReactNode
-  /** Items, separators and labelled groups in menu order; an item repeating an earlier value is dropped. */
+  /** Items, submenus, separators and labelled groups in menu order; an item repeating an earlier value is dropped. */
   items?: readonly MenuItemEntry[]
   /** Called when the user activates an enabled item, then the menu closes; `event` is the click, whose `preventDefault()` cancels only a link item's navigation. */
   onSelect?: (details: { value: string; event: MouseEvent<HTMLElement> }) => void
@@ -132,6 +116,8 @@ export interface MenuProps
   attachmentSelector?: string
   /** Aligns a measured visible row opposite the trigger on left/right surfaces; usually `[role^="menuitem"]`. Context menus ignore it. */
   alignToOption?: string
+  /** A top or bottom menu takes the trigger width, or the attachment width inset by the trigger's start padding when `attachmentSelector` is set, and the height its rows need. */
+  matchTriggerWidth?: boolean
   /** Names the menu and titles the sheet; without it a click menu is named by its trigger. */
   'aria-label'?: string
   /** Strings Menu renders itself: `close` names the sheet's close button. */
@@ -182,7 +168,7 @@ function renderLabel(node: ReactNode) {
 
 /** A list of actions opened from its trigger, or at the pointer as a context menu. */
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(
-  function Menu(props, ref) {
+  function MenuView(props, ref) {
     const {
       children,
       items,
@@ -198,6 +184,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       sideOffset,
       attachmentSelector,
       alignToOption,
+      matchTriggerWidth = false,
       labels,
       className,
       style,
@@ -267,6 +254,30 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       setOpen(next)
     }
     const close = () => request(false)
+    const [submenuKey, setSubmenuKey] = useState<string | null>(null)
+    const [submenuKeyboard, setSubmenuKeyboard] = useState(false)
+    const submenuItemRef = useRef<HTMLElement | null>(null)
+    const submenuHover = useHoverIntent({
+      value: submenuKey,
+      onValueChange: (next) => {
+        // A submenu entered by keyboard stays open wherever the pointer rests.
+        if (next === null && submenuKeyboard) return
+        setSubmenuKey(next)
+        if (next === null) setSubmenuKeyboard(false)
+      },
+      openDelay: 0,
+      closeDelay: 150,
+      focus: false,
+      disabled: !isOpen,
+    })
+    const openSubmenu = (key: string, keyboard: boolean) => {
+      setSubmenuKey(key)
+      setSubmenuKeyboard(keyboard)
+    }
+    if (submenuKey !== null && !isOpen) {
+      setSubmenuKey(null)
+      setSubmenuKeyboard(false)
+    }
 
     // Surfaces.
     const resolved = useResponsiveOverlaySurface(surface)
@@ -333,6 +344,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       surfaceRef: panelRef,
       attachmentSelector: context ? undefined : attachmentSelector,
       alignToOption: context ? undefined : alignToOption,
+      matchTriggerWidth: context ? false : matchTriggerWidth,
       side: context ? 'bottom' : side,
       align: context ? 'start' : align,
       sideOffset: context
@@ -461,12 +473,19 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
 
     // Items.
     const renderItem = ({ key, item, disabled: off }: Entry<MenuItemEntry>) => {
+      const submenu = (item as MenuSubmenu).type === 'submenu' ? item as MenuSubmenu : null
       const { label, icon, href, checked, tone } = item as MenuItem
       const { ref: itemRef, tabIndex } = roving.item(key)
-      const checkable = typeof checked === 'boolean'
+      const submenuTrigger = submenu ? submenuHover.trigger(key) : null
+      const setItemRef = (node: HTMLElement | null) => {
+        itemRef(node)
+        submenuTrigger?.ref(node)
+        if (submenu && submenuKey === key) submenuItemRef.current = node
+      }
+      const checkable = !submenu && typeof checked === 'boolean'
       const shared = {
         ...part('item'),
-        ref: itemRef,
+        ref: setItemRef,
         id: itemId(key),
         role: checkable ? 'menuitemcheckbox' : 'menuitem',
         'aria-checked': checkable ? checked : undefined,
@@ -476,11 +495,24 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
         'data-highlighted': key === highlighted || undefined,
         'data-disabled': off || undefined,
         'data-tone': tone === 'destructive' ? tone : undefined,
-        onClick: (event: MouseEvent<HTMLElement>) => {
+        onClick: submenu ? (event: MouseEvent<HTMLElement>) => {
+          if (off) return
+          event.preventDefault()
+          openSubmenu(key, false)
+        } : (event: MouseEvent<HTMLElement>) => {
           if (off) return
           onSelect?.({ value: key, event })
           close()
         },
+        onPointerEnter: submenuTrigger && !off ? submenuTrigger.onPointerEnter : undefined,
+        onKeyDown: submenu ? (event: KeyboardEvent<HTMLElement>) => {
+          const enter = keyToMove(event, 'horizontal', readDirection(event.currentTarget)) === 'next'
+          if (!enter || off || event.nativeEvent.isComposing) return
+          event.preventDefault()
+          event.stopPropagation()
+          submenuItemRef.current = event.currentTarget
+          openSubmenu(key, true)
+        } : undefined,
         // The pointer and the keyboard share one highlight: the focused item.
         onPointerMove: (event: PointerEvent<HTMLElement>) => {
           const node = event.currentTarget
@@ -491,6 +523,11 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
           const node = event.currentTarget
           if (event.pointerType !== 'touch' && node.ownerDocument.activeElement === node)
             listRef.current?.focus({ preventScroll: true })
+          if (!submenu) return
+          const next = event.relatedTarget
+          if (next instanceof Node && node.ownerDocument.querySelector('[data-submenu]')?.contains(next))
+            return
+          submenuTrigger?.onPointerLeave(event)
         },
       }
       const content = (
@@ -506,19 +543,53 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
               <Icon name="check" />
             </span>
           )}
+          {submenu && (
+            <span {...part('indicator')} className="uf-menu-itemSubmenu" aria-hidden="true">
+              <Icon name="select-chevron-right" />
+            </span>
+          )}
         </>
+      )
+      const row = typeof href === 'string' && href && !submenu ? (
+        <a {...shared} href={off ? undefined : href} aria-disabled={off || undefined}>
+          {content}
+        </a>
+      ) : (
+        <button
+          {...shared}
+          type="button"
+          disabled={off}
+          aria-haspopup={submenu ? 'menu' : undefined}
+          aria-expanded={submenu ? submenuKey === key : undefined}
+        >
+          {content}
+        </button>
       )
       return (
         <Membrane key={key} fullWidth interactive>
-          {typeof href === 'string' && href ? (
-            <a {...shared} href={off ? undefined : href} aria-disabled={off || undefined}>
-              {content}
-            </a>
-          ) : (
-            <button {...shared} type="button" disabled={off}>
-              {content}
-            </button>
-          )}
+          {submenu ? (
+            <>
+              {row}
+              {submenuKey === key && !off && (
+                <MenuSubmenuSurface
+                  submenu={submenu}
+                  triggerRef={submenuItemRef}
+                  parentPanelRef={panelRef}
+                  focusOnOpen={submenuKeyboard}
+                  onSelect={(details) => {
+                    onSelect?.(details)
+                    close()
+                  }}
+                  onClose={(restoreFocus) => {
+                    setSubmenuKey(null)
+                    setSubmenuKeyboard(false)
+                    if (restoreFocus) submenuItemRef.current?.focus()
+                  }}
+                  hover={submenuHover.content}
+                />
+              )}
+            </>
+          ) : row}
         </Membrane>
       )
     }
@@ -606,7 +677,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
         data-surface={resolved}
         data-open-on={openOn}
         data-side={isSheet ? undefined : position.side}
-        className={cn('uf-menu-content', className)}
+        data-match-trigger-width={!isSheet && matchTriggerWidth ? '' : undefined}
+        className={cn('uf-menu-content', 'uf-overlay-dropdown', className)}
         style={isSheet ? style : { ...style, ...position.style }}
       >
         <Membrane fullWidth as="div" className="uf-menu-contentMembrane">
@@ -682,3 +754,4 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
     )
   },
 )
+Menu.displayName = 'Menu'

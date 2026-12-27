@@ -10,6 +10,7 @@ import {
 import { cn } from '../assets/utils'
 import { Icon } from '../Icon/Icon'
 import { Text } from '../Text/Text'
+import { OverflowLabel } from '../assets/internal/OverflowLabel'
 import { Membrane } from '../assets/adapters/react/Membrane'
 import { inertProp } from '../assets/adapters/react/inert-prop'
 import { composeHandlers } from '../assets/adapters/react/merge-props'
@@ -253,6 +254,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                     role="tab"
                     className="uf-tabs-tab uf-control"
                     data-scope="tabs"
+                    data-uf-caption-boundary=""
                     data-part="trigger"
                     data-value={key}
                     data-state={state}
@@ -266,7 +268,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                       </span>
                     )}
                     {hasSlotContent(item.label) && (
-                      <span className="uf-tabs-tabLabel">{item.label}</span>
+                      <OverflowLabel className="uf-tabs-tabLabel">{item.label}</OverflowLabel>
                     )}
                   </button>
                 </Membrane>

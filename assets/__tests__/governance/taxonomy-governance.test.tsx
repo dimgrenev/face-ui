@@ -120,9 +120,18 @@ function isAllowedMonochromeColorLiteral(literal: string): boolean {
 }
 
 function findNonMonochromeColorLiterals(source: string): string[] {
+  // A relative color composited over black is still monochrome if it keeps
+  // all three channels and takes its alpha from the same palette step.
+  const channels = ['r', 'g', 'b'].map(
+    (channel) => String.raw`round\(nearest, calc\(${channel} \* alpha\), 1\)`,
+  )
+  const opaqueStep = new RegExp(
+    String.raw`rgb\(from var\(--uf-color-(?:white|black)-(?:100|[1-9]?\d)\) ${channels.join(' ')} / 1\)`,
+    'g',
+  )
   const colorLiteralPattern =
     /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\)|hsl\([^)]+\)|oklch\([^)]+\)|color\([^)]+\)/g
-  return source.split('\n').flatMap((line) => {
+  return source.replace(opaqueStep, '').split('\n').flatMap((line) => {
     const literals = line.match(colorLiteralPattern) || []
     return literals.filter(
       (literal) => !isAllowedMonochromeColorLiteral(literal),
@@ -228,7 +237,8 @@ describe('taxonomy and governance', () => {
 
   it('keeps component geometry runtime aliases available', () => {
     expect(tokensCss).toContain('--uf-membrane: 1px;')
-    expect(tokensCss).toContain('--uf-radius: 6px;')
+    expect(tokensCss).toContain('--uf-radius: 8px;')
+    expect(tokensCss).toContain('--uf-radius-sm: 8px;')
     expect(tokensCss).toContain('--uf-radius-base: var(--uf-radius);')
     expect(tokensCss).toContain(
       '--uf-control-pad-start: var(--uf-control-pad-text);',
@@ -299,6 +309,7 @@ describe('taxonomy and governance', () => {
       }
     }
 
+    expect(findNonMonochromeColorLiterals('rgb(from var(--uf-color-white-10) r 0 b / 1)')).toHaveLength(1)
     expect(findNonMonochromeColorLiterals('rgba(255, 255, 255, 0.005)')).toEqual(['rgba(255, 255, 255, 0.005)'])
 
     expect(tokensCss).toContain('--uf-color-new: var(--uf-color-foreground);')
@@ -699,7 +710,7 @@ describe('taxonomy and governance', () => {
     expect(contents[1]?.getAttribute('data-trigger')).toBe('click')
   })
 
-  it('keeps dropdown and overlay surfaces theme-aware while Tooltip colors stay invariant', () => {
+  it('shares the themed floating surface between dropdowns and tooltips', () => {
     expect(tokensCss).toContain(
       '--uf-overlay-surface-bg: var(--uf-color-surface-sidebar, var(--uf-color-white-14));',
     )
@@ -724,12 +735,20 @@ describe('taxonomy and governance', () => {
     expect(tokensCss).toContain(
       '--uf-overlay-surface-background: linear-gradient(var(--uf-overlay-surface-bg), var(--uf-overlay-surface-bg)), var(--uf-overlay-surface-underlay-bg);',
     )
-    expect(tokensCss).toContain(
-      '--uf-dropdown-surface-bg: var(--uf-overlay-surface-bg);',
-    )
-    expect(tokensCss).toContain(
-      '--uf-dropdown-surface-bg: var(--uf-color-white-100);',
-    )
+    for (const css of [tokensCss, designSystemColorCss]) {
+      expect(css).toContain('--uf-floating-surface-bg: rgb(from var(--uf-color-white-10)')
+      expect(css).toContain('--uf-floating-surface-bg: var(--uf-color-white-100);')
+      for (const token of [
+        '--uf-dropdown-surface-bg: var(--uf-floating-surface-bg);',
+        '--uf-tooltip-bg: var(--uf-floating-surface-bg);',
+        '--uf-tooltip-background: var(--uf-tooltip-bg);',
+        '--uf-theme-tooltip-fg: var(--uf-theme-foreground);',
+        '--uf-tooltip-fg: var(--uf-theme-tooltip-fg);',
+      ]) {
+        expect(css.split(token).length - 1, token).toBe(2)
+      }
+      expect(css).toContain('--uf-theme-overlay-backdrop-bg: var(--uf-color-black-80);')
+    }
     expect(tokensCss).toContain(
       '--uf-dropdown-surface-underlay-bg: var(--uf-overlay-surface-underlay-bg);',
     )
@@ -737,36 +756,14 @@ describe('taxonomy and governance', () => {
       '--uf-dropdown-surface-underlay-bg: var(--uf-color-white-100);',
     )
     expect(tokensCss).toContain(
-      '--uf-dropdown-surface-background: linear-gradient(var(--uf-dropdown-surface-bg), var(--uf-dropdown-surface-bg)), var(--uf-dropdown-surface-underlay-bg);',
+      '--uf-dropdown-surface-background: var(--uf-dropdown-surface-bg);',
     )
-    expect(designSystemColorCss).toContain(
-      '--uf-dropdown-surface-bg: var(--uf-overlay-surface-bg);',
-    )
-    expect(designSystemColorCss).toContain(
-      '--uf-dropdown-surface-bg: var(--uf-color-white-100);',
-    )
+
     expect(tokensCss).toContain(
-      '--uf-tooltip-bg: var(--uf-color-surface-sidebar, var(--uf-color-white-14));',
-    )
-    expect(tokensCss).toContain(
-      '--uf-tooltip-background: linear-gradient(var(--uf-tooltip-bg), var(--uf-tooltip-bg)), var(--uf-color-black-96);',
-    )
-    expect(tokensCss).toContain('--uf-theme-tooltip-fg: var(--uf-color-white-92);')
-    expect(tokensCss).toContain('--uf-tooltip-fg: var(--uf-theme-tooltip-fg);')
-    expect(tokensCss).toContain(
-      '--uf-theme-tooltip-border: var(--uf-color-white-20);',
+      '--uf-theme-tooltip-border: var(--uf-theme-border-subtle);',
     )
     expect(tokensCss).toContain(
       '--uf-tooltip-border: var(--uf-theme-tooltip-border);',
-    )
-    expect(designSystemColorCss).toContain(
-      '--uf-tooltip-bg: var(--uf-color-surface-sidebar, var(--uf-color-white-14));',
-    )
-    expect(designSystemColorCss).toContain(
-      '--uf-theme-tooltip-fg: var(--uf-color-white-92);',
-    )
-    expect(designSystemColorCss).toContain(
-      '--uf-tooltip-fg: var(--uf-theme-tooltip-fg);',
     )
     expect(componentsCss).toContain(
       '.uf-card[data-scope][data-card-variant="code"]',

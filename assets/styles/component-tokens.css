@@ -34,6 +34,7 @@
   --uf-tile-focus-ring-width: var(--uf-border-width-base);
   --uf-card-padding-default: var(--uf-panel-pad-x);
   --uf-dropdown-surface-padding: var(--uf-membrane);
+  --uf-dropdown-min-width: 160px;
   --uf-dropdown-surface-radius: var(--uf-radius-md);
   --uf-dropdown-surface-border-width: var(--uf-membrane);
   --uf-dropdown-option-gap: 0px;
@@ -75,7 +76,7 @@
   --uf-date-content-max-width: 23.75rem;
   --uf-date-content-max-height: 40rem;
   --uf-date-content-viewport-gap: var(--uf-spacing-8);
-  --uf-menu-min-w: 180px;
+  --uf-menu-min-w: var(--uf-dropdown-min-width);
   --uf-menu-border-width: var(--uf-border-width-thin);
   --uf-menu-separator-h: var(--uf-border-width-thin);
   --uf-menu-sheet-gap: var(--uf-spacing-2);
@@ -109,14 +110,12 @@
   --uf-modal-side-w-default: 420px;
   --uf-modal-side-enter-x: 16px;
   --uf-modal-stack-h-default: 420px;
-  --uf-modal-zero-blur: 0px;
   --uf-overlay-content-border-width: var(--uf-border-width-thin);
   --uf-overlay-content-max-w: 420px;
   --uf-responsive-panel-pad: var(--uf-spacing-4);
   --uf-responsive-panel-inset: var(--uf-spacing-3);
   --uf-responsive-panel-enter-y: 10px;
   --uf-responsive-panel-border-width: var(--uf-border-width-thin);
-  --uf-responsive-overlay-zero-blur: 0px;
   --uf-sidebar-sheet-w-default: 320px;
   --uf-sidebar-sheet-viewport-gap: var(--uf-spacing-3);
   --uf-sidebar-inset: var(--uf-panel-pad-x);

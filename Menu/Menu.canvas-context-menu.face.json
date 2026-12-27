@@ -43,6 +43,9 @@
       "alignToOption": {
         "$ref": "props.alignToOption"
       },
+      "matchTriggerWidth": {
+        "$ref": "props.matchTriggerWidth"
+      },
       "aria-label": {
         "$ref": "props.aria-label"
       },
@@ -109,7 +112,7 @@
       "name": "items",
       "type": "array",
       "required": false,
-      "description": "Items, separators and labelled groups in menu order; an item repeating an earlier value is dropped."
+      "description": "Items, submenus, separators and labelled groups in menu order; an item repeating an earlier value is dropped."
     },
     {
       "name": "openOn",
@@ -198,6 +201,13 @@
       "type": "string",
       "required": false,
       "description": "Aligns a measured visible row opposite the trigger on left/right surfaces; usually `[role^=\"menuitem\"]`. Context menus ignore it."
+    },
+    {
+      "name": "matchTriggerWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "A top or bottom menu takes the trigger width, or the attachment width inset by the trigger's start padding when `attachmentSelector` is set, and the height its rows need.",
+      "defaultValue": false
     },
     {
       "name": "aria-label",

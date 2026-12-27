@@ -7,8 +7,7 @@
   position: relative;
   max-inline-size: 100%;
 }
-/* The strip keeps its natural width inside the field and draws the border;
-   spacing and forwarding belong to Membrane. */
+/* Adjacent membranes own all spacing and forward hits to their own choice. */
 .uf-toggle[data-scope] > .uf-toggle-list {
   display: flex;
   align-self: flex-start;
@@ -16,13 +15,12 @@
   max-inline-size: 100%;
   min-inline-size: 0;
   align-items: stretch;
-  border-radius: var(--uf-radius);
-  border: var(--uf-toggle-border-width) solid var(--uf-overlay-surface-border);
+  gap: 0;
 }
 .uf-toggle[data-scope][data-orientation="vertical"] > .uf-toggle-list { flex-direction: column; }
 .uf-toggle[data-scope] > .uf-toggle-list > .uf-membrane {
   flex: 1 1 auto;
-  min-inline-size: min-content;
+  min-inline-size: calc(24px + 2 * var(--uf-membrane));
 }
 .uf-toggle[data-scope] .uf-toggle-item {
   display: inline-flex;
@@ -31,28 +29,31 @@
   justify-content: center;
   min-block-size: max(24px, var(--uf-control-height));
   min-inline-size: 24px;
-  block-size: auto;
+  block-size: max(24px, var(--uf-control-height));
   inline-size: 100%;
   margin: 0;
-  padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
-  font: inherit;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  font-family: var(--uf-font-family-base);
+  font-size: var(--uf-control-font-size);
+  line-height: var(--uf-control-line-height);
   text-align: center;
   transition: none;
-  border: var(--uf-border-width-thin) solid transparent;
-}
-.uf-toggle[data-scope] .uf-toggle-item[data-state="on"] {
-  background: var(--uf-color-active-bg);
-}
-/* Selection uses fill; a bright border is reserved for keyboard focus. */
-@media (forced-colors: active) {
-  .uf-toggle[data-scope] .uf-toggle-item[data-state="on"] {
-    border-color: Highlight;
-  }
+  background: var(--uf-control-surface-bg);
+  color: var(--uf-type-control-color);
 }
 .uf-toggle[data-scope] .uf-toggle-item:hover:not(:disabled) {
   background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-hover-color);
+}
+.uf-toggle[data-scope] .uf-toggle-item[data-state="on"],
+.uf-toggle[data-scope] .uf-toggle-item:active:not(:disabled) {
+  background: var(--uf-color-hover-bg);
+  color: var(--uf-type-control-active-color);
+}
+/* System colors can flatten all button fills. Keep selection distinct from focus. */
+@media (forced-colors: active) {
+  .uf-toggle[data-scope] .uf-toggle-item[data-state="on"] {
+    border: var(--uf-toggle-border-width) solid Highlight;
+  }
 }
 /* Root and individual disabled controls must not multiply opacity. */
 .uf-toggle[data-scope][data-disabled] { opacity: 1; pointer-events: auto; }

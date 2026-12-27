@@ -13,6 +13,37 @@ test.beforeEach(async ({ page }) => {
 })
 test.afterEach(async ({ page }) => expect(errors.get(page)).toEqual([]))
 
+test('Bordered Select keeps trigger dimensions, hover and popup options independent', { tag: ['@css', '@pointer'] }, async ({ page }) => {
+  await render(page, { surface: 'popover' })
+  const trigger = page.getByRole('combobox')
+  await trigger.hover()
+  const hover = await trigger.evaluate(node => getComputedStyle(node).backgroundColor)
+  await page.mouse.move(700, 500)
+  const bounds = await trigger.boundingBox()
+  await render(page, { surface: 'popover', bordered: true })
+  await expect(trigger).toHaveAttribute('data-bordered', 'true')
+  await expect(trigger).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  expect(await trigger.boundingBox()).toEqual(bounds)
+  const stroke = await trigger.evaluate(node => getComputedStyle(node).boxShadow)
+  expect(stroke).toContain('inset')
+  await trigger.hover()
+  await expect(trigger).toHaveCSS('background-color', hover)
+  await expect(trigger).toHaveCSS('box-shadow', stroke)
+  await trigger.click()
+  await expect(page.getByRole('listbox')).toBeVisible()
+  await expect(page.getByRole('listbox').locator('[data-bordered]')).toHaveCount(0)
+  await expect(trigger).toHaveCSS('box-shadow', stroke)
+  await page.keyboard.press('Escape')
+  await render(page, { bordered: true, items: [] })
+  await expect(trigger).toBeDisabled()
+  // The disabled field root intentionally does not receive pointer events.
+  await page.mouse.move(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2)
+  await expect(trigger).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await render(page, { bordered: true, disabled: true })
+  await expect(trigger).toHaveAttribute('disabled', '')
+  await expect(trigger).toHaveCSS('box-shadow', stroke)
+})
+
 test('Tab leaves the open select and closes its popup without visiting every option', { tag: ['@focus'] }, async ({
   page,
 }) => {
@@ -221,6 +252,32 @@ test('the open sheet passes structure checks with its close control outside the 
       ),
     ),
   ).toEqual([])
+})
+
+test('popover fits its options independently of either trigger width', { tag: ['@layout', '@css'] }, async ({ page }) => {
+  await page.evaluate(() => { document.documentElement.style.fontSize = '13px' })
+  const trigger = page.getByRole('combobox')
+  const panel = page.locator('.uf-select__contentPanel')
+  for (const width of [105, 280]) {
+    await render(page, {
+      style: { width }, surface: 'popover', defaultValue: 'auto', contentMinWidth: 80,
+      items: [{ value: 'auto', label: 'Авто · Light' }, { value: 'dark', label: 'Dark' }],
+    })
+    await trigger.click()
+    await expect(panel).toHaveCSS('width', '160px')
+    const option = page.getByRole('option', { name: 'Авто · Light' })
+    expect((await option.boundingBox())!.height).toEqual((await page.getByRole('option', { name: 'Dark' }).boundingBox())!.height)
+    await page.keyboard.press('Escape')
+  }
+  await render(page, { surface: 'popover', style: { width: 96 },
+    items: [{ value: 'wide', label: 'A longer option that determines the popover width' }] })
+  await trigger.click()
+  await expect.poll(async () => (await panel.boundingBox())!.width).toBeGreaterThan(220)
+  await page.setViewportSize({ width: 150, height: 600 })
+  await expect.poll(async () => {
+    const box = (await panel.boundingBox())!
+    return box.x >= 0 && box.x + box.width <= 150
+  }).toBe(true)
 })
 
 test('contentMinWidth changes measured popover width and remains inside a narrow viewport', { tag: ['@layout'] }, async ({

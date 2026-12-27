@@ -5,7 +5,6 @@
  * file it was split out of, so it keeps its place in the cascade.
  * ================================================================= */
 .uf-responsive-overlay-backdrop {
-  --uf-responsive-overlay-zero-blur: 0;
   position: fixed;
   inset: 0;
   background: var(--uf-overlay-backdrop-bg);
@@ -13,24 +12,16 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  backdrop-filter: blur(var(--uf-responsive-overlay-zero-blur)) saturate(1);
-  -webkit-backdrop-filter: blur(var(--uf-responsive-overlay-zero-blur)) saturate(1);
   transition:
     opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    backdrop-filter var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    -webkit-backdrop-filter var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
     visibility 0s linear var(--face-runtime-transition-duration-exit);
 }
 .uf-responsive-overlay-backdrop[data-state="open"] {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  backdrop-filter: blur(var(--uf-overlay-backdrop-blur)) saturate(1.12);
-  -webkit-backdrop-filter: blur(var(--uf-overlay-backdrop-blur)) saturate(1.12);
   transition:
     opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    backdrop-filter var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    -webkit-backdrop-filter var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
     visibility 0s linear 0s;
 }
 .uf-responsive-overlay-backdrop[data-state="closed"] {

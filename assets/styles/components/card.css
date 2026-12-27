@@ -45,6 +45,13 @@
   backdrop-filter: blur(var(--uf-card-blur)) saturate(1.14);
   -webkit-backdrop-filter: blur(var(--uf-card-blur)) saturate(1.14);
 }
+/* Both scoped dialogs and portalled dialogs use a solid surface over a dimmed backdrop. */
+.uf-card[data-scope]:is([role="dialog"], [role="alertdialog"]) {
+  --uf-card-bg: var(--uf-floating-surface-bg);
+  --uf-card-background: var(--uf-card-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .uf-card[data-scope][data-card-variant="plain"] {
   --uf-card-bg: var(--uf-color-black-0);
   --uf-card-background: var(--uf-color-black-0);

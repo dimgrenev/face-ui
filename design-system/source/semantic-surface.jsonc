@@ -270,15 +270,43 @@
     },
     {
       "sheet": "semantic-surface",
-      "name": "--uf-dropdown-surface-bg",
+      "name": "--uf-control-surface-bg",
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-overlay-surface-bg)"
+          "value": "var(--uf-color-white-4)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-2)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-floating-surface-bg",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-color-white-10) round(nearest, calc(r * alpha), 1) round(nearest, calc(g * alpha), 1) round(nearest, calc(b * alpha), 1) / 1)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
           "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-dropdown-surface-bg",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-floating-surface-bg)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-floating-surface-bg)"
         }
       ]
     },
@@ -302,11 +330,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "linear-gradient(var(--uf-dropdown-surface-bg), var(--uf-dropdown-surface-bg)), var(--uf-dropdown-surface-underlay-bg)"
+          "value": "var(--uf-dropdown-surface-bg)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "linear-gradient(var(--uf-dropdown-surface-bg), var(--uf-dropdown-surface-bg)), var(--uf-dropdown-surface-underlay-bg)"
+          "value": "var(--uf-dropdown-surface-bg)"
         }
       ]
     },
@@ -330,11 +358,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-surface-sidebar, var(--uf-color-white-14))"
+          "value": "var(--uf-floating-surface-bg)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-surface-sidebar, var(--uf-color-white-10))"
+          "value": "var(--uf-floating-surface-bg)"
         }
       ]
     },
@@ -344,11 +372,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "linear-gradient(var(--uf-tooltip-bg), var(--uf-tooltip-bg)), var(--uf-color-black-96)"
+          "value": "var(--uf-tooltip-bg)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "linear-gradient(var(--uf-tooltip-bg), var(--uf-tooltip-bg)), var(--uf-color-black-100)"
+          "value": "var(--uf-tooltip-bg)"
         }
       ]
     },

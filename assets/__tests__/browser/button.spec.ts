@@ -86,31 +86,68 @@ for (const theme of ['light', 'dark'] as const) {
 const render = (page: Page, props: MountProps<'Button'>) =>
   mount(page, 'Button', props)
 
-test('Button ellipsizes composed Text at the label boundary while preserving explicit wrapping', { tag: ['@layout', '@css', '@react'] }, async ({ page }) => {
+for (const theme of ['light', 'dark']) {
+  test(`Bordered buttons retain the stroke and use default hover in ${theme}`, { tag: ['@css', '@pointer'] }, async ({ page }) => {
+    await open(page, 'mount')
+    await page.evaluate(theme => { document.documentElement.dataset.theme = theme }, theme)
+    const button = page.getByRole('button')
+    await render(page, { children: 'Action' })
+    await button.hover()
+    const hover = await button.evaluate(node => getComputedStyle(node).backgroundColor)
+    expect(hover).not.toBe('rgba(0, 0, 0, 0)')
+    for (const variant of ['default', 'accent', 'secondary', 'outline', 'ghost', 'destructive'] as const) {
+      await page.mouse.move(700, 500)
+      await render(page, { children: 'Action', variant, bordered: true })
+      await expect(button).toHaveAttribute('data-variant', variant)
+      await expect(button).toHaveAttribute('data-bordered', 'true')
+      await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      const stroke = await button.evaluate(node => getComputedStyle(node).boxShadow)
+      expect(stroke).toContain('inset')
+      await button.hover()
+      await expect(button).toHaveCSS('background-color', hover)
+      await expect(button).toHaveCSS('box-shadow', stroke)
+    }
+  })
+}
+
+test('Button fades composed Text at the label boundary while preserving explicit wrapping', { tag: ['@layout', '@css', '@react'] }, async ({ page }) => {
   await open(page, 'mount')
   for (const dir of ['ltr', 'rtl']) for (const membrane of [false, true]) {
     await page.evaluate(({ dir, membrane }) => {
       document.documentElement.dir = dir
       const { React: R, renderProps, propComponents: { Text } } = window as unknown as MountWindow
       renderProps('Button', { id: 'composed-overflow', icon: 'user', style: { width: 180 },
-        children: R.createElement(Text, { as: 'span', inset: 'none', membrane }, 'A long composed control label that must end in an ellipsis') })
+        children: R.createElement(Text, { as: 'span', inset: 'none', membrane }, 'A long composed control label that must fade at its concealed edge') })
     }, { dir, membrane })
     const button = page.locator('#composed-overflow')
     await expect(button).toBeVisible()
-    const measured = await button.evaluate(node => {
+    const measure = () => button.evaluate(node => {
       const label = node.querySelector('[data-part="label"]')!
       const content = label.querySelector<HTMLElement>('.uf-text__content')!
       const rect = content.getBoundingClientRect(), bounds = label.getBoundingClientRect()
+      const css = getComputedStyle(content)
       return { ellipsis: getComputedStyle(content).textOverflow, overflow: getComputedStyle(content).overflow,
         nowrap: getComputedStyle(content).whiteSpace, scroll: content.scrollWidth, client: content.clientWidth,
-        left: rect.left, right: rect.right, bounds: { left: bounds.left, right: bounds.right } }
+        left: rect.left + parseFloat(css.paddingLeft), right: rect.right - parseFloat(css.paddingRight),
+        paint: {left:rect.left,right:rect.right}, control: {left:node.getBoundingClientRect().left,right:node.getBoundingClientRect().right},
+        bounds: { left: bounds.left, right: bounds.right } }
     })
-    expect(measured.ellipsis).toBe('ellipsis')
+    // Replacing the composed membrane also relays out the caption owner. Read
+    // after its ResizeObserver has reconciled the optical window with that box.
+    await expect.poll(async () => {
+      const current = await measure()
+      return current.paint.left >= current.control.left && current.paint.right <= current.control.right
+    }).toBe(true)
+    const measured = await measure()
+    expect(measured.ellipsis).toBe('clip')
+    await expect(button.locator('.uf-text__content')).toHaveAttribute('data-uf-overflow-end', '')
     expect(measured.overflow).toBe('hidden')
     expect(measured.nowrap).toBe('nowrap')
     expect(measured.scroll).toBeGreaterThan(measured.client)
     expect(measured.left).toBeGreaterThanOrEqual(measured.bounds.left)
     expect(measured.right).toBeLessThanOrEqual(measured.bounds.right)
+    expect(measured.paint.left).toBeGreaterThanOrEqual(measured.control.left)
+    expect(measured.paint.right).toBeLessThanOrEqual(measured.control.right)
   }
   await page.addStyleTag({ content: '#composed-overflow [data-part="label"]{white-space:normal}' })
   await expect(page.locator('#composed-overflow .uf-text__content')).toHaveCSS('white-space', 'normal')
@@ -524,4 +561,23 @@ test('Button type, form, name and value participate in real native form actions'
   await render(page, { ...props, children: 'Reset', type: 'reset' })
   await page.getByRole('button', { name: 'Reset' }).click()
   await expect(page.getByRole('textbox', { name: 'Title' })).toHaveValue('')
+})
+
+test('Button loading keeps a centered label centered', { tag: ['@layout', '@css'] }, async ({
+  page,
+}) => {
+  const button = page.getByRole('button', { name: 'Sign in' })
+  await render(page, { children: 'Sign in', fullWidth: true, membrane: false })
+  const idle = await button.locator('[data-part="label"]').boundingBox()
+  const idleButton = await button.boundingBox()
+  await render(page, { children: 'Sign in', fullWidth: true, membrane: false, loading: true })
+  const loading = await button.locator('[data-part="label"]').boundingBox()
+  const loadingButton = await button.boundingBox()
+  const spinner = await button.locator('.uf-button__spinner').boundingBox()
+  const idleCenter = idle!.x + idle!.width / 2
+  const loadingCenter = loading!.x + loading!.width / 2
+  const buttonCenter = loadingButton!.x + loadingButton!.width / 2
+  expect(Math.abs(idleCenter - (idleButton!.x + idleButton!.width / 2))).toBeLessThan(2)
+  expect(Math.abs(loadingCenter - buttonCenter)).toBeLessThan(2)
+  expect(spinner!.x).toBeGreaterThan(loading!.x + loading!.width)
 })

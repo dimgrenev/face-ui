@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useContext,
   type ReactNode,
   type HTMLAttributes,
   type ElementType,
@@ -10,6 +11,7 @@ import { Icon } from '../Icon/Icon'
 import { Membrane } from '../assets/adapters/react/Membrane'
 import { hasSlotContent } from '../assets/slot-content'
 import { invalidProp } from '../assets/runtime/props'
+import { OverflowLabel, OverflowLabelContext } from '../assets/internal/OverflowLabel'
 
 // ---------------------------------------------------------------------------
 // Anatomy
@@ -85,8 +87,12 @@ export interface TextProps extends Omit<
   align?: 'start' | 'center' | 'end'
   /** Membrane spacing. */
   membrane?: boolean
-  /** Truncate text with ellipsis when it overflows. */
+  /** Keep one clipped line when text overflows. Full content remains in the DOM. */
   truncate?: boolean
+  /** Overflow cue for a truncated caption. Default: fade; ellipsis is an explicit typographic alternative. */
+  overflowIndicator?: 'fade' | 'ellipsis'
+  /** Reveal a truncated caption on hover or keyboard focus. Reduced motion keeps the static caption. Default: false. */
+  revealOnHover?: boolean
   /** Associated control ID when the resolved element is a label. */
   htmlFor?: string
 }
@@ -122,6 +128,7 @@ const HEADING = /^h[1-6]$/
 /** Every visible string the library renders: body copy, headings, labels, keyboard keys and inline code on one typographic scale. */
 export const Text = forwardRef<HTMLElement, TextProps>(
   function Text(props, ref) {
+    const captionIndicator = useContext(OverflowLabelContext)
     const {
       variant = 'body',
       size,
@@ -135,6 +142,8 @@ export const Text = forwardRef<HTMLElement, TextProps>(
       align = 'start',
       membrane = true,
       truncate = false,
+      overflowIndicator = 'fade',
+      revealOnHover = false,
       children,
       className,
       htmlFor,
@@ -195,7 +204,8 @@ export const Text = forwardRef<HTMLElement, TextProps>(
         >
           {iconPosition === 'start' && iconNode}
           {hasSlotContent(children) && (
-            <span className="uf-text__content">{children}</span>
+            <OverflowLabel className="uf-text__content" enabled={truncate || captionIndicator != null} singleLine={truncate}
+              indicator={props.overflowIndicator ?? captionIndicator ?? overflowIndicator} revealOnHover={revealOnHover}>{children}</OverflowLabel>
           )}
           {iconPosition === 'end' && iconNode}
         </Element>

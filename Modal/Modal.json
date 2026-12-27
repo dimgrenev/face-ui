@@ -29,6 +29,27 @@
       "required": false,
       "description": "Heading of the dialog, which also gives the dialog its accessible name."
     },
+    "titleIcon": {
+      "type": "ReactNode",
+      "required": false,
+      "description": "Icon rendered at the start of the title, inside the same title control."
+    },
+    "titleVariant": {
+      "type": "enum",
+      "required": false,
+      "description": "Title text variant. Default: body.",
+      "values": [
+        "body",
+        "label",
+        "heading"
+      ],
+      "options": [
+        "body",
+        "label",
+        "heading"
+      ],
+      "default": "body"
+    },
     "description": {
       "type": "ReactNode",
       "required": false,
@@ -223,7 +244,6 @@
   },
   "tokenMapping": {
     "component": [
-      "--uf-modal-zero-blur",
       "--uf-modal-pad",
       "--uf-modal-max-w",
       "--uf-modal-viewport-gap",
@@ -242,9 +262,7 @@
       "--uf-color-fg",
       "--uf-color-fg-muted",
       "--uf-overlay-backdrop-bg",
-      "--uf-overlay-backdrop-blur",
-      "--uf-overlay-surface-bg",
-      "--uf-overlay-surface-blur",
+      "--uf-floating-surface-bg",
       "--uf-overlay-surface-shadow"
     ],
     "notes": [

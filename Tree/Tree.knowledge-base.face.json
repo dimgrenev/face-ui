@@ -13,6 +13,9 @@
       "value": {
         "$ref": "props.value"
       },
+      "selectedValues": {
+        "$ref": "props.selectedValues"
+      },
       "defaultValue": {
         "$ref": "props.defaultValue"
       },
@@ -104,6 +107,12 @@
       "type": "string",
       "required": false,
       "description": "Value of the selected item (controlled); `null` selects nothing, as does a value no item has."
+    },
+    {
+      "name": "selectedValues",
+      "type": "array",
+      "required": false,
+      "description": "Full set of selected items when a parent owns multiple selection. `value` still tracks the current item for keyboard entry and activation."
     },
     {
       "name": "defaultValue",

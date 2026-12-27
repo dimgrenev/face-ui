@@ -638,11 +638,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-0)"
+          "value": "var(--uf-color-black-80)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-0)"
+          "value": "var(--uf-color-black-80)"
         }
       ]
     },
@@ -694,11 +694,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-92)"
+          "value": "var(--uf-theme-foreground)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-92)"
+          "value": "var(--uf-theme-foreground)"
         }
       ]
     },
@@ -708,11 +708,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-20)"
+          "value": "var(--uf-theme-border-subtle)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-20)"
+          "value": "var(--uf-theme-border-subtle)"
         }
       ]
     },

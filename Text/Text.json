@@ -133,7 +133,23 @@
     "truncate": {
       "type": "boolean",
       "required": false,
-      "description": "Truncate text with ellipsis when it overflows.",
+      "description": "Keep one clipped line when text overflows. Full content remains in the DOM.",
+      "default": false
+    },
+    "overflowIndicator": {
+      "type": "enum",
+      "required": false,
+      "description": "Overflow cue for a truncated caption. Default: fade; ellipsis is an explicit typographic alternative.",
+      "options": [
+        "fade",
+        "ellipsis"
+      ],
+      "default": "fade"
+    },
+    "revealOnHover": {
+      "type": "boolean",
+      "required": false,
+      "description": "Reveal a truncated caption on hover or keyboard focus. Reduced motion keeps the static caption. Default: false.",
       "default": false
     },
     "htmlFor": {
@@ -251,6 +267,8 @@
   },
   "tokenMapping": {
     "component": [
+      "--uf-text-overflow-fade-width",
+      "--uf-text-overflow-speed",
       "--uf-text-min-height",
       "--uf-text-pad-y",
       "--uf-text-pad-x",

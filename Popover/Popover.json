@@ -126,9 +126,9 @@
       "--uf-ease-enter",
       "--uf-font-size-sm",
       "--uf-font-weight",
-      "--uf-overlay-surface-bg",
-      "--uf-overlay-surface-border",
-      "--uf-overlay-surface-blur",
+      "--uf-dropdown-surface-bg",
+      "--uf-dropdown-surface-border",
+      "--uf-dropdown-surface-blur",
       "--uf-overlay-enter-y",
       "--uf-overlay-enter-scale"
     ],

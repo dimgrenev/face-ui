@@ -195,32 +195,31 @@ for (const theme of ['light', 'dark']) {
     expect(await focusPaint(trigger)).toMatchObject({ outline: 'solid', width: '2px' })
   })
 
-  test(`text editing has a quiet inset focus and selection uses fill without changing geometry (${theme})`, {
+  test(`text editing and selection use fill without an outline or geometry change (${theme})`, {
     tag: ['@focus', '@css', '@layout'],
   }, async ({ page }) => {
     await open(page, 'interaction')
     await page.evaluate((theme) => { document.documentElement.dataset.theme = theme }, theme)
     const tab = await tabKey(page)
+    // On macOS WebKit the Tab probe can leave the first input focused.
+    await page.locator('#before').focus()
     for (const id of ['field', 'multiline']) {
       const input = page.locator(`#${id}`)
       const before = await input.boundingBox()
+      const idle = await input.evaluate(node => getComputedStyle(node).backgroundColor)
       await input.click()
-      const paint = await input.evaluate((node) => {
-        const style = getComputedStyle(node)
-        const token = document.createElement('span')
-        token.style.color = 'var(--uf-color-border-hover)'
-        node.parentElement!.append(token)
-        const expected = getComputedStyle(token).color
-        token.remove()
-        return { outline: style.outlineStyle, width: style.outlineWidth, offset: style.outlineOffset, color: style.outlineColor, expected }
-      })
-      expect(paint).toMatchObject({ outline: 'solid', width: '1px', offset: '-1px' })
-      expect(paint.color).toBe(paint.expected)
+      await page.mouse.move(800, 600)
+      await expect(input).not.toHaveCSS('background-color', idle)
+      expect(await focusPaint(input)).toMatchObject({ outline: 'none', shadow: 'none' })
+      await page.keyboard.type('x')
+      await expect(input).toHaveCSS('border-width', '0px')
+      expect(await focusPaint(input)).toMatchObject({ outline: 'none', shadow: 'none' })
       expect(await input.boundingBox()).toEqual(before)
       await page.keyboard.press(`Shift+${tab}`)
       await page.keyboard.press(tab)
       await expect(input).toBeFocused()
-      expect(await focusPaint(input)).toMatchObject({ visible: true, outline: 'solid', width: '1px', color: paint.color })
+      await expect(input).not.toHaveCSS('background-color', idle)
+      expect(await focusPaint(input)).toMatchObject({ visible: true, outline: 'none', shadow: 'none' })
     }
     const selected = page.getByRole('radio', { name: 'Column', exact: true })
     const before = await selected.boundingBox()

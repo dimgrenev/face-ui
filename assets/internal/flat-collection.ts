@@ -4,6 +4,7 @@ import {
   type CollectionSpec,
 } from '../runtime/collection'
 import { invalidProp } from '../runtime/props'
+export type { CollectionItem } from './item'
 
 /** A flat component has no place for K9 groups, separators, or a group's nested items. */
 export function readFlatCollection<T>(

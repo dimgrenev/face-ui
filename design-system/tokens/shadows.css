@@ -7,7 +7,7 @@
   --uf-z-overlay: 1900;
   --uf-z-modal: 2100;
   --uf-z-toast: 2400;
-  --uf-overlay-backdrop-blur: 28px;
+  --uf-overlay-backdrop-blur: 0px;
   --uf-overlay-surface-blur: 24px;
   --uf-overlay-surface-shadow: none;
   --uf-dropdown-surface-blur: var(--uf-overlay-surface-blur);

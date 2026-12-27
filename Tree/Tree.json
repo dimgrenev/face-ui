@@ -2,7 +2,7 @@
   "schema": "face",
   "schema-version": 1,
   "name": "Tree",
-  "description": "Nested items that expand and collapse, with one item selected.",
+  "description": "Nested items with disclosure and selection.",
   "props": {
     "items": {
       "type": "array",
@@ -13,6 +13,11 @@
       "type": "string",
       "required": false,
       "description": "Value of the selected item (controlled); `null` selects nothing, as does a value no item has."
+    },
+    "selectedValues": {
+      "type": "array",
+      "required": false,
+      "description": "Full set of selected items when a parent owns multiple selection. `value` still tracks the current item for keyboard entry and activation."
     },
     "defaultValue": {
       "type": "string",

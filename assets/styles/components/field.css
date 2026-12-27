@@ -38,7 +38,7 @@
   align-self: start;
   min-inline-size: 0;
   min-block-size: var(--uf-text-label-min-height);
-  padding: var(--uf-text-label-pad-y) var(--uf-control-pad-text);
+  padding: var(--uf-text-label-pad-y) calc(var(--uf-control-pad-text) + var(--uf-membrane));
   color: var(--uf-color-fg);
   font-size: var(--uf-type-small-size);
   font-weight: var(--uf-type-small-weight);
@@ -54,7 +54,7 @@
 }
 .uf-field__description,
 .uf-field__error {
-  padding-inline: var(--uf-control-pad-text);
+  padding-inline: calc(var(--uf-control-pad-text) + var(--uf-membrane));
   font-size: var(--uf-type-text-size);
   line-height: var(--uf-type-text-line-height);
   font-weight: var(--uf-type-text-weight);

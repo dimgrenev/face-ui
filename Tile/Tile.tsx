@@ -14,6 +14,7 @@ import { cn } from '../assets/utils'
 import { Icon } from '../Icon/Icon'
 import { hasSlotContent } from '../assets/slot-content'
 import { Membrane } from '../assets/adapters/react/Membrane'
+import { OverflowLabel } from '../assets/internal/OverflowLabel'
 import { readNumber } from '../assets/runtime/props'
 
 // ---------------------------------------------------------------------------
@@ -91,8 +92,10 @@ export interface TileProps extends Omit<
   align?: 'start' | 'center' | 'end'
   /** Indent steps for nested rows, an integer from 0 to 9. */
   indent?: number
-  /** Truncate overflowing text content with ellipsis. */
+  /** Keep the plain caption on one clipped line. Rich content keeps its own layout. */
   truncate?: boolean
+  /** Overflow cue for the plain caption. Composed Text owns its own cue. Default: fade. */
+  overflowIndicator?: 'fade' | 'ellipsis'
   /** Membrane spacing around the tile. */
   membrane?: boolean
   /** Nested action buttons at the inline end; their clicks do not reach the tile. */
@@ -134,6 +137,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
       align = 'start',
       indent,
       truncate = true,
+      overflowIndicator = 'fade',
       membrane = true,
       actions,
       children,
@@ -273,6 +277,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
         data-busy={busy ? '' : undefined}
         data-interactive={resolvedInteractive ? '' : undefined}
         data-stretch-text={stretchText ? '' : undefined}
+        data-uf-caption-boundary=""
         data-full-width={fullWidth ? '' : undefined}
         data-align={align}
         data-selector={hasSelectorIndicator ? '' : undefined}
@@ -328,7 +333,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
             className="uf-tile__content"
           >
             {childrenArePlainText || !hasText ? (
-              <span className="uf-tile__label">{hasText ? children : null}</span>
+              <OverflowLabel className="uf-tile__label" enabled={truncate} indicator={overflowIndicator}>{hasText ? children : null}</OverflowLabel>
             ) : hasSelectorIndicator ? (
               <div className="uf-tile__label uf-tile__labelSlot">
                 {children}

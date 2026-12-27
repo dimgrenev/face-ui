@@ -11,6 +11,7 @@ import {
   type RefAttributes,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { inertProp } from '../assets/adapters/react/inert-prop'
 import { composeHandlers } from '../assets/adapters/react/merge-props'
 import { useFaceUiOverlayBoundary } from '../assets/adapters/react/overlay-context'
 import { useComposedRefs } from '../assets/adapters/react/use-composed-refs'
@@ -209,9 +210,20 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
   const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster(props, ref) {
     const { placement = 'bottom-center', closable = true, labels, buttonProps, className, onFocus, onPointerDown, ...rest } = props
     const shown = useSyncExternalStore(store.subscribe, store.getSnapshot, serverToasts)
-    // Newest nearest the viewport edge, so the reading order matches what is seen.
-    const toasts = /^top/.test(placement) ? [...shown].reverse() : shown
-    const keys = toasts.map((toast) => toast.id)
+    // Dismissal is immediate in the store and for keyboard navigation. Retain
+    // only the painted row until its optional exit transition has settled.
+    const [presence, setPresence] = useState({ shown, rows: shown })
+    const active = new Set(shown.map((toast) => toast.id))
+    if (presence.shown !== shown) {
+      const rows = [...shown]
+      presence.rows.forEach((row, index) => {
+        if (!active.has(row.id)) rows.splice(index, 0, row)
+      })
+      setPresence({ shown, rows })
+    }
+    const top = /^top/.test(placement)
+    const keys = top ? [...active].reverse() : [...active]
+    const toasts = top ? [...presence.rows].reverse() : presence.rows
     const regionRef = useRef<HTMLDivElement>(null)
     const composedRef = useComposedRefs(ref, regionRef)
     const scope = useFaceUiOverlayBoundary()?.scope
@@ -224,6 +236,20 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
       sync()
       return unsubscribe
     }, [scope])
+    useIsomorphicLayoutEffect(() => {
+      if (presence.rows.length === shown.length) return
+      const children = regionRef.current?.children
+      let live = true
+      const exiting = Array.from(children ?? []).filter((row) => row.hasAttribute('inert'))
+      const animations = exiting.flatMap((row) => row.getAnimations?.() ?? [])
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+      const release = () => {
+        if (live) setPresence((current) => current === presence ? { shown, rows: shown } : current)
+      }
+      if (!animations.length) release()
+      else void Promise.allSettled(animations.map((animation) => animation.finished)).then(release)
+      return () => { live = false }
+    }, [presence, shown, modalTarget])
     const previousKeys = useRef<readonly string[]>([])
     // Where focus came from when it entered the region, and whether a pointer was last used in it.
     const origin = useRef<HTMLElement | null>(null)
@@ -273,7 +299,7 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
       const onKeyDown = (event: KeyboardEvent) => {
         pointerUse.current = false
         if (event.key !== 'F8' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-        if (event.defaultPrevented || !region.firstElementChild) return
+        if (event.defaultPrevented || !region.querySelector('[data-toast-id]:not([inert])')) return
         event.preventDefault()
         region.focus({ preventScroll: true })
       }
@@ -323,6 +349,8 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
           <Toast
             key={toast.id}
             data-toast-id={toast.id}
+            data-state={active.has(toast.id) ? 'open' : 'closed'}
+            {...inertProp(!active.has(toast.id))}
             tabIndex={0}
             title={toast.title}
             description={toast.description}

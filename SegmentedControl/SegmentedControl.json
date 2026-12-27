@@ -230,21 +230,24 @@
     ],
     "semanticFallbacks": [
       "--uf-membrane",
-      "--uf-overlay-surface-border",
+      "--uf-control-surface-bg",
       "--uf-radius",
       "--uf-control-height",
       "--uf-control-pad-y",
       "--uf-control-pad-text",
-      "--uf-color-fg",
-      "--uf-color-hover-bg",
-      "--uf-color-active-bg",
-      "--uf-border-width-thin"
+      "--uf-control-font-size",
+      "--uf-control-line-height",
+      "--uf-font-family-base",
+      "--uf-type-control-color",
+      "--uf-type-control-hover-color",
+      "--uf-type-control-active-color",
+      "--uf-color-hover-bg"
     ],
     "notes": [
       "One implementation owns SegmentedControl and compatibility Toggle.",
-      "The root is a field (label, strip, description, error); the strip list draws the border and keeps its natural width.",
+      "The root is a field (label, strip, description, error); the borderless strip keeps its natural width.",
       "Shared Membrane owns item spacing; orientation changes layout and multiple changes selection semantics.",
-      "Selection uses fill and a stable border, without changing text metrics."
+      "Choices use the control height and a single-line caption. Selection uses the pressed button fill, with a stroke only in forced colors."
     ]
   },
   "platform": {},

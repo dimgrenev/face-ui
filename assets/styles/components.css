@@ -64,4 +64,6 @@
 @import "./components/carousel.css";
 @import "./components/gallery.css";
 @import "./components/surface-geometry.css";
+@import "./components/overflow-mask.css";
+@import "./components/overflow-label.css";
 @import "./components/interaction.css";

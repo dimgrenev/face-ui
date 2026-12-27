@@ -1,5 +1,5 @@
 /**
- * Tree — nested items that expand and collapse, with one item selected.
+ * Tree — nested items with disclosure and selection.
  *
  * `<Tree aria-label="Files" items={[{ value: 'src', label: 'src', items: [{ value: 'app', label: 'App.tsx' }] }]} />`
  */
@@ -47,7 +47,7 @@ export interface TreeRenderNodeDetails {
   item: TreeItem
   /** Whether the item's nested items are shown; always false for an item without any. */
   expanded: boolean
-  /** Whether the item is the tree's value. */
+  /** Whether this item is selected, including an externally managed selection. */
   selected: boolean
 }
 
@@ -67,6 +67,8 @@ export interface TreeProps extends Omit<
   items?: readonly TreeItem[]
   /** Value of the selected item (controlled); `null` selects nothing, as does a value no item has. */
   value?: string | null
+  /** Full set of selected items when a parent owns multiple selection. `value` still tracks the current item for keyboard entry and activation. */
+  selectedValues?: readonly string[]
   /** Value of the item selected on mount (uncontrolled); later changes are ignored. */
   defaultValue?: string | null
   /** Called once per user selection with the chosen item's value; never for prop updates. */
@@ -85,6 +87,8 @@ export interface TreeProps extends Omit<
   }) => void
   /** Renders each row's content after its disclosure arrow, in place of the item's icon, label and meta. */
   renderNode?: (details: TreeRenderNodeDetails) => ReactNode
+  /** Row controls beside the item button, inside the same membrane. Their clicks do not activate or expand the item. */
+  renderActions?: (details: TreeRenderNodeDetails) => ReactNode
   /** `lines` draws a guide line along the nested items of every expanded item; `default` draws none. */
   variant?: 'default' | 'lines'
   /** Names the tree; without it and `aria-labelledby` the name is "Tree". */
@@ -103,17 +107,19 @@ const { getPartAttrs: part } = createAnatomy('tree').parts(
 /** A tree needs a name until a native aria-label or aria-labelledby gives one (K14). */
 const defaultRootLabels = Object.freeze({ tree: 'Tree' })
 
-/** Nested items that expand and collapse, with one item selected. */
+/** Nested items with disclosure and selection. */
 export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   {
     items,
     value,
+    selectedValues,
     defaultValue,
     onValueChange,
     expanded,
     defaultExpanded,
     onExpandedChange,
     renderNode,
+    renderActions,
     variant = 'default',
     className,
     onClick,
@@ -153,6 +159,9 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     name: ['Tree', 'expanded'],
   })
   const open = new Set(stored)
+  const selection = selectedValues === undefined
+    ? null
+    : new Set(readKeys(selectedValues, 'Tree', 'selectedValues'))
   const isOpen = (key: string) => open.has(key) && isBranch(key)
   const current =
     typeof selected === 'string' && collection.get(selected) ? selected : null
@@ -234,7 +243,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     return siblings.map(({ key, item, level }, index) => {
       const branch = isBranch(key)
       const expandedNow = branch && open.has(key)
-      const isSelected = key === current
+      const isSelected = selection ? selection.has(key) : key === current
       const depth = { '--uf-tree-depth': level - 1 } as CSSProperties
       return (
         <Fragment key={key}>
@@ -281,6 +290,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
                 </>
               )}
             </button>
+            {!blocked.has(key) && renderActions?.({ item, expanded: expandedNow, selected: isSelected })}
           </Membrane>
           {expandedNow && (
             <div {...part('group')} role="group" className="uf-tree-group" style={depth}>
@@ -301,6 +311,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
       {...part('root')}
       ref={ref}
       role="tree"
+      aria-multiselectable={selection ? true : rest['aria-multiselectable']}
       aria-label={name}
       data-variant={variant}
       className={cn('uf-tree', className)}

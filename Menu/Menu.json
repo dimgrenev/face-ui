@@ -12,7 +12,7 @@
     "items": {
       "type": "array",
       "required": false,
-      "description": "Items, separators and labelled groups in menu order; an item repeating an earlier value is dropped.",
+      "description": "Items, submenus, separators and labelled groups in menu order; an item repeating an earlier value is dropped.",
       "contract": {
         "item": {
           "type": "object",
@@ -99,6 +99,48 @@
               "description": "The grouped items and separators, in order."
             }
           }
+        },
+        "submenu": {
+          "type": "object",
+          "required": [
+            "type",
+            "value",
+            "label",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "type": "literal",
+              "value": "submenu"
+            },
+            "value": {
+              "type": "string",
+              "description": "Stable key, unique within the collection; an empty string is a valid key."
+            },
+            "label": {
+              "type": "node",
+              "description": "Visible content."
+            },
+            "disabled": {
+              "type": "boolean",
+              "required": false,
+              "description": "Keeps the item visible but out of selection and keyboard navigation."
+            },
+            "textValue": {
+              "type": "string",
+              "required": false,
+              "description": "Plain text for typeahead and filtering when `label` is not a string."
+            },
+            "icon": {
+              "type": "node",
+              "required": false,
+              "description": "Icon at the start of the label."
+            },
+            "items": {
+              "type": "array",
+              "description": "Items, separators and groups shown in the nested menu."
+            }
+          }
         }
       }
     },
@@ -179,6 +221,12 @@
       "type": "string",
       "required": false,
       "description": "Aligns a measured visible row opposite the trigger on left/right surfaces; usually `[role^=\"menuitem\"]`. Context menus ignore it."
+    },
+    "matchTriggerWidth": {
+      "type": "boolean",
+      "required": false,
+      "description": "A top or bottom menu takes the trigger width, or the attachment width inset by the trigger's start padding when `attachmentSelector` is set, and the height its rows need.",
+      "default": false
     },
     "aria-label": {
       "type": "string",
@@ -353,10 +401,10 @@
       "--uf-color-fg-muted",
       "--uf-color-hover-bg",
       "--uf-color-border",
-      "--uf-overlay-surface-bg",
-      "--uf-overlay-surface-border",
-      "--uf-overlay-surface-blur",
-      "--uf-overlay-surface-shadow",
+      "--uf-dropdown-surface-bg",
+      "--uf-dropdown-surface-border",
+      "--uf-dropdown-surface-blur",
+      "--uf-dropdown-surface-shadow",
       "--uf-overlay-enter-y",
       "--uf-overlay-enter-scale",
       "--uf-color-destructive"

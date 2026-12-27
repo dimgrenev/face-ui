@@ -22,6 +22,9 @@
       "items": {
         "$ref": "props.items"
       },
+      "bordered": {
+        "$ref": "props.bordered"
+      },
       "placeholder": {
         "$ref": "props.placeholder"
       },
@@ -151,6 +154,12 @@
       "type": "array",
       "required": false,
       "description": "Choices in list and keyboard order; an item repeating an earlier value is dropped."
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "required": false,
+      "description": "Keep an inset border around the trigger through hover. Overrides the provider default."
     },
     {
       "name": "placeholder",

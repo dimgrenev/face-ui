@@ -150,7 +150,7 @@ describe('Select prop contract', () => {
       /^Face UI Select: invalid contentMinWidth "280"; using 280px\.$/,
     )
     const surface = document.querySelector<HTMLElement>('.uf-select__content')!
-    expect(surface.style.minWidth).toContain('280px')
+    expect(surface.style.width).toBe('')
     expect(surface.style.getPropertyValue('--face-runtime-select-content-min-width')).toBe('280px')
   })
 

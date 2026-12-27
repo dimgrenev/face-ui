@@ -1,0 +1,47 @@
+/* Shared paint-only fade. The viewport owner supplies logical concealed edges;
+   this primitive changes neither layout, content position nor the surface. */
+.uf-overflow-mask {
+  --uf-overflow-mask-start: 0px;
+  --uf-overflow-mask-end: 0px;
+  --uf-overflow-mask-direction: to right;
+  --uf-overflow-mask-gradient: linear-gradient(var(--uf-overflow-mask-direction), transparent, #000 var(--uf-overflow-mask-start), #000 calc(100% - var(--uf-overflow-mask-end)), transparent);
+}
+.uf-overflow-mask[data-uf-overflow-rtl] { --uf-overflow-mask-direction: to left; }
+.uf-overflow-mask[data-uf-overflow-start] { --uf-overflow-mask-start: min(var(--uf-text-overflow-fade-width, 1em), 25%); }
+.uf-overflow-mask[data-uf-overflow-end] { --uf-overflow-mask-end: min(var(--uf-text-overflow-fade-width, 1em), 25%); }
+.uf-overflow-mask[data-uf-overflow-axis="block"] {
+  --uf-overflow-mask-direction: to bottom;
+  /* Sample a cosine alpha ramp at eighths. Shallow end slopes blend into
+     transparent and opaque paint without a visible linear-ramp seam. */
+  --uf-overflow-mask-gradient: linear-gradient(var(--uf-overflow-mask-direction),
+    transparent,
+    rgb(0 0 0 / 0.03806) calc(var(--uf-overflow-mask-start) * 0.125),
+    rgb(0 0 0 / 0.14645) calc(var(--uf-overflow-mask-start) * 0.25),
+    rgb(0 0 0 / 0.30866) calc(var(--uf-overflow-mask-start) * 0.375),
+    rgb(0 0 0 / 0.5) calc(var(--uf-overflow-mask-start) * 0.5),
+    rgb(0 0 0 / 0.69134) calc(var(--uf-overflow-mask-start) * 0.625),
+    rgb(0 0 0 / 0.85355) calc(var(--uf-overflow-mask-start) * 0.75),
+    rgb(0 0 0 / 0.96194) calc(var(--uf-overflow-mask-start) * 0.875),
+    #000 var(--uf-overflow-mask-start),
+    #000 calc(100% - var(--uf-overflow-mask-end)),
+    rgb(0 0 0 / 0.96194) calc(100% - var(--uf-overflow-mask-end) * 0.875),
+    rgb(0 0 0 / 0.85355) calc(100% - var(--uf-overflow-mask-end) * 0.75),
+    rgb(0 0 0 / 0.69134) calc(100% - var(--uf-overflow-mask-end) * 0.625),
+    rgb(0 0 0 / 0.5) calc(100% - var(--uf-overflow-mask-end) * 0.5),
+    rgb(0 0 0 / 0.30866) calc(100% - var(--uf-overflow-mask-end) * 0.375),
+    rgb(0 0 0 / 0.14645) calc(100% - var(--uf-overflow-mask-end) * 0.25),
+    rgb(0 0 0 / 0.03806) calc(100% - var(--uf-overflow-mask-end) * 0.125),
+    transparent);
+}
+.uf-overflow-mask[data-uf-overflow-axis="block"][data-uf-overflow-start] { --uf-overflow-mask-start: min(var(--uf-overflow-block-fade-size, 1em), 25%); }
+.uf-overflow-mask[data-uf-overflow-axis="block"][data-uf-overflow-end] { --uf-overflow-mask-end: min(var(--uf-overflow-block-fade-size, 1em), 25%); }
+.uf-overflow-mask:where([data-uf-overflow-start], [data-uf-overflow-end]) {
+  -webkit-mask-image: var(--uf-overflow-mask-gradient);
+  mask-image: var(--uf-overflow-mask-gradient);
+}
+@media (forced-colors: active) {
+  .uf-overflow-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

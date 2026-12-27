@@ -5416,7 +5416,7 @@
         ":root"
       ],
       "values": [
-        "28px"
+        "0px"
       ]
     },
     {
@@ -6658,6 +6658,34 @@
       ]
     },
     {
+      "name": "uf-control-surface-bg",
+      "sheet": "semantic-surface",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "var(--uf-color-white-4)",
+        "var(--uf-color-black-2)"
+      ]
+    },
+    {
+      "name": "uf-floating-surface-bg",
+      "sheet": "semantic-surface",
+      "profile": "design-system",
+      "generatedPath": "design-system/tokens/colors.css",
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']"
+      ],
+      "values": [
+        "rgb(from var(--uf-color-white-10) round(nearest, calc(r * alpha), 1) round(nearest, calc(g * alpha), 1) round(nearest, calc(b * alpha), 1) / 1)",
+        "var(--uf-color-white-100)"
+      ]
+    },
+    {
       "name": "uf-dropdown-surface-bg",
       "sheet": "semantic-surface",
       "profile": "design-system",
@@ -6667,8 +6695,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-overlay-surface-bg)",
-        "var(--uf-color-white-100)"
+        "var(--uf-floating-surface-bg)",
+        "var(--uf-floating-surface-bg)"
       ]
     },
     {
@@ -6695,8 +6723,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "linear-gradient(var(--uf-dropdown-surface-bg), var(--uf-dropdown-surface-bg)), var(--uf-dropdown-surface-underlay-bg)",
-        "linear-gradient(var(--uf-dropdown-surface-bg), var(--uf-dropdown-surface-bg)), var(--uf-dropdown-surface-underlay-bg)"
+        "var(--uf-dropdown-surface-bg)",
+        "var(--uf-dropdown-surface-bg)"
       ]
     },
     {
@@ -6723,8 +6751,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-surface-sidebar, var(--uf-color-white-14))",
-        "var(--uf-color-surface-sidebar, var(--uf-color-white-10))"
+        "var(--uf-floating-surface-bg)",
+        "var(--uf-floating-surface-bg)"
       ]
     },
     {
@@ -6737,8 +6765,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "linear-gradient(var(--uf-tooltip-bg), var(--uf-tooltip-bg)), var(--uf-color-black-96)",
-        "linear-gradient(var(--uf-tooltip-bg), var(--uf-tooltip-bg)), var(--uf-color-black-100)"
+        "var(--uf-tooltip-bg)",
+        "var(--uf-tooltip-bg)"
       ]
     },
     {
@@ -6880,7 +6908,7 @@
         ":root"
       ],
       "values": [
-        "6px"
+        "8px"
       ]
     },
     {
@@ -7024,7 +7052,7 @@
         ":root"
       ],
       "values": [
-        "6px"
+        "8px"
       ]
     },
     {
@@ -7955,8 +7983,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-black-0)",
-        "var(--uf-color-black-0)"
+        "var(--uf-color-black-80)",
+        "var(--uf-color-black-80)"
       ]
     },
     {
@@ -8011,8 +8039,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-92)",
-        "var(--uf-color-white-92)"
+        "var(--uf-theme-foreground)",
+        "var(--uf-theme-foreground)"
       ]
     },
     {
@@ -8025,8 +8053,8 @@
         ":root[data-theme='light'],\n[data-theme='light']"
       ],
       "values": [
-        "var(--uf-color-white-20)",
-        "var(--uf-color-white-20)"
+        "var(--uf-theme-border-subtle)",
+        "var(--uf-theme-border-subtle)"
       ]
     },
     {

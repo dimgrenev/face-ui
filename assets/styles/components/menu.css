@@ -2,7 +2,6 @@
  * MENU (DropdownMenu / ContextMenu)
  * ================================================================= */
 .uf-menu-content[data-scope] {
-  --uf-menu-min-w: 10rem;
   --uf-menu-sheet-inset: var(--uf-spacing-1);
   --uf-menu-sheet-gap: calc(var(--uf-menu-sheet-inset) * 2);
   --uf-menu-sheet-enter-y: 1.125rem;
@@ -12,7 +11,6 @@
   right: 0;
   margin-top: var(--uf-spacing-1);
   z-index: var(--uf-z-dropdown);
-  min-width: var(--uf-menu-min-w);
   padding: 0;
   background: var(--uf-color-black-0);
   border: none;
@@ -111,9 +109,16 @@
   color: var(--uf-color-destructive);
 }
 .uf-menu-itemIcon,
-.uf-menu-itemCheck {
+.uf-menu-itemCheck,
+.uf-menu-itemSubmenu {
   display: inline-flex;
   flex: none;
+}
+.uf-menu-itemSubmenu {
+  margin-inline-start: auto;
+}
+[dir='rtl'] .uf-menu-itemSubmenu {
+  transform: scaleX(-1);
 }
 .uf-menu-itemLabel {
   min-width: 0;

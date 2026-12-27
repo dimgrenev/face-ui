@@ -226,7 +226,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "28px"
+          "value": "0px"
         }
       ]
     },

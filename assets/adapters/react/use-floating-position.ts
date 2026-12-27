@@ -29,6 +29,8 @@ export interface UseFloatingPositionOptions {
   /** Semantic surface when contentRef measures an outer positioning boundary. */
   directionRef?: RefObject<HTMLElement | null>
   viewportInset?: number
+  /** Vertical surfaces take the trigger width, so the menu follows a resizable selector.
+   * With `attachmentSelector`, the width is the attachment minus the trigger's start inset, mirrored on the end side. */
   matchTriggerWidth?: boolean
 }
 
@@ -135,7 +137,7 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
     const viewportHeight = view.innerHeight
     const lateral = side === 'left' || side === 'right'
     let attachment: Element | null = null
-    if (lateral && attachmentSelector) {
+    if (attachmentSelector && (lateral || matchTriggerWidth)) {
       try { attachment = triggerEl.closest(attachmentSelector) } catch { attachment = null }
     }
     const attachmentRect = attachment?.getBoundingClientRect()
@@ -252,7 +254,10 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
       })
     }
 
-    const nextStyle: CSSProperties = {
+    const nextStyle: CSSProperties & {
+      '--face-runtime-floating-max-width': string
+      '--face-runtime-floating-trigger-width'?: string
+    } = {
       position: 'fixed',
       direction: direction === 'rtl' ? 'rtl' : 'ltr',
       top: alignedToRow ? top : Math.round(
@@ -272,14 +277,38 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
       right: 'auto',
       bottom: 'auto',
       maxWidth: Math.round(maxWidth),
+      '--face-runtime-floating-max-width': `${Math.round(maxWidth)}px`,
       maxHeight: Math.round(maxHeight),
       overflowY: 'auto',
-      ...(matchTriggerWidth
-        ? {
-            width: Math.round(Math.min(triggerRect.width, maxWidth)),
-            minWidth: Math.round(Math.min(triggerRect.width, maxWidth)),
-          }
-        : null),
+    }
+    const widthSource = attachment && matchTriggerWidth && vertical ? attachmentRect! : triggerRect
+    // The trigger already sits on the panel's content inset. Mirror that inset
+    // so a panel-width menu keeps the same padding on the opposite edge.
+    const attachmentInset = attachment && matchTriggerWidth && vertical
+      ? Math.max(0, direction === 'rtl'
+        ? attachmentRect!.right - triggerRect.right
+        : triggerRect.left - attachmentRect!.left)
+      : 0
+    const matchedWidth = matchTriggerWidth && vertical
+      ? Math.round(Math.min(
+        Math.max(0, widthSource.width - attachmentInset * 2),
+        Math.max(0, viewportWidth - viewportInset * 2),
+      ))
+      : null
+    if (matchedWidth != null) {
+      const alignRect = attachmentRect ?? triggerRect
+      const alignStart = alignRect.left + (attachmentRect ? attachmentInset : 0)
+      const alignEnd = alignRect.right - (attachmentRect ? attachmentInset : 0)
+      nextStyle.width = matchedWidth
+      nextStyle.minWidth = matchedWidth
+      nextStyle['--face-runtime-floating-trigger-width'] = `${matchedWidth}px`
+      nextStyle.left = Math.round(clamp(
+        horizontalAlign === 'end' ? alignEnd - matchedWidth
+          : horizontalAlign === 'center' ? alignStart + (alignEnd - alignStart - matchedWidth) / 2
+            : alignStart,
+        viewportInset,
+        viewportWidth - matchedWidth - viewportInset,
+      ))
     }
     setPosition((previous) =>
       previous.side === resolvedSide &&
@@ -297,8 +326,8 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
     contentRef,
     dir,
     directionRef,
-    matchTriggerWidth,
     side,
+    matchTriggerWidth,
     sideOffset,
     surfaceRef,
     triggerRef,

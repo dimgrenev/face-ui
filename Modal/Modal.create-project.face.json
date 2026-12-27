@@ -23,6 +23,12 @@
       "title": {
         "$ref": "props.title"
       },
+      "titleIcon": {
+        "$ref": "props.titleIcon"
+      },
+      "titleVariant": {
+        "$ref": "props.titleVariant"
+      },
       "description": {
         "$ref": "props.description"
       },
@@ -110,6 +116,24 @@
       "type": "any",
       "required": false,
       "description": "Heading of the dialog, which also gives the dialog its accessible name."
+    },
+    {
+      "name": "titleIcon",
+      "type": "any",
+      "required": false,
+      "description": "Icon rendered at the start of the title, inside the same title control."
+    },
+    {
+      "name": "titleVariant",
+      "type": "select",
+      "required": false,
+      "description": "Title text variant. Default: body.",
+      "options": [
+        "body",
+        "label",
+        "heading"
+      ],
+      "defaultValue": "body"
     },
     {
       "name": "description",
