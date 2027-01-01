@@ -8,7 +8,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-type-control-size)"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "20px"
+          "value": "var(--uf-type-control-line-height)"
         }
       ]
     },
@@ -27,8 +27,8 @@
       "name": "--uf-control-pad-y",
       "variants": [
         {
-          "selector": ":root",
-          "value": "6px"
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
+          "value": "max(0px, calc((var(--uf-control-height) - var(--uf-control-line-height)) / 2))"
         }
       ]
     },
@@ -39,6 +39,10 @@
         {
           "selector": ":root",
           "value": "32px"
+        },
+        {
+          "selector": ":where([data-uf-control-height], [data-uf-control-default])",
+          "value": "var(--uf-control-scope-height, var(--uf-control-requested-height))"
         }
       ]
     },
@@ -47,8 +51,8 @@
       "name": "--uf-control-pad-text",
       "variants": [
         {
-          "selector": ":root",
-          "value": "8px"
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
+          "value": "calc(var(--uf-control-pad-y) + 2 * var(--uf-text-edge-inset))"
         }
       ]
     },
@@ -57,8 +61,8 @@
       "name": "--uf-control-pad-icon",
       "variants": [
         {
-          "selector": ":root",
-          "value": "6px"
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
+          "value": "max(0px, calc((var(--uf-control-height) - var(--uf-icon-size)) / 2))"
         }
       ]
     },
@@ -78,7 +82,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-type-text-size)"
         }
       ]
     },
@@ -88,7 +92,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "20px"
+          "value": "var(--uf-type-text-line-height)"
         }
       ]
     },
@@ -98,7 +102,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "12px"
+          "value": "var(--uf-type-small-size)"
         }
       ]
     },
@@ -108,7 +112,7 @@
       "variants": [
         {
           "selector": ":root",
-          "value": "16px"
+          "value": "var(--uf-type-small-line-height)"
         }
       ]
     },
@@ -127,8 +131,8 @@
       "name": "--uf-topbar-control-height",
       "variants": [
         {
-          "selector": ":root",
-          "value": "32px"
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
+          "value": "var(--uf-control-height)"
         }
       ]
     },
@@ -187,7 +191,7 @@
       "name": "--uf-control-pad-start",
       "variants": [
         {
-          "selector": ":root",
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
           "value": "var(--uf-control-pad-text)"
         }
       ]
@@ -197,7 +201,7 @@
       "name": "--uf-control-pad-end",
       "variants": [
         {
-          "selector": ":root",
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
           "value": "var(--uf-control-pad-text)"
         }
       ]
@@ -237,8 +241,8 @@
       "name": "--uf-icon-only-size",
       "variants": [
         {
-          "selector": ":root",
-          "value": "32px"
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
+          "value": "var(--uf-control-height)"
         }
       ]
     },
@@ -268,7 +272,7 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
-          "value": "var(--uf-color-border)"
+          "value": "var(--uf-workspace-divider-color)"
         }
       ]
     },
@@ -278,7 +282,17 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
-          "value": "var(--uf-color-border-hover)"
+          "value": "var(--uf-workspace-divider-active-color)"
+        }
+      ]
+    },
+    {
+      "sheet": "themes",
+      "name": "--uf-interactive-weight-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-type-control-weight-emphasis)"
         }
       ]
     },
@@ -287,8 +301,72 @@
       "name": "--uf-interactive-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "300"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-type-control-weight)"
+        }
+      ]
+    },
+    {
+      "sheet": "themes",
+      "name": "--uf-control-scope-height",
+      "variants": [
+        {
+          "selector": "[data-uf-control-height]",
+          "value": "var(--uf-control-requested-height)"
+        }
+      ]
+    },
+    {
+      "sheet": "themes",
+      "name": "--uf-control-requested-height",
+      "variants": [
+        {
+          "selector": "[data-uf-control-height=\"20\"],\n[data-uf-control-default=\"20\"]",
+          "value": "20px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"24\"],\n[data-uf-control-default=\"24\"]",
+          "value": "24px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"28\"],\n[data-uf-control-default=\"28\"]",
+          "value": "28px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"32\"],\n[data-uf-control-default=\"32\"]",
+          "value": "32px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"36\"],\n[data-uf-control-default=\"36\"]",
+          "value": "36px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"40\"],\n[data-uf-control-default=\"40\"]",
+          "value": "40px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"44\"],\n[data-uf-control-default=\"44\"]",
+          "value": "44px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"48\"],\n[data-uf-control-default=\"48\"]",
+          "value": "48px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"52\"],\n[data-uf-control-default=\"52\"]",
+          "value": "52px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"56\"],\n[data-uf-control-default=\"56\"]",
+          "value": "56px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"60\"],\n[data-uf-control-default=\"60\"]",
+          "value": "60px"
+        },
+        {
+          "selector": "[data-uf-control-height=\"64\"],\n[data-uf-control-default=\"64\"]",
+          "value": "64px"
         }
       ]
     }

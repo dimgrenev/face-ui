@@ -74,6 +74,30 @@ describe('IconProvider', () => {
     expect(host.querySelector('svg')?.getAttribute('data-iconset')).toBe('iconoteka')
   })
 
+  it('renders literal text through Text in a fixed decorative slot, independently of named icons', async () => {
+    const renderer = vi.fn(HostIcon)
+    await render(<IconProvider renderer={renderer}>
+      <Tile icon={<Icon text="Á" className="glyph" />}>Aacute</Tile>
+      <Icon text="fi" title="Ligature" />
+      <Icon text="𐐀" title="Letter" aria-label="Deseret" />
+      <Icon text="   " />
+    </IconProvider>)
+    const icons = host.querySelectorAll<HTMLElement>('[data-iconset="text"]')
+    expect(icons).toHaveLength(3)
+    const [glyph, ligature, letter] = Array.from(icons)
+    expect(glyph.matches('[data-part="icon"] .uf-icon.glyph[data-scope="text"]')).toBe(true)
+    expect(glyph.textContent).toBe('Á')
+    expect(glyph.style.width).toBe('20px')
+    expect(glyph.style.height).toBe('20px')
+    expect(glyph.getAttribute('aria-hidden')).toBe('true')
+    expect(ligature.textContent).toBe('fi')
+    expect(ligature.getAttribute('aria-label')).toBe('Ligature')
+    expect(letter.textContent).toBe('𐐀')
+    expect(letter.getAttribute('role')).toBe('img')
+    expect(letter.getAttribute('aria-label')).toBe('Deseret')
+    expect(renderer).not.toHaveBeenCalled()
+  })
+
   it('keeps blank names empty without invoking the host renderer', async () => {
     const renderer = vi.fn(HostIcon)
     await render(<IconProvider renderer={renderer}><Icon name="  " /></IconProvider>)

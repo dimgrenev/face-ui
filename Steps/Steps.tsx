@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Steps — ordered wizard navigation with persistent content panels. */
 import {
   forwardRef,
@@ -27,7 +28,7 @@ export interface StepItem {
   /** Stable identity that keeps the step's DOM and panel state across reorders; defaults to its position. */
   key?: string | number
 }
-export interface StepsProps extends Omit<
+export interface StepsProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   | 'children'
   | 'dangerouslySetInnerHTML'
@@ -66,6 +67,7 @@ const keyOf = ({ key }: StepItem) =>
 export const Steps = forwardRef<HTMLDivElement, StepsProps>(
   function Steps(props, ref) {
     const {
+      controlHeight,
       items,
       step,
       defaultStep = 0,
@@ -77,6 +79,7 @@ export const Steps = forwardRef<HTMLDivElement, StepsProps>(
       onClick,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const { entries } = readFlatCollection<StepItem>(items, {
       component: 'Steps',
       positional: true,
@@ -144,6 +147,7 @@ export const Steps = forwardRef<HTMLDivElement, StepsProps>(
       index === current ? 'active' : index < current ? 'previous' : 'upcoming'
     return (
       <div
+        {...heightAttrs}
         {...rest}
         ref={composedRef}
         data-scope="steps"

@@ -71,6 +71,36 @@
           "value": "var(--uf-motion-ease-in-out, ease-in-out)"
         }
       ]
+    },
+    {
+      "sheet": "motion",
+      "name": "--uf-layout-motion-duration",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "500ms"
+        }
+      ]
+    },
+    {
+      "sheet": "motion",
+      "name": "--uf-layout-motion-easing",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "cubic-bezier(0.12, 1, 0.22, 1)"
+        }
+      ]
+    },
+    {
+      "sheet": "motion",
+      "name": "--uf-layout-motion",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-layout-motion-duration) var(--uf-layout-motion-easing)"
+        }
+      ]
     }
   ]
 }

@@ -25,9 +25,10 @@
   text-align: start;
 }
 .uf-checkbox[data-scope="checkbox"]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-checkbox-hover-bg);
 }
 .uf-checkbox[data-scope="checkbox"][data-icon-only] {
+  --uf-control-pad-end: var(--uf-control-pad-icon);
   width: var(--uf-control-height);
   min-width: var(--uf-control-height);
   justify-content: center;
@@ -37,7 +38,7 @@
 .uf-checkbox[data-scope="checkbox"][data-full-width] { width: 100%; }
 .uf-checkbox[data-scope="checkbox"][hidden] { display: none; }
 .uf-checkbox[data-scope="checkbox"][data-disabled] { pointer-events: auto; }
-.uf-checkbox[data-scope="checkbox"][data-disabled]:hover { background: var(--uf-color-black-0); }
+.uf-checkbox[data-scope="checkbox"][data-disabled]:hover { background: var(--uf-checkbox-clear-bg); }
 /* Decorative indicator matches the canonical SVG viewBox. */
 [data-scope="checkbox"] [data-part="indicator"] {
   width: var(--uf-checkbox-control-size);
@@ -47,7 +48,7 @@
   justify-content: center;
   flex-shrink: 0;
   color: currentColor;
-  background: var(--uf-color-black-0);
+  background: var(--uf-checkbox-clear-bg);
   border: none;
   box-shadow: none;
   outline: none;

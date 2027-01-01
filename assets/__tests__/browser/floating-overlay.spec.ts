@@ -13,6 +13,7 @@ test('Tooltip paint leaves scoped panel scrolling unchanged and shares dropdown 
   await trigger.hover()
   const tooltip=page.getByRole('tooltip')
   await expect(tooltip).toBeVisible()
+  expect(await tooltip.evaluate(node => !!node.closest('[data-uf-reveal]'))).toBe(false)
   await expect.poll(()=>tooltip.locator('..').evaluate(node=>node.matches(':popover-open'))).toBe(true)
   expect(await metrics()).toEqual(before)
   await expect(tooltip).toHaveCSS('color','rgb(17, 34, 51)')
@@ -361,7 +362,12 @@ test('Popover rich content keeps the shared control inset instead of menu row pa
   await render(page, { kind: 'popover', props: { open: true } })
   const spacing = await page.getByRole('dialog').evaluate(node => {
     const css = getComputedStyle(node)
-    return { x: parseFloat(css.paddingLeft), y: parseFloat(css.paddingTop), expectedX: parseFloat(css.getPropertyValue('--uf-control-pad-text')), expectedY: parseFloat(css.getPropertyValue('--uf-control-pad-y')) }
+    const measure = document.createElement('i')
+    measure.style.cssText = 'position:absolute;width:var(--uf-control-pad-text);height:var(--uf-control-pad-y)'
+    node.append(measure)
+    const { width: expectedX, height: expectedY } = measure.getBoundingClientRect()
+    measure.remove()
+    return { x: parseFloat(css.paddingLeft), y: parseFloat(css.paddingTop), expectedX, expectedY }
   })
   expect(spacing.x).toBe(spacing.expectedX)
   expect(spacing.y).toBe(spacing.expectedY)

@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useRef,
@@ -28,7 +29,8 @@ export interface SegmentedControlItem
     > {}
 
 interface SegmentedControlBaseProps
-  extends FieldProps,
+  extends ControlSizing,
+    FieldProps,
     Omit<
       HTMLAttributes<HTMLDivElement>,
       | 'children'
@@ -97,6 +99,7 @@ export const SegmentedControl = forwardRef<
   SegmentedControlProps
 >(function SegmentedControl(props, ref) {
   const {
+    controlHeight,
     items,
     value,
     defaultValue,
@@ -125,6 +128,7 @@ export const SegmentedControl = forwardRef<
     onBlur,
     ...nativeProps
   } = props
+  const heightAttrs = useControlHeight(controlHeight)
   // Structural entries must be dropped before they can reserve a valid choice key.
   const collection = readFlatCollection<SegmentedControlItem>(items, {
     component: 'SegmentedControl',
@@ -208,6 +212,7 @@ export const SegmentedControl = forwardRef<
   }
   return (
     <div
+      {...heightAttrs}
       {...nativeProps}
       {...field.controlProps}
       {...field.rootProps}

@@ -40,7 +40,7 @@
   --uf-control-pad-start: var(--uf-control-pad-icon);
   --uf-control-pad-end: var(--uf-control-pad-text);
   --uf-button-focus-ring-width: calc(var(--uf-membrane) * 2);
-  --uf-button-bg: var(--uf-color-black-0);
+  --uf-button-bg: var(--uf-color-surface-clear);
   --uf-button-fg: var(--uf-color-fg-muted);
   --uf-button-hover-bg: var(--uf-color-hover-bg);
   --uf-button-hover-fg: var(--uf-color-fg);

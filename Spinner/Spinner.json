@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Spinner",
   "description": "A fixed 20×20 indeterminate loading icon, with a flowing arc and no motion under reduced-motion preferences.",
@@ -64,5 +64,6 @@
     "notes": [
       "The fixed 20px frame matches Icon. Its 1.625px line matches the 1.95px Iconoteka stroke scaled from 24px to 20px."
     ]
-  }
+  },
+  "kind": "component"
 }

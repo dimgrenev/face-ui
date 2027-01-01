@@ -5,10 +5,12 @@ import {
   type CSSProperties,
   type RefObject,
 } from 'react'
+import { restingRect } from './Reveal'
 import { readCssLength } from './read-css-length'
-import { alignFloatingOption, readFloatingOptionCenters } from './floating-option-alignment'
+import { alignFloatingOption, readFloatingOptionCenters } from './floating/option-alignment'
 
-export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
+import type { FloatingSide } from './floating/placement'
+export type { FloatingSide } from './floating/placement'
 export type FloatingAlign = 'start' | 'center' | 'end'
 
 export interface UseFloatingPositionOptions {
@@ -129,7 +131,7 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
     const contentEl = contentRef.current
     if (!triggerEl || !contentEl) return
 
-    const triggerRect = triggerEl.getBoundingClientRect()
+    const triggerRect = restingRect(triggerEl)
     const contentRect = contentEl.getBoundingClientRect()
     const view = triggerEl.ownerDocument.defaultView
     if (!view) return
@@ -140,7 +142,7 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
     if (attachmentSelector && (lateral || matchTriggerWidth)) {
       try { attachment = triggerEl.closest(attachmentSelector) } catch { attachment = null }
     }
-    const attachmentRect = attachment?.getBoundingClientRect()
+    const attachmentRect = attachment && restingRect(attachment)
     const placementRect = attachmentRect ? {
       left: attachmentRect.left,
       right: attachmentRect.right,
@@ -278,8 +280,9 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
       bottom: 'auto',
       maxWidth: Math.round(maxWidth),
       '--face-runtime-floating-max-width': `${Math.round(maxWidth)}px`,
+      // Only constrain placement here. Scrolling on this boundary would
+      // clip the elevation of the card inside its membrane.
       maxHeight: Math.round(maxHeight),
-      overflowY: 'auto',
     }
     const widthSource = attachment && matchTriggerWidth && vertical ? attachmentRect! : triggerRect
     // The trigger already sits on the panel's content inset. Mirror that inset
@@ -382,5 +385,5 @@ export function useFloatingPosition(options: UseFloatingPositionOptions) {
     if (open) update()
   })
 
-  return { ...position, update }
+  return { ...position, positioned: position.style !== initialStyle, update }
 }

@@ -29,6 +29,8 @@ for (const orientation of ['horizontal', 'vertical'] as const)
             page,
             {
               orientation,
+              // Explicit size wins over the inherited 16px fixture density.
+              controlHeight: 24,
               membrane,
               defaultValue: 'a',
               items: [

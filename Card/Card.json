@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Card",
   "description": "A contained surface for grouped content, either filled by its title, description and footer props or composed from its parts.",
@@ -220,5 +220,6 @@
       "Modal"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

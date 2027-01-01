@@ -269,7 +269,7 @@ describe('component smoke', () => {
   it('Button outline variant keeps its resting surface transparent', () => {
     const componentStyles = libraryCss()
     expect(componentStyles).toMatch(
-      /\.uf-button\[data-scope\]\[data-variant="outline"\]\s*\{[^}]*--uf-button-bg:\s*var\(--uf-color-black-0\);/,
+      /\.uf-button\[data-scope\]\[data-variant="outline"\]\s*\{[^}]*--uf-button-bg:\s*var\(--uf-color-surface-clear\);/,
     )
   })
 

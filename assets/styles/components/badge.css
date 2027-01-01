@@ -17,8 +17,8 @@
   padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-control-pad-text)) + var(--uf-pill-extra-start, 0px));
   padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-control-pad-text)) + var(--uf-pill-extra-end, 0px));
   font-size: var(--uf-control-font-size);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   line-height: var(--uf-control-line-height);
   --uf-pill: 1;
   border-radius: var(--uf-pill-radius, var(--uf-radius-full));
@@ -53,7 +53,7 @@
   box-shadow: none;
 }
 .uf-badge[data-scope][data-variant="outline"] {
-  background: var(--uf-color-black-0);
+  background: var(--uf-badge-clear-bg);
   color: var(--uf-color-fg);
   box-shadow: inset 0 0 0 var(--uf-badge-outline-width) var(--uf-badge-border);
 }

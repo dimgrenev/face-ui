@@ -1,3 +1,4 @@
+import type { ControlSizing } from '../assets/adapters/react/control-appearance'
 import { forwardRef, type ReactNode, type HTMLAttributes } from 'react'
 import { createAnatomy } from '../assets/anatomy'
 import { cn } from '../assets/utils'
@@ -14,7 +15,8 @@ export type BadgeTone =
   | 'destructive'
 
 export interface BadgeProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLSpanElement>,
     'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
   > {

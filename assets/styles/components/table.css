@@ -114,13 +114,13 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
-  background-color: var(--uf-color-bg);
+  background-color: var(--uf-table-surface-bg);
 }
 .uf-table[data-scope][data-sticky-last-column] tr > :last-child {
   position: sticky;
   inset-inline-end: 0;
   z-index: 1;
-  background-color: var(--uf-color-bg);
+  background-color: var(--uf-table-surface-bg);
 }
 .uf-table[data-scope][data-sticky-header][data-sticky-last-column] thead th:last-child {
   z-index: 3;
@@ -199,14 +199,14 @@
   color: var(--uf-type-control-color);
   cursor: pointer;
   font: inherit;
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   text-align: inherit;
 }
 .uf-table__sort-button:hover {
   color: var(--uf-type-control-hover-color);
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 .uf-table__sort-button :is(.uf-text[data-scope], .uf-text__content, .uf-icon) {
   color: currentColor;

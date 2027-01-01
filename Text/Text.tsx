@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useContext,
@@ -7,7 +8,7 @@ import {
 } from 'react'
 import { createAnatomy } from '../assets/anatomy'
 import { cn } from '../assets/utils'
-import { Icon } from '../Icon/Icon'
+import { Icon as NamedIcon } from '../assets/Icon'
 import { Membrane } from '../assets/adapters/react/Membrane'
 import { hasSlotContent } from '../assets/slot-content'
 import { invalidProp } from '../assets/runtime/props'
@@ -59,7 +60,7 @@ export type TextElement =
   | 'small'
   | 'blockquote'
 
-export interface TextProps extends Omit<
+export interface TextProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLElement>,
   'children' | 'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
 > {
@@ -130,6 +131,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(
   function Text(props, ref) {
     const captionIndicator = useContext(OverflowLabelContext)
     const {
+      controlHeight,
       variant = 'body',
       size,
       as,
@@ -149,6 +151,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(
       htmlFor,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
 
     const fallback = VARIANT_ELEMENT[variant] ?? 'p'
     if (as != null && !ELEMENTS.has(as))
@@ -160,7 +163,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(
     )
     const iconNode = hasIcon ? (
       <span className="uf-text__icon">
-        {typeof icon === 'string' ? <Icon name={icon} /> : icon}
+        {typeof icon === 'string' ? <NamedIcon name={icon} /> : icon}
       </span>
     ) : null
 
@@ -172,6 +175,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(
         truncate={truncate}
       >
         <Element
+          {...heightAttrs}
           ref={ref}
           {...textAnatomy.getPartAttrs('root')}
           data-variant={variant}

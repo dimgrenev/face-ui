@@ -17,7 +17,7 @@
   padding-inline-start: var(--uf-accordion-trigger-pad-start);
   padding-inline-end: var(--uf-control-pad-icon);
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-accordion-clear-bg);
   color: var(--uf-type-control-color);
   font: inherit;
   font-weight: var(--uf-font-weight);
@@ -74,7 +74,7 @@
   overflow-wrap: anywhere;
 }
 [data-scope="accordion"][data-part="trigger"]:hover:not([aria-disabled="true"]) {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-accordion-hover-bg);
 }
 [data-scope="accordion"][data-part="trigger"]:disabled {
   opacity: var(--uf-color-disabled-opacity);
@@ -98,7 +98,7 @@
   justify-content: center;
   flex-shrink: 0;
   transform: rotate(var(--uf-accordion-closed-angle, 0deg));
-  transition: transform var(--face-runtime-transition-duration-control) var(--uf-motion-ease-standard);
+  transition: transform var(--uf-layout-motion);
 }
 [data-scope="accordion"][data-part="item"][data-state="open"] > .uf-membrane > [data-part="trigger"] > .uf-accordion-arrow {
   transform: rotate(90deg);

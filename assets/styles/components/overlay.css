@@ -5,14 +5,16 @@
   z-index: var(--uf-z-overlay);
 }
 .uf-overlay-contentMembrane[popover] {
+  /* The browser's default popover scroller clips the inner card's shadow. */
+  overflow: visible;
   inset: auto;
   margin: 0;
   border: 0;
-  background: transparent;
+  background: var(--uf-overlay-clear-bg);
   color: inherit;
 }
 .uf-overlay-contentMembrane[popover]::backdrop {
-  background: transparent;
+  background: var(--uf-overlay-clear-bg);
   pointer-events: none;
 }
 .uf-overlay-content[data-scope] {
@@ -28,15 +30,12 @@
   text-align: start;
   white-space: normal;
   overflow-wrap: break-word;
+  overflow-y: auto;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(var(--uf-overlay-enter-y)) scale(var(--uf-overlay-enter-scale));
   transform-origin: top center;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear var(--face-runtime-transition-duration-exit);
 }
 .uf-overlay-content[data-scope][data-trigger="click"] {
   --uf-card-bg: var(--uf-dropdown-surface-bg);
@@ -52,10 +51,6 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear 0s;
 }
 .uf-overlay-content[data-scope][data-state="open"][data-interactive="true"] {
   pointer-events: auto;
@@ -73,18 +68,32 @@
   pointer-events: none;
 }
 /* Tooltip variant */
+.uf-overlay-content[data-scope][data-trigger="hover"][data-interactive="false"][data-state="open"] {
+  transition-delay: 0s;
+}
 .uf-overlay-content[data-scope][data-trigger="hover"][data-interactive="false"] {
+  /* Hints follow hover intent and the original opt-in overlay transition. */
+  transition:
+    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
+    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
+    visibility 0s linear var(--face-runtime-transition-duration-exit);
   --uf-card-pad: var(--uf-dropdown-surface-padding);
   --uf-surface-pad-block: var(--uf-dropdown-surface-padding);
   --uf-surface-pad-inline: var(--uf-dropdown-surface-padding);
 }
 .uf-overlay-content[data-scope][data-trigger="hover"] {
+  --uf-card-shadow: var(--uf-tooltip-surface-shadow);
   --uf-card-bg: var(--uf-tooltip-bg);
   --uf-card-background: var(--uf-tooltip-background);
   --uf-card-border: var(--uf-tooltip-border);
   --uf-text-color: var(--uf-tooltip-fg);
   color: var(--uf-tooltip-fg);
   font-size: var(--uf-control-font-size);
+}
+/* The inner list scrolls within the placement limit while the outer
+   dropdown stays open to paint the card's shadow. */
+.uf-overlay-dropdown > .uf-membrane--full {
+  max-height: inherit;
 }
 /* The painted card owns the minimum. Its positioning box also contains the
    two outer membrane edges. Only available screen space can lower the floor. */

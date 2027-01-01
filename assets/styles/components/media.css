@@ -45,7 +45,7 @@
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-media-hover-bg);
   color: var(--uf-color-fg-muted);
   min-height: var(--uf-media-fallback-size);
   min-width: var(--uf-media-fallback-size);
@@ -56,5 +56,5 @@
   width: 100%;
   height: 100%;
   display: block;
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-media-hover-bg);
 }

@@ -41,8 +41,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--uf-icon-label-gap);
-  min-inline-size: 24px;
-  min-block-size: max(24px, var(--uf-control-height));
+  min-inline-size: var(--uf-spacing-6);
+  /* Keep the same minimum hit target on both axes for unscoped CSS.
+     Explicit control heights, including the 20px preset, take priority. */
+  min-block-size: var(--uf-control-scope-height, var(--uf-control-requested-height, max(var(--uf-spacing-6), var(--uf-control-height))));
   max-inline-size: calc(100% + var(--uf-pill-extra-start, 0px) + var(--uf-pill-extra-end, 0px));
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   padding-inline-start: calc(var(--uf-pill-pad-start, var(--uf-control-pad-text)) + var(--uf-pill-extra-start, 0px));
@@ -52,7 +54,7 @@
   border-radius: var(--uf-pill-radius, var(--uf-radius-full));
   font: inherit;
   white-space: nowrap;
-  background: transparent;
+  background: var(--uf-tabs-clear-bg);
   color: var(--uf-type-icon-control-color);
 }
 :where(:root:not([data-uf-focus-modality="pointer"])) .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab:focus-visible {
@@ -61,7 +63,7 @@
 }
 .uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab:not(:disabled):hover,
 .uf-tabs[data-variant="pill"] > .uf-tabs-header .uf-tabs-tab[aria-selected="true"] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-tabs-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 .uf-tabs[data-variant="pill"] > .uf-tabs-header .uf-tabs-tab[aria-selected="true"] {

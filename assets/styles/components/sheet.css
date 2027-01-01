@@ -4,6 +4,7 @@
  * Date, Navigation, Panel. Imported immediately before select.css, the
  * file it was split out of, so it keeps its place in the cascade.
  * ================================================================= */
+/* Sheets mount directly in the open state. */
 .uf-responsive-overlay-backdrop {
   position: fixed;
   inset: 0;
@@ -12,22 +13,14 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear var(--face-runtime-transition-duration-exit);
 }
 .uf-responsive-overlay-backdrop[data-state="open"] {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear 0s;
 }
-.uf-responsive-overlay-backdrop[data-state="closed"] {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.uf-responsive-overlay-backdrop[data-state="open"]:not([data-uf-reveal]) {
+  animation: var(--uf-overlay-backdrop-enter);
 }
 .uf-responsive-sheetHeader[data-scope="bar"] {
   position: sticky;

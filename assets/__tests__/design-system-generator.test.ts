@@ -83,6 +83,19 @@ describe('design-system token ownership', () => {
     const manifest = JSON.parse(
       readFileSync(path.join(packageRoot, 'design-system/generated/token-manifest.json'), 'utf8'),
     ) as { tokens: { name: string; selectors: string[]; values: string[] }[] }
+    // Text roles reference semantic, theme and primitive tokens. Every step
+    // in the size chain must still have a single, theme-independent owner.
+    const resolveDefault = (name: string, seen = new Set<string>()): string => {
+      expect(seen.has(name), `Cycle in ${name}`).toBe(false)
+      seen.add(name)
+      const declarations = manifest.tokens.filter((token) => token.name === name)
+      expect(declarations, name).toHaveLength(1)
+      const [token] = declarations
+      expect(token.selectors, name).toEqual([':root'])
+      const [value] = token.values
+      const alias = /^var\(--(uf-[\w-]+)\)$/.exec(value)
+      return alias ? resolveDefault(alias[1], seen) : value
+    }
     for (const [name, value] of [
       ['text-body-size', '14px'],
       ['text-body-line-height', '20px'],
@@ -90,12 +103,7 @@ describe('design-system token ownership', () => {
       ['text-section-line-height', '16px'],
       ['text-pad-y', '0px'],
     ]) {
-      const declarations = manifest.tokens.flatMap((token) =>
-        token.name === `uf-${name}`
-          ? token.selectors.map((selector, index) => ({ selector, value: token.values[index] }))
-          : [],
-      )
-      expect(declarations).toEqual([{ selector: ':root', value }])
+      expect(resolveDefault(`uf-${name}`)).toBe(value)
     }
   })
 })

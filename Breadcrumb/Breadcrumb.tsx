@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Breadcrumb — a navigation trail from the root to the current location. */
 import {
   forwardRef,
@@ -52,7 +53,7 @@ const defaultLabels: BreadcrumbLabels = Object.freeze({ more: 'Show path' })
 /** Landmark name until a native aria-label or aria-labelledby names the nav (K14). */
 const defaultRootLabels = Object.freeze({ nav: 'Breadcrumb' })
 
-export interface BreadcrumbProps extends Omit<
+export interface BreadcrumbProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLElement>,
   | 'children'
   | 'dangerouslySetInnerHTML'
@@ -88,6 +89,7 @@ const focusable = (node: HTMLElement | null | undefined): node is HTMLElement =>
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
   function Breadcrumb(props, ref) {
     const {
+      controlHeight,
       items,
       separator = '/',
       membrane = true,
@@ -97,6 +99,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
       hidden,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const { entries } = readFlatCollection<BreadcrumbItem>(items, {
       component: 'Breadcrumb',
       positional: true,
@@ -229,6 +232,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
 
     return (
       <nav
+        {...heightAttrs}
         ref={composedRef}
         {...breadcrumbAnatomy.getPartAttrs('root')}
         aria-label={defaultRootLabels.nav}

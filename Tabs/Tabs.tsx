@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useId,
@@ -45,7 +46,7 @@ export type ExternalTabItem = Omit<TabItem, 'content' | 'panelId'> & {
   panelId: string
   content?: never
 }
-interface TabsBaseProps extends Omit<
+interface TabsBaseProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   | 'children'
   | 'dangerouslySetInnerHTML'
@@ -108,6 +109,7 @@ export type TabsProps = TabsBaseProps &
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
   function Tabs(props, ref) {
     const {
+      controlHeight,
       items = [],
       value,
       defaultValue,
@@ -132,6 +134,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       onBlur,
       ...nativeProps
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const collection = readFlatCollection<TabItem>(items, {
       component: 'Tabs',
       key: (item) => item.value,
@@ -210,6 +213,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     const entries = collection.children(null)
     return (
       <div
+        {...heightAttrs}
         {...nativeProps}
         ref={ref}
         className={cn('uf-tabs', className)}

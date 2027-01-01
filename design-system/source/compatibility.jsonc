@@ -101,6 +101,116 @@
           "value": "var(--uf-color-hover)"
         }
       ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-black",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-black-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-white",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-black-alpha-02",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-black-2)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-black-alpha-04",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-black-4)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-black-alpha-06",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-black-6)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-black-alpha-24",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-black-24)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-white-alpha-08",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-white-8)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-white-alpha-10",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-white-10)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-white-alpha-16",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-white-16)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-white-alpha-20",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-white-20)"
+        }
+      ]
+    },
+    {
+      "sheet": "compatibility",
+      "name": "--uf-color-white-alpha-24",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-color-white-24)"
+        }
+      ]
     }
   ]
 }

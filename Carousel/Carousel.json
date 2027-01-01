@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Carousel",
   "description": "Slides shown one position at a time, with previous and next controls, indicators and optional autoplay.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "children": {
       "type": "array",
       "required": false,
@@ -220,5 +239,6 @@
       "Scroll"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

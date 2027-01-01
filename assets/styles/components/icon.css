@@ -8,6 +8,11 @@
   user-select: none;
   color: var(--uf-type-icon-color);
 }
+.uf-icon[data-iconset="text"] {
+  overflow: hidden;
+  white-space: nowrap;
+  color: currentColor;
+}
 /* Inside text the glyph is that text, including a heading or a muted run. */
 :where(.uf-text, .uf-text-body) .uf-icon {
   color: currentColor;

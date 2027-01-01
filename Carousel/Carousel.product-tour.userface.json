@@ -1,0 +1,164 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Carousel / Product Tour",
+  "description": "Product Tour product scenario for the Carousel component.",
+  "framework": "react",
+  "root": {
+    "type": "Carousel",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "children": {
+        "$ref": "props.children"
+      },
+      "index": {
+        "$ref": "props.index"
+      },
+      "defaultIndex": {
+        "$ref": "props.defaultIndex"
+      },
+      "slidesPerView": {
+        "$ref": "props.slidesPerView"
+      },
+      "loop": {
+        "$ref": "props.loop"
+      },
+      "autoPlay": {
+        "$ref": "props.autoPlay"
+      },
+      "autoPlayInterval": {
+        "$ref": "props.autoPlayInterval"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "aria-label": "Product tour",
+      "loop": true,
+      "autoPlay": true,
+      "autoPlayInterval": 5000,
+      "children": [
+        {
+          "__componentName__": "Media",
+          "src": "/assets/media/examples/office-core/lobby-day.webp",
+          "alt": "Workspace overview",
+          "height": 320
+        },
+        {
+          "__componentName__": "Media",
+          "src": "/assets/media/examples/office-core/lobby-glass-blocks.webp",
+          "alt": "Team collaboration view",
+          "height": 320
+        },
+        {
+          "__componentName__": "Media",
+          "src": "/assets/media/examples/office-core/skyline-window-day.webp",
+          "alt": "Analytics overview",
+          "height": 320
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "children",
+      "type": "array",
+      "required": false,
+      "description": "The slides in order, one per top-level child: elements, text, or JSON `Media` descriptors."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": "Position shown (controlled): the index of the first visible slide, from 0; past the last position shows the last."
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "required": false,
+      "description": "Position shown on mount (uncontrolled), from 0; later changes are ignored.",
+      "defaultValue": 0
+    },
+    {
+      "name": "slidesPerView",
+      "type": "number",
+      "required": false,
+      "description": "Slides visible side by side, a whole number from 1; each takes that share of the width. Default: 1.",
+      "defaultValue": 1
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "description": "Previous and next, by control, key or swipe, wrap around at the ends instead of stopping there.",
+      "defaultValue": false
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Advances one position per interval, after the last back to the first; a move by the user, keyboard focus inside or a press outside the rotation control stops it, hover pauses it.",
+      "defaultValue": false
+    },
+    {
+      "name": "autoPlayInterval",
+      "type": "number",
+      "required": false,
+      "description": "Milliseconds each position shows before autoplay advances, from 100. Default: 3000.",
+      "defaultValue": 3000
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Names of the carousel's controls and slides, and the kinds they announce."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the carousel region; without it and `aria-labelledby` the name is \"Carousel\"."
+    }
+  ],
+  "meta": {
+    "name": "Product Tour",
+    "component": "Carousel",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Carousel/Carousel.tsx",
+    "contract": "Carousel/Carousel.json"
+  }
+}

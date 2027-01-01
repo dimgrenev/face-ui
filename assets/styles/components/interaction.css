@@ -57,19 +57,19 @@
 }
 .uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]),
 .uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 .uf-control[data-scope] :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label),
 .uf-option[data-scope] :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label) {
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   transition: var(--uf-type-weight-transition);
 }
 .uf-control[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label),
 .uf-option[data-scope]:is(:hover, :active, [aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-current="date"], [data-state="active"], [data-state="on"], [data-state="open"], [data-state="checked"], [data-highlighted], [data-active], [data-selected="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([data-disabled]) :is(.uf-text, .uf-text-body, .uf-text__content, .uf-button__label) {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 
 /* Control ink follows the same states as the weight. :where() stays under a
@@ -107,8 +107,8 @@
   [data-scope="accordion"][data-part="trigger"],
   .uf-switcher[data-scope="switcher"]
 ) {
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
 }
 :is(
   .uf-select[data-scope="select"] [data-part="trigger"]:is(:hover, [data-state="open"]),
@@ -118,8 +118,8 @@
   [data-scope="accordion"][data-part="trigger"]:is(:hover, [data-state="open"]),
   .uf-switcher[data-scope="switcher"]:is(:hover, :has([data-part="input"]:checked))
 ) {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 :is(
   .uf-select[data-scope="select"] [data-part="trigger"],
@@ -131,8 +131,8 @@
 ) :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content, .uf-icon, [data-part="icon"]),
 .uf-breadcrumb-label :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content, .uf-icon) {
   color: var(--uf-text-color, currentColor);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
 }
 :is(
   .uf-select[data-scope="select"] [data-part="trigger"]:is(:hover, [data-state="open"]),
@@ -143,8 +143,8 @@
   .uf-switcher[data-scope="switcher"]:is(:hover, :has([data-part="input"]:checked))
 ) :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content, .uf-icon, [data-part="icon"]) {
   color: var(--uf-text-color, currentColor);
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 /* Any clickable element: its label and glyph use that element's ink, not the
    text style. The :not([data-variant="muted"]) keeps a muted hint muted.
@@ -170,8 +170,8 @@
   .uf-text[data-scope]:not([data-variant="muted"])
 ) {
   color: var(--uf-text-color, currentColor);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
 }
 :is(
   button,
@@ -204,14 +204,14 @@
   .uf-text__content,
   .uf-text[data-scope]:not([data-variant="muted"])
 ) {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 .uf-command__trigger .uf-command__triggerLabel--placeholder:is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content),
 .uf-command__trigger .uf-command__triggerLabel--placeholder :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content),
 .uf-select__value--placeholder:is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content),
 .uf-select__value--placeholder :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content) {
   color: var(--uf-color-fg-muted);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
 }

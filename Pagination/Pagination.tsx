@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Pagination — page navigation with numbered buttons and a page-number picker. */
 import {
   forwardRef,
@@ -48,7 +49,7 @@ const POSITIVE = { integer: true, min: 1 } as const
 /** WebKit leaves buttons without an explicit tabIndex out of the Tab order. */
 const TABBABLE = { tabIndex: 0 } as const
 
-export interface PaginationProps extends Omit<
+export interface PaginationProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLElement>,
   | 'children'
   | 'dangerouslySetInnerHTML'
@@ -84,6 +85,7 @@ export interface PaginationProps extends Omit<
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(
   function Pagination(props, ref) {
     const {
+      controlHeight,
       page,
       defaultPage = 1,
       total = 0,
@@ -98,6 +100,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       onClick,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const pages = pageCount(
       readNumber('Pagination', 'total', total, 0, { integer: true, min: 0 }),
       readNumber('Pagination', 'pageSize', pageSize, 10, POSITIVE),
@@ -149,6 +152,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
 
     return (
       <nav
+        {...heightAttrs}
         aria-label={defaultRootLabels.nav}
         {...rest}
         ref={ref}

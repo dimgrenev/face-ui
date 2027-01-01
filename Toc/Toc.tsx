@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Toc — a table of contents: native links to the sections of the current document. */
 import {
   forwardRef,
@@ -27,7 +28,7 @@ export interface TocItem {
   level?: number
 }
 
-export interface TocProps extends Omit<
+export interface TocProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLElement>,
   | 'children'
   | 'dangerouslySetInnerHTML'
@@ -91,6 +92,7 @@ const followsHere = (event: MouseEvent) =>
 /** A table of contents: native links to the sections of this document, nested by level, with the current one marked. */
 export const Toc = forwardRef<HTMLElement, TocProps>(function Toc(props, ref) {
   const {
+    controlHeight,
     items,
     value,
     defaultValue = null,
@@ -101,6 +103,7 @@ export const Toc = forwardRef<HTMLElement, TocProps>(function Toc(props, ref) {
     onClick,
     ...rest
   } = props
+  const heightAttrs = useControlHeight(controlHeight)
   const entries = readFlatCollection<TocItem>(items, {
     component: 'Toc',
     key: (item) => item.value,
@@ -202,6 +205,7 @@ export const Toc = forwardRef<HTMLElement, TocProps>(function Toc(props, ref) {
 
   return (
     <nav
+      {...heightAttrs}
       aria-label={defaultRootLabels.nav}
       {...rest}
       ref={ref}

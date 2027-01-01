@@ -1,0 +1,232 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Radio / Model Quality",
+  "description": "Model Quality product scenario for the Radio component.",
+  "framework": "react",
+  "root": {
+    "type": "Radio",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "label": {
+        "$ref": "props.label"
+      },
+      "description": {
+        "$ref": "props.description"
+      },
+      "error": {
+        "$ref": "props.error"
+      },
+      "labelPosition": {
+        "$ref": "props.labelPosition"
+      },
+      "items": {
+        "$ref": "props.items"
+      },
+      "value": {
+        "$ref": "props.value"
+      },
+      "defaultValue": {
+        "$ref": "props.defaultValue"
+      },
+      "orientation": {
+        "$ref": "props.orientation"
+      },
+      "autoFocus": {
+        "$ref": "props.autoFocus"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      },
+      "aria-labelledby": {
+        "$ref": "props.aria-labelledby"
+      },
+      "disabled": {
+        "$ref": "props.disabled"
+      },
+      "form": {
+        "$ref": "props.form"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      },
+      "name": {
+        "$ref": "props.name"
+      },
+      "required": {
+        "$ref": "props.required"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "orientation": "vertical",
+      "defaultValue": "balanced",
+      "name": "model-quality",
+      "membrane": true,
+      "label": "Model quality",
+      "description": "Higher quality answers take longer.",
+      "items": [
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "quality",
+          "label": "Highest quality"
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "label",
+      "type": "any",
+      "required": false,
+      "description": "Visible name of the value. Empty content leaves naming to aria-label/aria-labelledby."
+    },
+    {
+      "name": "description",
+      "type": "any",
+      "required": false,
+      "description": "Help for entering the value, announced with the focused control."
+    },
+    {
+      "name": "error",
+      "type": "any",
+      "required": false,
+      "description": "Validation message; marks the field invalid unless aria-invalid is explicit. Dynamic errors are mirrored to a polite live region."
+    },
+    {
+      "name": "labelPosition",
+      "type": "select",
+      "required": false,
+      "description": "Label above the control, or at its inline start (stacks when narrow). Defaults to top.",
+      "options": [
+        "top",
+        "start"
+      ],
+      "defaultValue": "top"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": false,
+      "description": "Choices in navigation order; an item without a unique string `value`, or a group or separator, is dropped with a report."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled selection; `null`, or a value missing from `items`, checks nothing."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Uncontrolled initial selection, restored by form reset."
+    },
+    {
+      "name": "orientation",
+      "type": "select",
+      "required": false,
+      "description": "Stacks the items in a column or a row and sets aria-orientation; all four arrows move either way.",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "defaultValue": "vertical"
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "description": "Focuses the selected enabled item, else the first enabled one, on mount.",
+      "defaultValue": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group when there is no visible `label`."
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": "Ids of the elements that name the group; wins over `label` and `aria-label`."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disables every item; native inputs leave the tab order and form submission.",
+      "defaultValue": false
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "required": false,
+      "description": "Id of an external native form that owns every input."
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Shared outer spacing around each item; toggling it keeps the native inputs.",
+      "defaultValue": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Nonempty native group and FormData key; use a distinct name for each independent group in a form."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Require a selection before submission. Native group validation requires a nonempty name.",
+      "defaultValue": false
+    }
+  ],
+  "meta": {
+    "name": "Model Quality",
+    "component": "Radio",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Radio/Radio.tsx",
+    "contract": "Radio/Radio.json"
+  }
+}

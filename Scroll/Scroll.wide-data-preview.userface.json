@@ -1,0 +1,77 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Scroll / Wide Data Preview",
+  "description": "Wide Data Preview product scenario for the Scroll component.",
+  "framework": "react",
+  "root": {
+    "type": "Scroll",
+    "props": {
+      "children": {
+        "$ref": "props.children"
+      },
+      "orientation": {
+        "$ref": "props.orientation"
+      },
+      "height": {
+        "$ref": "props.height"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "orientation": "both",
+      "height": 180,
+      "aria-label": "Dataset preview",
+      "children": "timestamp,workspace,agent,model,input_tokens,output_tokens,latency_ms,status\n2026-07-10T09:41:00Z,production,research,gpt-5,2840,612,1842,completed\n2026-07-10T09:43:12Z,production,support,gpt-5-mini,1210,388,904,completed\n2026-07-10T09:44:05Z,staging,research,gpt-5,3920,1040,2511,completed\n2026-07-10T09:46:37Z,production,billing,gpt-5-mini,860,142,611,failed\n2026-07-10T09:48:20Z,production,research,gpt-5,2105,574,1693,completed\n2026-07-10T09:51:02Z,staging,support,gpt-5-mini,1544,402,1022,completed\n2026-07-10T09:53:48Z,production,research,gpt-5,4470,1288,2967,completed"
+    }
+  },
+  "controls": [
+    {
+      "name": "children",
+      "type": "any",
+      "required": false,
+      "description": "Content to scroll; text keeps its line breaks and wraps only while the content cannot scroll sideways."
+    },
+    {
+      "name": "orientation",
+      "type": "select",
+      "required": false,
+      "description": "Axes the content scrolls along; overflow along the other axis is clipped.",
+      "options": [
+        "vertical",
+        "horizontal",
+        "both"
+      ],
+      "defaultValue": "vertical"
+    },
+    {
+      "name": "height",
+      "type": "any",
+      "required": false,
+      "description": "Height of the box: a number or numeric string is pixels, or pass a CSS length. Wins over `style.height`; without it the box follows its content or layout."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the scrolling region; a tab stop without `aria-label` or `aria-labelledby` is named \"Scrollable content\"."
+    }
+  ],
+  "meta": {
+    "name": "Wide Data Preview",
+    "component": "Scroll",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Scroll/Scroll.tsx",
+    "contract": "Scroll/Scroll.json"
+  }
+}

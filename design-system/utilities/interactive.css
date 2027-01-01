@@ -14,25 +14,27 @@
   align-items: center;
   gap: var(--uf-control-gap);
   justify-content: flex-start;
-  background: var(--uf-color-black-0);
+  --uf-row-button-bg: var(--uf-color-surface-clear);
+  --uf-row-button-hover-bg: var(--uf-color-hover-bg);
+  background: var(--uf-row-button-bg);
   border: none;
   border-radius: var(--uf-radius-sm);
   cursor: pointer;
-  color: var(--uf-color-foreground);
+  color: var(--uf-type-control-color);
   text-decoration: none;
 }
 
 .uf-row-button:hover {
-  background: var(--uf-color-hover);
-  font-weight: var(--uf-font-weight-bold);
+  background: var(--uf-row-button-hover-bg);
+  font-weight: var(--uf-type-control-weight-emphasis);
 }
 
 .uf-row-button[aria-current="true"],
 .uf-row-button[aria-selected="true"],
 .uf-row-button[data-active="true"],
 .uf-row-button--active {
-  background: var(--uf-color-hover);
-  font-weight: var(--uf-font-weight-normal);
+  background: var(--uf-row-button-hover-bg);
+  font-weight: var(--uf-type-control-weight);
 }
 
 .uf-row-button:focus-visible {
@@ -54,21 +56,23 @@
   height: var(--uf-control-height);
   padding: 0 var(--uf-control-pad-text);
   padding-left: var(--uf-control-pad-icon);
-  background: var(--uf-color-panel);
+  --uf-cart-button-bg: var(--uf-color-panel);
+  --uf-cart-button-hover-bg: var(--uf-color-hover-bg);
+  background: var(--uf-cart-button-bg);
   border: none;
   border-radius: var(--uf-radius-sm);
   display: inline-flex;
   align-items: center;
   gap: var(--uf-control-gap);
   cursor: pointer;
-  color: var(--uf-color-foreground);
+  color: var(--uf-type-control-color);
   text-decoration: none;
-  font-weight: var(--uf-font-weight-normal);
+  font-weight: var(--uf-type-control-weight);
 }
 
 .uf-cart-button:hover {
-  background: var(--uf-color-hover);
-  font-weight: var(--uf-font-weight-bold);
+  background: var(--uf-cart-button-hover-bg);
+  font-weight: var(--uf-type-control-weight-emphasis);
 }
 
 /* Utility: always use the same background as "hover state" for default interactive controls */

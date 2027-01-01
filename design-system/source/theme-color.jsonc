@@ -8,11 +8,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-24)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 33.333333%, var(--uf-theme-fg-4))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-24)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 42.857143%, var(--uf-theme-fg-4))"
         }
       ]
     },
@@ -22,11 +22,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-32)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 66.666667%, var(--uf-theme-fg-4))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-32)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 71.428571%, var(--uf-theme-fg-4))"
         }
       ]
     },
@@ -36,11 +36,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-38)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 91.666667%, var(--uf-theme-fg-4))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-38)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 92.857143%, var(--uf-theme-fg-4))"
         }
       ]
     },
@@ -50,11 +50,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-44)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-6) 21.052632%, var(--uf-theme-fg-5))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-44)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-6) 25%, var(--uf-theme-fg-5))"
         }
       ]
     },
@@ -64,11 +64,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-50)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-6) 52.631579%, var(--uf-theme-fg-5))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-50)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-6) 62.5%, var(--uf-theme-fg-5))"
         }
       ]
     },
@@ -78,11 +78,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-56)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-6) 84.210526%, var(--uf-theme-fg-5))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-56)"
+          "value": "var(--uf-theme-fg-6)"
         }
       ]
     },
@@ -92,11 +92,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-62)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-7) 60%, var(--uf-theme-fg-6))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-62)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-7) 75%, var(--uf-theme-fg-6))"
         }
       ]
     },
@@ -105,12 +105,8 @@
       "name": "--uf-theme-data-orange-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-68)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-68)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-fg-8) 50%, var(--uf-theme-fg-7))"
         }
       ]
     },
@@ -119,12 +115,8 @@
       "name": "--uf-theme-data-pink",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-74)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-74)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-fg-9) 25%, var(--uf-theme-fg-8))"
         }
       ]
     },
@@ -133,12 +125,8 @@
       "name": "--uf-theme-data-purple",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-80)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-80)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-9)"
         }
       ]
     },
@@ -147,12 +135,8 @@
       "name": "--uf-theme-data-purple-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-86)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-86)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-fg-12) 50%, var(--uf-theme-fg-11))"
         }
       ]
     },
@@ -161,12 +145,8 @@
       "name": "--uf-theme-data-rose",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-92)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-92)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-data-success) 33.333333%, var(--uf-theme-fg-12))"
         }
       ]
     },
@@ -189,12 +169,8 @@
       "name": "--uf-theme-data-teal",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-72)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-72)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-8)"
         }
       ]
     },
@@ -203,12 +179,8 @@
       "name": "--uf-theme-data-violet",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-12)"
         }
       ]
     },
@@ -217,12 +189,8 @@
       "name": "--uf-theme-active",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-12)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-8)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-3)"
         }
       ]
     },
@@ -231,12 +199,8 @@
       "name": "--uf-theme-hover",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-8)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-6)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-2)"
         }
       ]
     },
@@ -245,12 +209,8 @@
       "name": "--uf-theme-accent-hover",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-10)"
         }
       ]
     },
@@ -259,12 +219,8 @@
       "name": "--uf-theme-primary-hover-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-10)"
         }
       ]
     },
@@ -274,11 +230,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-16)"
+          "value": "var(--uf-theme-surface-emphasis)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-14)"
+          "value": "var(--uf-theme-surface-emphasis)"
         }
       ]
     },
@@ -288,11 +244,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-92)"
+          "value": "var(--uf-theme-fg-11)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "value": "var(--uf-theme-fg-10)"
         }
       ]
     },
@@ -302,11 +258,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-68)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-8) 50%, var(--uf-theme-fg-7))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-60)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-7) 50%, var(--uf-theme-fg-6))"
         }
       ]
     },
@@ -315,12 +271,8 @@
       "name": "--uf-theme-active-text",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-12)"
         }
       ]
     },
@@ -329,12 +281,8 @@
       "name": "--uf-theme-primary",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-12)"
         }
       ]
     },
@@ -343,12 +291,8 @@
       "name": "--uf-theme-primary-fg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-contrast)"
         }
       ]
     },
@@ -357,12 +301,8 @@
       "name": "--uf-theme-success",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-12)"
         }
       ]
     },
@@ -371,12 +311,8 @@
       "name": "--uf-theme-success-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-16)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-12)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-4)"
         }
       ]
     },
@@ -385,12 +321,8 @@
       "name": "--uf-theme-success-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-contrast)"
         }
       ]
     },
@@ -399,12 +331,8 @@
       "name": "--uf-theme-error",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-11)"
         }
       ]
     },
@@ -414,11 +342,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-20)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 16.666667%, var(--uf-theme-fg-4))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-16)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 14.285714%, var(--uf-theme-fg-4))"
         }
       ]
     },
@@ -427,12 +355,8 @@
       "name": "--uf-theme-error-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-contrast)"
         }
       ]
     },
@@ -441,12 +365,8 @@
       "name": "--uf-theme-warning",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-72)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-72)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-8)"
         }
       ]
     },
@@ -456,11 +376,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-14)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-4) 50%, var(--uf-theme-fg-3))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-12)"
+          "value": "var(--uf-theme-fg-4)"
         }
       ]
     },
@@ -469,12 +389,8 @@
       "name": "--uf-theme-warning-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-contrast)"
         }
       ]
     },
@@ -484,11 +400,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-60)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-7) 20%, var(--uf-theme-fg-6))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-60)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-7) 50%, var(--uf-theme-fg-6))"
         }
       ]
     },
@@ -497,12 +413,8 @@
       "name": "--uf-theme-info-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-12)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-10)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-3)"
         }
       ]
     },
@@ -511,12 +423,8 @@
       "name": "--uf-theme-info-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-100)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-contrast)"
         }
       ]
     },
@@ -526,11 +434,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-96)"
+          "value": "var(--uf-theme-bg-1)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "value": "var(--uf-theme-bg-1)"
         }
       ]
     },
@@ -540,11 +448,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-96)"
+          "value": "var(--uf-theme-bg-1)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "value": "var(--uf-theme-bg-1)"
         }
       ]
     },
@@ -554,11 +462,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-96)"
+          "value": "var(--uf-theme-bg-3)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "value": "var(--uf-theme-bg-3)"
         }
       ]
     },
@@ -568,11 +476,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-20)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 16.666667%, var(--uf-theme-fg-4))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-12)"
+          "value": "var(--uf-theme-fg-4)"
         }
       ]
     },
@@ -582,11 +490,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-24)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 33.333333%, var(--uf-theme-fg-4))"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-24)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 42.857143%, var(--uf-theme-fg-4))"
         }
       ]
     },
@@ -595,12 +503,8 @@
       "name": "--uf-theme-border-subtle",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-8)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-6)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-2)"
         }
       ]
     },
@@ -609,12 +513,8 @@
       "name": "--uf-theme-ring",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-88)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-88)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-10)"
         }
       ]
     },
@@ -624,11 +524,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-40)"
+          "value": "var(--uf-theme-fg-5)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-42)"
+          "value": "color-mix(in srgb, var(--uf-theme-fg-6) 12.5%, var(--uf-theme-fg-5))"
         }
       ]
     },
@@ -638,11 +538,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-80)"
+          "value": "var(--uf-color-black-60)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-80)"
+          "value": "var(--uf-color-black-60)"
         }
       ]
     },
@@ -652,11 +552,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-96)"
+          "value": "var(--uf-theme-bg-3)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "value": "var(--uf-theme-bg-3)"
         }
       ]
     },
@@ -665,12 +565,8 @@
       "name": "--uf-theme-overlay-header-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-black-0)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-0)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-0)"
         }
       ]
     },
@@ -680,11 +576,11 @@
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-12)"
+          "value": "var(--uf-theme-fg-3)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-4)"
+          "value": "var(--uf-theme-fg-1)"
         }
       ]
     },
@@ -718,7 +614,205 @@
     },
     {
       "sheet": "theme",
+      "name": "--uf-theme-strip-lightness",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "1"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
       "name": "--uf-theme-type-quiet",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-7)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-type-rest",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-9)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-type-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-12)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-bg-0",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-color-white-10) round(nearest, calc(r * alpha), 1) round(nearest, calc(g * alpha), 1) round(nearest, calc(b * alpha), 1) / 1)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-bg-1",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-color-white-8) round(nearest, calc(r * alpha), 1) round(nearest, calc(g * alpha), 1) round(nearest, calc(b * alpha), 1) / 1)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-bg-2",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-color-white-7) round(nearest, calc(r * alpha), 1) round(nearest, calc(g * alpha), 1) round(nearest, calc(b * alpha), 1) / 1)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "rgb(from var(--uf-color-black-4) round(nearest, calc(r * alpha + 255 * (1 - alpha)), 1) round(nearest, calc(g * alpha + 255 * (1 - alpha)), 1) round(nearest, calc(b * alpha + 255 * (1 - alpha)), 1) / 1)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-bg-3",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-black-96)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-0",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-black-0)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-0)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-1",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-4)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-4)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-2",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-8)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-6)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-3",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-12)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-8)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-4",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-16)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-12)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-5",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-40)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-40)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-6",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-59)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-56)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-7",
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
@@ -732,7 +826,21 @@
     },
     {
       "sheet": "theme",
-      "name": "--uf-theme-type-rest",
+      "name": "--uf-theme-fg-8",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-72)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-72)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-9",
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
@@ -746,15 +854,409 @@
     },
     {
       "sheet": "theme",
-      "name": "--uf-theme-type-emphasis",
+      "name": "--uf-theme-fg-10",
       "variants": [
         {
           "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-100)"
+          "value": "var(--uf-color-white-82)"
         },
         {
           "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-82)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-11",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-84)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-84)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-fg-12",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-white-88)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-black-88)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-on-contrast",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-color-black-88)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-white-88)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-sidebar-tint",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-3)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-theme-fg-1)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-divider-active",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-4)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "color-mix(in srgb, var(--uf-theme-fg-5) 42.857143%, var(--uf-theme-fg-4))"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-surface-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-4)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-empty-workspace",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='dark']",
           "value": "var(--uf-color-black-100)"
+        },
+        {
+          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-on-media",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-white-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-on-media-muted",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-white-64)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-media-scrim-soft",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-black-16)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-media-scrim-strong",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-black-64)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-media-outline",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-black-40)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-text-dim",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 30%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-text-disabled",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 40%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-text-quiet",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 54%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-text-muted",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 64%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-text-supporting",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 70%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-surface-wash",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 4%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-surface-tint",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 8%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-surface-highlight",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 12%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-border-faint",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 7%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-border-muted",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 10%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-border-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-foreground) 18%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-on-media-dark",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-black-100)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-media-outline-strong",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-black-53)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-scrim-compact",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-black-9)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-checker-dark",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-on-media) 53.333333%, var(--uf-theme-on-media-dark))"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-checker-light",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-on-media) 73.333333%, var(--uf-theme-on-media-dark))"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-inverse-control",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-theme-fg-1) calc(255 - r) calc(255 - g) calc(255 - b) / alpha)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-inverse-hover",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-theme-fg-2) calc(255 - r) calc(255 - g) calc(255 - b) / alpha)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-inverse-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "rgb(from var(--uf-theme-fg-4) calc(255 - r) calc(255 - g) calc(255 - b) / alpha)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-chrome-hover",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-type-emphasis) 10%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-inverse-chrome-hover",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-on-contrast) 10%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-chrome-grid",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-type-emphasis) 6%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-inverse-chrome-grid",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-on-contrast) 6%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-chrome-caption",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-type-emphasis) 65%, transparent)"
+        }
+      ]
+    },
+    {
+      "sheet": "theme",
+      "name": "--uf-theme-inverse-chrome-caption",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "color-mix(in srgb, var(--uf-theme-on-contrast) 65%, transparent)"
         }
       ]
     }

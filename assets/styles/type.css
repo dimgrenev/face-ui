@@ -1,3 +1,24 @@
-/* Type role notes live with the tokens.
-   Control weight is owned by interaction.css, because that file is imported
-   last and is the rule that actually wins on .uf-control and .uf-option. */
+/* Standalone typography helpers share Text's roles. The component and
+   interaction styles follow, so explicit variants and control states win.
+   Body text uses the registered weight axis via font-weight. Setting wght
+   on prose would mask a descendant's own weight (e.g. strong or code). */
+.uf-text-body,
+.uf-text-section {
+  font-family: var(--uf-font-family-base);
+  font-feature-settings: var(--uf-text-font-feature-settings);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: var(--uf-text-letter-spacing, var(--uf-control-letter-spacing));
+  font-weight: var(--uf-text-font-weight, var(--uf-font-weight));
+}
+.uf-text-body {
+  font-size: var(--uf-text-font-size, var(--uf-text-size-font-size, var(--uf-text-body-size, var(--uf-control-font-size))));
+  line-height: var(--uf-text-line-height, var(--uf-text-body-line-height, var(--uf-control-line-height)));
+  color: var(--uf-text-color, var(--uf-type-text-color));
+}
+.uf-text-section {
+  font-size: var(--uf-text-section-size);
+  line-height: var(--uf-text-section-line-height);
+  opacity: var(--uf-text-section-opacity);
+}

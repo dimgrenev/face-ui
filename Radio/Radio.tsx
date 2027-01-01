@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Radio — a field of native radio inputs for one choice among visible items. */
 import {
   forwardRef,
@@ -57,7 +58,8 @@ export interface RadioItem
 }
 
 interface RadioBaseProps
-  extends FieldProps,
+  extends ControlSizing,
+    FieldProps,
     Omit<
       HTMLAttributes<HTMLDivElement>,
       | 'children'
@@ -109,6 +111,7 @@ export type RadioProps = RadioBaseProps &
 /** A field of native radio inputs for one choice among visible items. */
 export const Radio = forwardRef<HTMLDivElement, RadioProps>(function Radio(
   {
+    controlHeight,
     items,
     value,
     defaultValue,
@@ -137,6 +140,7 @@ export const Radio = forwardRef<HTMLDivElement, RadioProps>(function Radio(
   },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   const collection = readFlatCollection<RadioItem>(items, {
     component: 'Radio',
     key: (item) => item.value,
@@ -197,6 +201,7 @@ export const Radio = forwardRef<HTMLDivElement, RadioProps>(function Radio(
 
   return (
     <div
+      {...heightAttrs}
       {...nativeProps}
       {...field.controlProps}
       {...field.rootProps}

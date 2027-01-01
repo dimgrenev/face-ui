@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Navigation — the main links of a site or app in a bar, with dropdowns; a sheet on narrow screens. */
 import {
   forwardRef,
@@ -68,7 +70,8 @@ export interface NavigationItem extends Omit<NavigationLink, 'items'> {
 export type NavigationLabels = Pick<CommonLabels, 'open' | 'close'>
 
 export interface NavigationProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLElement>,
     | 'children'
     | 'role'
@@ -145,6 +148,7 @@ function renderIcon(icon: ReactNode) {
 export const Navigation = forwardRef<HTMLElement, NavigationProps>(
   function Navigation(props, ref) {
     const {
+      controlHeight,
       items,
       value,
       defaultValue = null,
@@ -158,6 +162,7 @@ export const Navigation = forwardRef<HTMLElement, NavigationProps>(
       className,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const strings = resolveLabels(defaultLabels, labels, 'Navigation')
 
     // Items: the bar's own items open dropdowns of links and groups of links; nothing nests deeper.
@@ -390,6 +395,7 @@ export const Navigation = forwardRef<HTMLElement, NavigationProps>(
 
     const root = {
       'aria-label': defaultRootLabels.nav,
+      ...heightAttrs,
       ...rest,
       ...part('root'),
       ref: rootRefs,
@@ -528,33 +534,35 @@ export const Navigation = forwardRef<HTMLElement, NavigationProps>(
                     </span>
                   </button>
                 </Membrane>
-                <div
-                  {...getCardSurfaceProps({
-                    variant: 'default',
-                    padding: 'membrane',
-                    radius: 'md',
-                    border: true,
-                    hoverable: false,
-                    fullWidth: false,
-                    className: 'uf-navigation-content uf-surface-stable',
-                  })}
-                  {...part('content')}
-                  id={contentId(key)}
-                  data-state={isOpen ? 'open' : 'closed'}
-                  hidden={!isOpen}
-                >
-                  <ul
-                    className="uf-navigation-menu"
-                    onKeyDown={menuFocus.root.onKeyDown}
-                    onFocus={menuFocus.root.onFocus}
-                    onBlur={menuFocus.root.onBlur}
-                  >
-                    {renderEntries(key, {
-                      roving: isOpen ? menuFocus : undefined,
-                      after: close,
+                <Reveal open={isOpen} side="bottom" keepMounted>
+                  <div
+                    {...getCardSurfaceProps({
+                      variant: 'default',
+                      padding: 'membrane',
+                      radius: 'md',
+                      border: true,
+                      hoverable: false,
+                      fullWidth: false,
+                      className: 'uf-navigation-content uf-surface-stable',
                     })}
-                  </ul>
-                </div>
+                    {...part('content')}
+                    id={contentId(key)}
+                    data-state={isOpen ? 'open' : 'closed'}
+                    hidden={!isOpen}
+                  >
+                    <ul
+                      className="uf-navigation-menu"
+                      onKeyDown={menuFocus.root.onKeyDown}
+                      onFocus={menuFocus.root.onFocus}
+                      onBlur={menuFocus.root.onBlur}
+                    >
+                      {renderEntries(key, {
+                        roving: isOpen ? menuFocus : undefined,
+                        after: close,
+                      })}
+                    </ul>
+                  </div>
+                </Reveal>
               </li>
             )
           })}

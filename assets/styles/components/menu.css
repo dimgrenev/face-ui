@@ -12,16 +12,13 @@
   margin-top: var(--uf-spacing-1);
   z-index: var(--uf-z-dropdown);
   padding: 0;
-  background: var(--uf-color-black-0);
+  background: var(--uf-menu-clear-bg);
   border: none;
   border-radius: 0;
   box-shadow: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear var(--face-runtime-transition-duration-exit);
 }
 .uf-menu {
   position: relative;
@@ -50,13 +47,6 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear 0s;
-}
-.uf-menu-contentMembrane {
-  display: flex;
-  width: 100%;
 }
 :where(.uf-menu-contentPanel.uf-card[data-scope]) {
   --uf-surface-pad-block: var(--uf-dropdown-surface-padding);
@@ -77,9 +67,6 @@
   transform: translateY(var(--uf-overlay-enter-y)) scale(var(--uf-overlay-enter-scale));
   transform-origin: top center;
   opacity: 0;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter);
 }
 .uf-menu-content[data-scope][data-surface="sheet"] .uf-menu-contentPanel {
   max-height: min(70vh, calc(100vh - var(--uf-menu-sheet-gap) - env(safe-area-inset-bottom, 0)));
@@ -89,6 +76,12 @@
 .uf-menu-content[data-scope][data-state="open"] .uf-menu-contentPanel {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+.uf-menu-contentPanel > .uf-menu-list {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 /* The list takes focus only as a starting point for keys after a pointer open; items show the ring. */
 .uf-menu-content .uf-menu-list[data-scope][data-part]:focus {
@@ -102,7 +95,7 @@
 }
 .uf-menu-item:hover,
 .uf-menu-item[data-highlighted] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-menu-hover-bg);
 }
 .uf-menu-item[data-tone="destructive"] {
   --uf-text-color: var(--uf-color-destructive);
@@ -139,19 +132,6 @@
   line-height: var(--uf-type-small-line-height);
   color: var(--uf-color-fg-muted);
   font-weight: var(--uf-type-small-weight);
-}
-/* The surface mounts open, so its entrance starts from the closed look. */
-@starting-style {
-  .uf-menu-content[data-scope][data-state="open"] {
-    opacity: 0;
-  }
-  .uf-menu-content[data-scope][data-state="open"] .uf-menu-contentPanel {
-    opacity: 0;
-    transform: translateY(var(--uf-overlay-enter-y)) scale(var(--uf-overlay-enter-scale));
-  }
-  .uf-menu-content[data-scope][data-surface="sheet"][data-state="open"] .uf-menu-contentPanel {
-    transform: translateY(var(--uf-menu-sheet-enter-y));
-  }
 }
 
 /* A label slot renders a Text; the slot's own typography wins, so the Text

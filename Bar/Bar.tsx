@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { createAnatomy } from '../assets/anatomy'
 import { cn } from '../assets/utils'
@@ -17,7 +18,7 @@ type BarNativeProps = Omit<
   'children' | 'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
 >
 
-export interface BarProps extends BarNativeProps {
+export interface BarProps extends ControlSizing, BarNativeProps {
   /** Content and sections, rendered in the authored order. */
   children?: SlotContent
   /** Layout direction. */
@@ -63,11 +64,13 @@ export const BarSection = forwardRef<HTMLDivElement, BarSectionProps>(
 )
 
 const BarRoot = forwardRef<HTMLDivElement, BarProps>(function Bar(
-  { orientation = 'horizontal', children, className, ...rest },
+  { controlHeight, orientation = 'horizontal', children, className, ...rest },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   return (
     <div
+      {...heightAttrs}
       ref={ref}
       {...barAnatomy.getPartAttrs('root')}
       aria-orientation={rest.role === 'toolbar' ? orientation : undefined}

@@ -266,7 +266,9 @@ test('popover fits its options independently of either trigger width', { tag: ['
     await trigger.click()
     await expect(panel).toHaveCSS('width', '160px')
     const option = page.getByRole('option', { name: 'Авто · Light' })
-    expect((await option.boundingBox())!.height).toEqual((await page.getByRole('option', { name: 'Dark' }).boundingBox())!.height)
+    // Compare layout heights independently of the opening transform.
+    const singleLine = page.getByRole('option', { name: 'Dark' })
+    await expect(option).toHaveCSS('height', await singleLine.evaluate(node => getComputedStyle(node).height))
     await page.keyboard.press('Escape')
   }
   await render(page, { surface: 'popover', style: { width: 96 },
@@ -488,6 +490,8 @@ test('a narrow side popup leaves its trigger exposed after mouse hover', { tag: 
     await expect(row).toBeInViewport()
     await field.click()
     await expect(page.getByRole('listbox')).toBeVisible()
+    await page.locator('.uf-select__content').evaluate(node =>
+      Promise.allSettled(node.getAnimations().map(motion => motion.finished)))
     const trigger = (await field.boundingBox())!,
       panel = (await page.locator('.uf-select__content').boundingBox())!
     expect(
@@ -908,4 +912,28 @@ test.describe('§5 #4/#10: interactive validation reports a required select', ()
     await expect(error).toHaveCount(0)
     await expect(field).not.toHaveAttribute('aria-invalid')
   })
+})
+
+test('a selector near the bottom opens upward and retreats toward the selector on Escape', { tag: ['@layout', '@focus'] }, async ({ page }) => {
+  await render(page, { surface: 'popover' })
+  await page.addStyleTag({ content: '#form { position: fixed; bottom: 8px; left: 80px; width: 220px; }' })
+  const trigger = page.getByRole('combobox')
+  const panel = page.locator('.uf-select__content')
+  const offset = (time: number) => panel.evaluate((node, at) => {
+    const motion = node.getAnimations().find(animation => animation.id === 'uf-reveal')!
+    motion.pause()
+    motion.currentTime = at
+    const y = parseFloat(getComputedStyle(node).translate.split(' ')[1])
+    motion.finish()
+    return y
+  }, time)
+  await trigger.click()
+  await expect(panel).toHaveAttribute('data-side', 'top')
+  const from = await offset(0)
+  expect(from).toBeGreaterThan(0)
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveAttribute('inert')
+  await expect(trigger).toBeFocused()
+  expect(await offset(100)).toBeGreaterThan(from / 2)
+  await expect(panel).toHaveCount(0)
 })

@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /**
  * Carousel — slides shown one position at a time.
  *
@@ -62,7 +63,8 @@ export interface CarouselLabels
 }
 
 export interface CarouselProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLDivElement>,
     | 'children'
     | 'dangerouslySetInnerHTML'
@@ -192,6 +194,7 @@ function slidesOf(children: SlotContent) {
 export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
   function Carousel(props, ref) {
     const {
+      controlHeight,
       children,
       index,
       defaultIndex = 0,
@@ -212,6 +215,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       onPointerLeave,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const text = resolveLabels(defaultLabels, labels, 'Carousel')
     const slides = slidesOf(children)
     const count = slides.length
@@ -394,6 +398,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
     return (
       <div
+        {...heightAttrs}
         {...rest}
         {...part('root')}
         ref={composedRef}

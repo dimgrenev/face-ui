@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Markdown",
   "description": "Renders a Markdown source as sanitized HTML: GitHub Flavored Markdown by default, raw HTML only through an allowlist.",
@@ -262,5 +262,6 @@
       "Code"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

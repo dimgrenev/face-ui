@@ -12,6 +12,7 @@
 }
 .uf-overflow-label[data-uf-overflow-wrap] { white-space: inherit; }
 .uf-overflow-label[data-uf-overflow="fade"] {
+  --uf-overflow-inline-fade: var(--uf-text-overflow-fade-width, calc(1em + var(--uf-text-edge-inset)));
   box-sizing: content-box;
   padding-inline: var(--uf-overflow-outset-start, 0px) var(--uf-overflow-outset-end, 0px);
   margin-inline: calc(-1 * var(--uf-overflow-outset-start, 0px)) calc(-1 * var(--uf-overflow-outset-end, 0px));
@@ -31,7 +32,7 @@
 /* Root captions keep the first glyph opaque at the normal reading origin. */
 .uf-overflow-label.uf-overflow-mask[data-uf-overflow-start] {
   --uf-overflow-start-limit: var(--uf-overflow-outset-start, 0px);
-  --uf-overflow-mask-start: min(var(--uf-text-overflow-fade-width, 1em), var(--uf-overflow-start-limit));
+  --uf-overflow-mask-start: min(var(--uf-overflow-inline-fade), var(--uf-overflow-start-limit));
 }
 /* Nested Tile and Button labels need room inside the caption when the icon
    consumes the outset. Level zero keeps the measured outset. At any positive

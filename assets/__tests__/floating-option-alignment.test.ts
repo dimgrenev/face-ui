@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { alignFloatingOption } from '../adapters/react/floating-option-alignment'
+import { alignFloatingOption } from '../adapters/react/floating/option-alignment'
 
 const layout = { contentHeight: 232, minimumTop: 8, maximumTop: 560, optionCenterOffsets: [20, 51, 89, 126, 164, 210] }
 it('faces the first real row near the viewport top, including asymmetric padding', () => {

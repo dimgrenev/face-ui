@@ -5,7 +5,7 @@ import { CheckboxPreview, userfaceExample as checkboxExample } from '../../../..
 import { DatePreview, userfaceExample as dateExample } from '../../../../Date/Date.preview'
 import { PaginationPreview, userfaceExample as paginationExample } from '../../../../Pagination/Pagination.preview'
 import { TocPreview, userfaceExample as tocExample } from '../../../../Toc/Toc.preview'
-import checkbox from '../../../../Checkbox/Checkbox.partial-selection.face.json'
+import checkbox from '../../../../Checkbox/Checkbox.partial-selection.userface.json'
 import date from '../../../../Date/Date.json'
 import pagination from '../../../../Pagination/Pagination.json'
 import toc from '../../../../Toc/Toc.json'

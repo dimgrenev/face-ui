@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Table",
   "description": "A data table: sortable columns, row selection, row actions, and resizable, sticky columns.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "aria-label": {
       "type": "string",
       "required": false,
@@ -355,5 +374,6 @@
       "Card"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

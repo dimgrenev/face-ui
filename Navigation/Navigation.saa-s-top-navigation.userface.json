@@ -1,0 +1,195 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Navigation / SaaS Top Navigation",
+  "description": "SaaS Top Navigation product scenario for the Navigation component.",
+  "framework": "react",
+  "root": {
+    "type": "Navigation",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "items": {
+        "$ref": "props.items"
+      },
+      "value": {
+        "$ref": "props.value"
+      },
+      "defaultValue": {
+        "$ref": "props.defaultValue"
+      },
+      "surface": {
+        "$ref": "props.surface"
+      },
+      "open": {
+        "$ref": "props.open"
+      },
+      "defaultOpen": {
+        "$ref": "props.defaultOpen"
+      },
+      "trigger": {
+        "$ref": "props.trigger"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "surface": "inline",
+      "aria-label": "Main",
+      "defaultValue": "dashboard",
+      "items": [
+        {
+          "value": "dashboard",
+          "label": "Dashboard",
+          "href": "#dashboard"
+        },
+        {
+          "value": "projects",
+          "label": "Projects",
+          "items": [
+            {
+              "value": "active",
+              "label": "Active projects",
+              "href": "#active"
+            },
+            {
+              "value": "archived",
+              "label": "Archived projects",
+              "href": "#archived"
+            },
+            {
+              "type": "group",
+              "label": "Templates",
+              "items": [
+                {
+                  "value": "starter",
+                  "label": "Starter kits",
+                  "href": "#starter"
+                },
+                {
+                  "value": "shared",
+                  "label": "Shared with me",
+                  "href": "#shared"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "value": "analytics",
+          "label": "Analytics",
+          "href": "#analytics"
+        },
+        {
+          "value": "settings",
+          "label": "Settings",
+          "href": "#settings"
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": false,
+      "description": "The bar's items in order; an item repeating an earlier value is dropped."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Value of the current page's item, marked `aria-current=\"page\"`; `null` marks none, and an unknown value marks none."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Current item on mount when `value` is not set; read once.",
+      "defaultValue": null
+    },
+    {
+      "name": "surface",
+      "type": "select",
+      "required": false,
+      "description": "`inline` shows the bar; `sheet` shows a trigger that opens the items in a bottom sheet; `auto` is a sheet below 900px.",
+      "options": [
+        "auto",
+        "inline",
+        "sheet"
+      ],
+      "defaultValue": "auto"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the sheet is open; only a sheet surface opens, and leaving it closes an uncontrolled sheet."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the sheet is open on mount when `open` is not set; read once.",
+      "defaultValue": false
+    },
+    {
+      "name": "trigger",
+      "type": "any",
+      "required": false,
+      "description": "Element that opens the sheet, keeping its own props; text renders as a Button. Default: an icon button named `labels.open`."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the navigation landmark (default \"Main\") and titles the sheet."
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Strings Navigation renders itself: `open` names the default sheet trigger, `close` the sheet's close button."
+    }
+  ],
+  "meta": {
+    "name": "SaaS Top Navigation",
+    "component": "Navigation",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Navigation/Navigation.tsx",
+    "contract": "Navigation/Navigation.json"
+  }
+}

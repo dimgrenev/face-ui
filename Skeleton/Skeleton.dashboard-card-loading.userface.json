@@ -1,0 +1,66 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Skeleton / Dashboard Card Loading",
+  "description": "Dashboard Card Loading product scenario for the Skeleton component.",
+  "framework": "react",
+  "root": {
+    "type": "Skeleton",
+    "props": {
+      "shape": {
+        "$ref": "props.shape"
+      },
+      "width": {
+        "$ref": "props.width"
+      },
+      "height": {
+        "$ref": "props.height"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "shape": "rect",
+      "height": 160
+    }
+  },
+  "controls": [
+    {
+      "name": "shape",
+      "type": "select",
+      "required": false,
+      "description": "What it stands in for: `text` a line of text, painted where a one-line Text puts its glyphs; `rect` a block as wide as its column and one control tall; `circle` an avatar one control across.",
+      "options": [
+        "rect",
+        "circle",
+        "text"
+      ],
+      "defaultValue": "text"
+    },
+    {
+      "name": "width",
+      "type": "any",
+      "required": false,
+      "description": "Width it paints: a number or numeric string is pixels, or pass a CSS length. Wins over `style.width`; a circle given only a width is as tall."
+    },
+    {
+      "name": "height",
+      "type": "any",
+      "required": false,
+      "description": "Height it paints: a number or numeric string is pixels, or pass a CSS length. Wins over `style.height`; a circle given only a height is as wide."
+    }
+  ],
+  "meta": {
+    "name": "Dashboard Card Loading",
+    "component": "Skeleton",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Skeleton/Skeleton.tsx",
+    "contract": "Skeleton/Skeleton.json"
+  }
+}

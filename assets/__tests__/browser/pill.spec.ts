@@ -75,8 +75,13 @@ test('pill outsets belong to text ends and preserve membrane gaps and adaptive w
   await expect(searchShell).toHaveAttribute('data-uf-pill-active','')
   const inputGeometry=await search.evaluate(node=>{
     const shell=node.parentElement!,css=getComputedStyle(node),s=getComputedStyle(shell)
+    const measure=document.createElement('i')
+    measure.style.cssText='position:absolute;width:var(--uf-control-pad-text)'
+    shell.append(measure)
+    const base=measure.getBoundingClientRect().width
+    measure.remove()
     return{start:s.getPropertyValue('--uf-pill-extra-start'),end:s.getPropertyValue('--uf-pill-extra-end'),
-      textEnd:parseFloat(css.paddingInlineEnd),base:parseFloat(css.getPropertyValue('--uf-control-pad-text')),
+      textEnd:parseFloat(css.paddingInlineEnd),base,
       iconInset:parseFloat(getComputedStyle(shell.querySelector('.uf-input__icon')!).insetInlineStart),top:parseFloat(css.paddingTop)}
   })
   expect(inputGeometry.start).toBe('0px');expect(inputGeometry.end).toBe('2px')

@@ -12,7 +12,7 @@
   aspect-ratio: 1;
   border-radius: var(--uf-radius-full);
   overflow: hidden;
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-avatar-hover-bg);
   color: var(--uf-color-fg-muted);
   font-weight: var(--uf-type-small-weight);
   font-size: var(--uf-type-small-size);

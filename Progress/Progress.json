@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Progress",
   "description": "Completion of a task of known or unknown duration, drawn as a linear bar or a circular ring.",
@@ -226,5 +226,6 @@
       "Meter"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

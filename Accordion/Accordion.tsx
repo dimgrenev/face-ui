@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /**
  * Accordion — stacked disclosure sections; a single item works as a collapsible.
  *
@@ -42,7 +44,7 @@ export interface AccordionItem {
   region?: boolean
 }
 
-export interface AccordionProps extends Omit<
+export interface AccordionProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   | 'children'
   | 'dangerouslySetInnerHTML'
@@ -100,6 +102,7 @@ function renderContentNode(node: ReactNode): ReactNode {
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
   function Accordion(
     {
+      controlHeight,
       items,
       icon,
       expanded,
@@ -117,6 +120,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
     },
     ref,
   ) {
+    const heightAttrs = useControlHeight(controlHeight)
     const collection = readFlatCollection<AccordionItem>(items, {
       component: 'Accordion',
       key: (item) => item.value,
@@ -162,6 +166,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 
     return (
       <div
+        {...heightAttrs}
         {...nativeProps}
         ref={ref}
         data-scope="accordion"
@@ -227,34 +232,36 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                   </span>
                 </button>
               </Membrane>
-              <div
-                id={contentId}
-                data-scope="accordion"
-                data-part="content"
-                data-state={state}
-                role={item.region ? 'region' : undefined}
-                aria-labelledby={item.region ? triggerId : undefined}
-                hidden={!isOpen}
-              >
+              <Reveal open={isOpen} keepMounted>
                 <div
-                  className="uf-accordion-content-inner"
-                  key={
-                    isValidElement(item.content) &&
-                    item.content.type === Fragment
-                      ? item.content.key
-                      : undefined
-                  }
+                  id={contentId}
+                  data-scope="accordion"
+                  data-part="content"
+                  data-state={state}
+                  role={item.region ? 'region' : undefined}
+                  aria-labelledby={item.region ? triggerId : undefined}
+                  hidden={!isOpen}
                 >
-                  {flattenContent(item.content).map((node, index) => (
-                    <div
-                      className="uf-accordion-slot"
-                      key={isValidElement(node) ? node.key : index}
-                    >
-                      {renderContentNode(node)}
-                    </div>
-                  ))}
+                  <div
+                    className="uf-accordion-content-inner"
+                    key={
+                      isValidElement(item.content) &&
+                      item.content.type === Fragment
+                        ? item.content.key
+                        : undefined
+                    }
+                  >
+                    {flattenContent(item.content).map((node, index) => (
+                      <div
+                        className="uf-accordion-slot"
+                        key={isValidElement(node) ? node.key : index}
+                      >
+                        {renderContentNode(node)}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           )
         })}

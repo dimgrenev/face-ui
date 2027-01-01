@@ -24,6 +24,96 @@
     },
     {
       "sheet": "typography",
+      "name": "--uf-font-feature-settings-base",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "'ss02' 1, 'ss04' 1, 'cv02' 1, 'cv06' 1"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-font-feature-settings-mono",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "normal"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-text-font-feature-settings",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "var(--uf-font-feature-settings-base)"
+        }
+      ]
+    },
+    {
+      "name": "--uf-weight-step",
+      "sheet": "typography",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "50"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-font-weight-300",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "300"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-font-weight-400",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-font-weight-500",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "500"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-font-weight-600",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "600"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-font-weight-700",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "700"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
       "name": "--uf-font-size-xs",
       "variants": [
         {
@@ -127,8 +217,8 @@
       "name": "--uf-font-weight-normal",
       "variants": [
         {
-          "selector": ":root",
-          "value": "300"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal)"
         }
       ]
     },
@@ -137,8 +227,8 @@
       "name": "--uf-font-weight-medium",
       "variants": [
         {
-          "selector": ":root",
-          "value": "400"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-medium)"
         }
       ]
     },
@@ -147,8 +237,8 @@
       "name": "--uf-font-weight-semibold",
       "variants": [
         {
-          "selector": ":root",
-          "value": "500"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-semibold)"
         }
       ]
     },
@@ -157,324 +247,318 @@
       "name": "--uf-font-weight-bold",
       "variants": [
         {
-          "selector": ":root",
-          "value": "600"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-bold)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-small-size",
       "variants": [
         {
           "selector": ":root",
-          "value": "12px"
+          "value": "var(--uf-theme-type-small)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-small-line-height",
       "variants": [
         {
           "selector": ":root",
-          "value": "16px"
+          "value": "var(--uf-theme-type-small-line)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-small-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "300"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-text-size",
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-theme-type-base)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-text-line-height",
       "variants": [
         {
           "selector": ":root",
-          "value": "20px"
+          "value": "var(--uf-theme-type-line)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-text-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "300"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-text-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-type-rest)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-type-rest)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-code-size",
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-theme-type-base)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-code-line-height",
       "variants": [
         {
           "selector": ":root",
-          "value": "20px"
+          "value": "var(--uf-theme-type-line)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-code-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "300"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-size",
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-theme-type-base)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-line-height",
       "variants": [
         {
           "selector": ":root",
-          "value": "20px"
+          "value": "var(--uf-theme-type-line)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "300"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
+      "name": "--uf-type-inverse-weight",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-inverse)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-typography",
+      "name": "--uf-type-inverse-weight-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-inverse-emphasis)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-weight-emphasis",
       "variants": [
         {
-          "selector": ":root",
-          "value": "400"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal-emphasis)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-type-quiet)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-type-quiet)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-hover-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-type-emphasis)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-type-emphasis)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-control-active-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-type-emphasis)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-type-emphasis)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-icon-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-type-text-color)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-type-text-color)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-icon-control-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-type-control-color)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-type-control-color)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-icon-control-hover-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-type-control-hover-color)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-type-control-hover-color)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-icon-control-active-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-type-control-active-color)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-type-control-active-color)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-heading-size",
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-theme-type-base)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-heading-line-height",
       "variants": [
         {
           "selector": ":root",
-          "value": "20px"
+          "value": "var(--uf-theme-type-line)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-heading-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "600"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-bold)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-heading-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-type-rest)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-type-rest)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-prose-size",
       "variants": [
         {
           "selector": ":root",
-          "value": "14px"
+          "value": "var(--uf-theme-type-base)"
         }
       ]
     },
     {
-      "sheet": "typography",
+      "sheet": "semantic-typography",
       "name": "--uf-type-prose-line-height",
       "variants": [
         {
           "selector": ":root",
-          "value": "22px"
+          "value": "var(--uf-theme-type-prose-line)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-typography",
+      "name": "--uf-type-prose-weight",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-weight-normal)"
         }
       ]
     },
     {
       "sheet": "typography",
-      "name": "--uf-type-prose-weight",
+      "name": "--uf-line-height-14",
       "variants": [
         {
           "selector": ":root",
-          "value": "300"
+          "value": "14px"
         }
       ]
     },
@@ -485,6 +569,16 @@
         {
           "selector": ":root",
           "value": "16px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-18",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "18px"
         }
       ]
     },
@@ -525,6 +619,16 @@
         {
           "selector": ":root",
           "value": "26px"
+        }
+      ]
+    },
+    {
+      "sheet": "typography",
+      "name": "--uf-line-height-28",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "28px"
         }
       ]
     },
@@ -693,8 +797,8 @@
       "name": "--uf-font-weight",
       "variants": [
         {
-          "selector": ":root",
-          "value": "var(--uf-font-weight-normal)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-type-text-weight)"
         }
       ]
     },
@@ -703,11 +807,7 @@
       "name": "--uf-text-color",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-type-text-color)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-type-text-color)"
         }
       ]
@@ -767,7 +867,7 @@
       "name": "--uf-text-min-height",
       "variants": [
         {
-          "selector": ":root",
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
           "value": "var(--uf-control-height)"
         }
       ]
@@ -777,7 +877,7 @@
       "name": "--uf-text-pad-x",
       "variants": [
         {
-          "selector": ":root",
+          "selector": ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
           "value": "var(--uf-control-pad-text)"
         }
       ]
@@ -837,7 +937,7 @@
       "name": "--uf-text-heading-font-weight",
       "variants": [
         {
-          "selector": ":root",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-type-heading-weight)"
         }
       ]

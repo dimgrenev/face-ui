@@ -2,6 +2,37 @@
 
 The design system defines the geometry, type, color and motion used by Face UI and its consumers. It has one authored source for shared tokens and reproducible outputs.
 
+## Token layers
+
+| Layer | Responsibility | Floating surfaces |
+| --- | --- | --- |
+| Primitive | Raw palette, font metrics, spacing, radii and shadows | `--uf-color-white-10` |
+| Theme | Light and dark mappings, font weights and elevation scale | `--uf-theme-bg-0` |
+| Semantic | Meaning shared by components | `--uf-color-surface-floating` and `--uf-floating-surface-bg` |
+| Component | Surface, content, geometry and interaction states | `--uf-tooltip-bg`, `--uf-dropdown-surface-bg`, `--uf-modal-surface-bg`, `--uf-toast-bg` |
+
+### Modal scrim
+
+The modal and responsive sheet share `--uf-overlay-backdrop-bg` via `--uf-color-scrim`. Both themes use 60% black. Dialog movement, opacity and backdrop dimming all follow the panel slide's `--uf-layout-motion` curve for 500 ms, with a fast start and a gradual stop. The shadow is painted with the dialog and follows its opacity. Entry runs once by default, including in portals. Reduced motion shortens both tracks to effectively zero.
+
+### Neutral surfaces and fills
+
+BG and FG have independent lengths. BG describes structural surfaces. BG 0–3 map to floating surfaces, the workspace, navigation and the code underlay. FG is a single scale of increasing contrast for everything drawn on top. A white layer lightens a dark surface. A black layer darkens a light surface.
+
+| FG | Dark, white opacity | Light, black opacity | Use |
+| --- | --- | --- | --- |
+| 0 | 0% | 0% | Clear |
+| 1–4 | 4 / 8 / 12 / 16% | 4 / 6 / 8 / 12% | Subtle control, hover, active, emphasis |
+| 5–6 | 40 / 59% | 40 / 56% | Metadata, placeholder |
+| 7–9 | 64 / 72 / 80% | 64 / 72 / 80% | Resting controls, secondary content, body |
+| 10–12 | 82 / 84 / 88% | 82 / 84 / 88% | Foreground, high contrast, active labels |
+
+Use roles such as `--uf-color-surface-control` and `--uf-type-control-hover-color`. The numbered scales belong to Theme. Semantic aliases have a single mapping across themes, rebound at each theme boundary. The generator rejects a theme switch in a semantic token.
+
+Text and resting controls weigh 300 in dark and 400 in light. Emphasis adds 50 on the variable weight axis. On contrasting surfaces, interactive weights follow the opposite theme. An outline button inverts only while its background is filled. A bordered trigger retains the surrounding theme.
+
+The same shadow scale serves both themes. Tooltips and toasts use elevation 2, menus use 3 and modals use 5.
+
 ## Source and outputs
 
 - `source/*.jsonc`: canonical token records, including selector-specific variants. Geometry, motion and compatibility aliases are authored here too.
@@ -18,6 +49,12 @@ pnpm tokens:check  # fail on source/output drift
 ```
 
 The generator rejects duplicate declarations for the same selector and token across all source files and output paths, including `:root` defaults in `assets/styles/component-tokens.css`. Default theme values are owned by `source/themes-default.jsonc`; geometry and typography contain only their distinct foundation tokens. Foundation z-index and motion aliases are also owned by their source files. The generator runs as part of `pnpm check`. Review source changes together with their generated diff. Updating only a CSS output is not a persistent edit.
+
+## Control height
+
+`controlHeight` accepts numeric CSS pixel values from 20 through 64 in increments of 4. Face UI defaults to 32. Use `<FaceUiControlProvider controlHeight={28}>` to set the application default, including controls in React portals. An explicit `<Select controlHeight={36}>` sizes its trigger and options together. For a document default shared with standalone CSS, set `--uf-control-height` on `:root` after loading the library.
+
+The height measures the painted single-line box. Membranes sit outside this box. The line height and icon size determine the padding. Nested actions fit inside their parent and multiline content can grow. Text with `inset="none"` keeps its natural line box.
 
 ## Consumption
 
@@ -52,11 +89,12 @@ Use the manifest to inspect actual token names and values. Do not copy an invent
 | Control body height           | `--uf-control-height`                                 | 32px        |
 | Text inside a control         | `--uf-control-font-size` / `--uf-control-line-height` | 14px / 20px |
 | Vertical control inset        | `--uf-control-pad-y`                                  | 6px         |
-| Text horizontal inset         | `--uf-control-pad-text`                               | 8px         |
+| Text edge unit                | `--uf-text-edge-inset`                                | 2px         |
+| Text horizontal inset         | `--uf-control-pad-text`                               | 10px        |
 | Icon size / icon-only control | `--uf-icon-size` / `--uf-icon-only-size`              | 20px / 32px |
 | Outer membrane                | `--uf-membrane`                                       | 1px         |
 | Content inset                 | `--uf-content-inset`                                  | 12px        |
-| Stable interactive weight     | `--uf-interactive-weight`                             | 300         |
+| Resting interactive weight     | `--uf-interactive-weight`                             | 300 / 400   |
 
 A default single-line control with a membrane occupies 34px externally. A membrane is not content padding or an arbitrary layout gap. Text wrapping, labels and descriptions may increase component height. `Membrane.tsx` is the only implementation of its interaction and outer-spacing boundary. The wrapper remains mounted when disabled and uses `display: contents`, preserving the inner control and its state; semantics and refs belong to the inner control.
 

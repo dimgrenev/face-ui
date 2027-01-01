@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Meter",
   "description": "A measurement inside a known range, such as storage or quota usage, drawn as a bar or a ring.",
@@ -219,5 +219,6 @@
       "Slider"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

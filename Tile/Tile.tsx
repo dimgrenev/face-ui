@@ -1,3 +1,4 @@
+import { TileActionContext, useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useCallback,
@@ -50,7 +51,7 @@ export type TileTone =
 
 export type TileActionVisibility = 'reveal' | 'hover' | 'always' | 'hidden'
 
-export interface TileProps extends Omit<
+export interface TileProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'dangerouslySetInnerHTML' | 'defaultValue' | 'defaultChecked'
 > {
@@ -120,6 +121,7 @@ const isControlAria = (name: string) =>
 export const Tile = forwardRef<HTMLDivElement, TileProps>(
   function Tile(props, ref) {
     const {
+      controlHeight,
       variant = 'default',
       density = 'default',
       tone = 'neutral',
@@ -151,6 +153,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
       style,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
 
     const steps =
       indent == null
@@ -261,6 +264,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
 
     const tileNode = (
       <div
+        {...heightAttrs}
         ref={ref}
         id={splitAction ? undefined : id}
         role={splitAction ? undefined : resolvedRole}
@@ -317,7 +321,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
             {...tileAnatomy.getPartAttrs('leading')}
             onClick={handleIsolatedSlotClick}
           >
-            {leading}
+            <TileActionContext.Provider value>{leading}</TileActionContext.Provider>
           </div>
         )}
         {hasIcon && iconPosition === 'start' && (
@@ -355,7 +359,7 @@ export const Tile = forwardRef<HTMLDivElement, TileProps>(
             {...tileAnatomy.getPartAttrs('actions')}
             onClick={handleIsolatedSlotClick}
           >
-            {actions}
+            <TileActionContext.Provider value>{actions}</TileActionContext.Provider>
           </div>
         )}
       </div>

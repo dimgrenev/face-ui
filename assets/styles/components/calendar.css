@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: center;
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-calendar-clear-bg);
   border-radius: var(--uf-radius);
   cursor: pointer;
   color: var(--uf-type-control-color);
@@ -46,8 +46,8 @@
 }
 [data-scope="calendar"] [data-part="prevButton"]:hover,
 [data-scope="calendar"] [data-part="nextButton"]:hover {
-  background: var(--uf-color-hover-bg);
-  color: var(--uf-type-control-hover-color);
+  background: var(--uf-calendar-hover-bg);
+  color: var(--uf-calendar-day-hover-fg, var(--uf-type-control-hover-color));
 }
 
 /* Calendar title (month/year label) */
@@ -92,7 +92,7 @@
   font-weight: var(--uf-type-small-weight);
   border: none;
   padding: 0;
-  background: var(--uf-color-black-0);
+  background: var(--uf-calendar-clear-bg);
   box-shadow: none;
 }
 
@@ -103,7 +103,7 @@
   width: calc(100% / 7);
   height: var(--uf-calendar-cell-size);
   text-align: center;
-  background: var(--uf-color-black-0);
+  background: var(--uf-calendar-clear-bg);
   box-shadow: none;
 }
 [data-scope="calendar"] td > .uf-membrane {
@@ -122,12 +122,12 @@
   min-width: var(--uf-control-height);
   padding: 0;
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-calendar-clear-bg);
   border-radius: var(--uf-radius);
   font-size: var(--uf-type-control-size);
   line-height: var(--uf-type-control-line-height);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   transition: var(--uf-type-weight-transition);
   cursor: pointer;
   color: var(--uf-type-control-color);
@@ -139,27 +139,32 @@
 }
 [data-scope="calendar"] td > .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > [data-part="day"]:not([disabled]):not([data-disabled]):not([aria-disabled="true"]),
 [data-scope="calendar"] td > .uf-membrane[data-membrane-disabled] > .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > [data-part="day"]:not([disabled]):not([data-disabled]):not([aria-disabled="true"]) {
-  background: var(--uf-color-hover-bg);
-  color: var(--uf-type-control-hover-color);
+  background: var(--uf-calendar-hover-bg);
+  color: var(--uf-calendar-day-hover-fg, var(--uf-type-control-hover-color));
 }
 [data-scope="calendar"] [data-part="day"][data-today] {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
-[data-scope="calendar"] [data-part="day"][data-selected] {
-  background: var(--uf-color-fg);
-  color: var(--uf-color-bg);
+[data-scope="calendar"] [data-part="day"][data-selected]:not([data-range-start], [data-range-between], [data-range-end]) {
+  background: var(--uf-calendar-indicator-bg);
+  --uf-button-hover-bg: var(--uf-calendar-indicator-bg);
+  --uf-button-hover-fg: var(--uf-color-accent-fg);
+  --uf-button-active-fg: var(--uf-color-accent-fg);
+  --uf-calendar-hover-bg: var(--uf-calendar-indicator-bg);
+  --uf-calendar-day-hover-fg: var(--uf-color-accent-fg);
+  color: var(--uf-color-accent-fg);
 }
 [data-scope="calendar"] [data-part="day"][data-range-between] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-calendar-hover-bg);
   color: var(--uf-type-control-color);
 }
 [data-scope="calendar"] [data-part="day"][data-range-start],
 [data-scope="calendar"] [data-part="day"][data-range-end] {
-  background: var(--uf-color-active-bg);
+  background: var(--uf-calendar-active-bg);
   color: var(--uf-color-active-text);
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 [data-scope="calendar"] [data-part="day"][data-outside] {
   color: var(--uf-color-fg-muted);

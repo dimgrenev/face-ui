@@ -118,7 +118,10 @@ export function acquirePillFlow(wrapper: HTMLElement, surface: HTMLElement) {
     },
     release() {
       reaches.delete(cell); flow.members.delete(cell)
-      flow.commit()
+      // A render releases every sibling before the new geometry batch
+      // mounts. Let publish() commit the replacement set atomically. Only
+      // a true removal needs the frame fallback to prune stale cell gaps.
+      flow.schedule()
     },
   }
 }

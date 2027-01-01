@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Button",
   "description": "An action the reader can take: a labelled control with optional icons, a loading state and a copy-to-clipboard shortcut.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "children": {
       "type": "ReactNode",
       "required": false,
@@ -331,5 +350,6 @@
       "Tabs"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

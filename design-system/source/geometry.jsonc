@@ -4,6 +4,16 @@
   "tokens": [
     {
       "sheet": "geometry",
+      "name": "--uf-text-edge-inset",
+      "variants": [
+        {
+          "selector": ":root",
+          "value": "calc(var(--uf-spacing-1) / 2)"
+        }
+      ]
+    },
+    {
+      "sheet": "geometry",
       "name": "--uf-topbar-height",
       "variants": [
         {

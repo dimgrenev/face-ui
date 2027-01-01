@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Command — a search field that filters a list of commands, in the page or in a dialog. */
 import {
   forwardRef,
@@ -59,7 +61,8 @@ export type CommandItemEntry = CommandItem | ItemGroup<CommandItem>
 export type CommandLabels = Pick<CommonLabels, 'empty'>
 
 export interface CommandProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLInputElement>,
     | 'children'
     | 'dangerouslySetInnerHTML'
@@ -138,6 +141,7 @@ const kindOf = (item: unknown) => {
 export const Command = forwardRef<HTMLInputElement, CommandProps>(
   function Command(props, ref) {
     const {
+      controlHeight,
       items,
       search,
       defaultSearch = '',
@@ -157,6 +161,7 @@ export const Command = forwardRef<HTMLInputElement, CommandProps>(
       'aria-labelledby': ariaLabelledby,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const strings = resolveLabels(defaultLabels, labels, 'Command')
 
     // Search: the list is a projection of the current items and search, never stored.
@@ -362,6 +367,7 @@ export const Command = forwardRef<HTMLInputElement, CommandProps>(
 
     const palette = (
       <Card
+        {...heightAttrs}
         {...part('root')}
         ref={paletteRef}
         id={dialog ? dialogId : undefined}
@@ -459,13 +465,17 @@ export const Command = forwardRef<HTMLInputElement, CommandProps>(
             </Text>
           </button>
         </Membrane>
-        <div
-          className="uf-responsive-overlay-backdrop"
-          data-state={shown ? 'open' : 'closed'}
-        />
-        <div className="uf-command__dialog" data-state={shown ? 'open' : 'closed'}>
-          {shown ? palette : null}
-        </div>
+        <Reveal open={shown} side="backdrop" keepMounted>
+          <div
+            className="uf-responsive-overlay-backdrop"
+            data-state={shown ? 'open' : 'closed'}
+          />
+        </Reveal>
+        <Reveal open={shown} side="sheet" keepMounted>
+          <div className="uf-command__dialog" data-state={shown ? 'open' : 'closed'}>
+            {shown ? palette : null}
+          </div>
+        </Reveal>
       </div>
     )
   },

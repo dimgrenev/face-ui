@@ -39,7 +39,7 @@ export const IconProvider: React.FC<IconProviderProps> = ({ children, renderer }
   );
 };
 
-const textOf = (value: unknown) => (typeof value === 'string' ? value.trim() : '') || undefined;
+export const textOf = (value: unknown) => (typeof value === 'string' ? value.trim() : '') || undefined;
 
 /** Local Iconoteka pictograms, with Face UI's stable sizing and API. */
 export const Icon: React.FC<IconProps> = ({ name, className = '', style = {}, 'aria-label': ariaLabel, title }) => {

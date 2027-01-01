@@ -39,7 +39,7 @@
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border: none;
   border-radius: var(--uf-radius);
-  background: var(--uf-color-black-0);
+  background: var(--uf-navigation-clear-bg);
   font: inherit;
   color: var(--uf-type-icon-control-color);
   cursor: pointer;
@@ -48,12 +48,12 @@
 }
 [data-scope="navigation"] [data-part="trigger"]:hover,
 [data-scope="navigation"] [data-part="link"]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-navigation-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 [data-scope="navigation"] [data-part="link"][aria-current="page"],
 [data-scope="navigation"] [data-part="trigger"][data-current] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-navigation-hover-bg);
   color: var(--uf-type-control-active-color);
 }
 [data-scope="navigation"] [data-part="link"][aria-disabled="true"] {
@@ -74,7 +74,7 @@
   flex: none;
 }
 [data-scope="navigation"] [data-part="indicator"] {
-  transition: transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter);
+  transition: transform var(--uf-layout-motion);
 }
 [data-scope="navigation"] [data-part="trigger"][aria-expanded="true"] [data-part="indicator"] {
   transform: rotate(180deg);
@@ -84,6 +84,7 @@
 }
 /* The dropdown opens under its item, from the item's inline start. */
 [data-scope="navigation"][data-part="content"] {
+  --uf-card-shadow: var(--uf-dropdown-surface-shadow);
   position: absolute;
   top: 100%;
   inset-inline-start: 0;
@@ -92,18 +93,9 @@
   min-inline-size: var(--uf-navigation-content-min-width);
   max-inline-size: calc(100vw - var(--uf-spacing-4));
   transform-origin: top;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter);
 }
 [data-scope="navigation"][data-part="content"][hidden] {
   display: none;
-}
-@starting-style {
-  [data-scope="navigation"][data-part="content"] {
-    opacity: 0;
-    transform: translateY(var(--uf-overlay-enter-y)) scale(var(--uf-overlay-enter-scale));
-  }
 }
 .uf-navigation-groupLabel,
 .uf-navigation-sectionLabel {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
-import { alignFloatingOption, readFloatingOptionCenters } from '../adapters/react/floating-option-alignment'
+import { alignFloatingOption, readFloatingOptionCenters } from '../adapters/react/floating/option-alignment'
 import { readCssLength } from '../adapters/react/read-css-length'
 import { useIsomorphicLayoutEffect } from '../adapters/react/use-isomorphic-layout-effect'
 import { readDirection } from '../runtime/keyboard'
@@ -74,7 +74,9 @@ export function useSelectSidePosition(
   triggerRef: RefObject<HTMLElement | null>,
   contentRef: RefObject<HTMLDivElement | null>,
 ) {
-  const [style, setStyle] = useState<CSSProperties>(sideInitialStyle)
+  const [{ style, side }, setPosition] = useState<{ style: CSSProperties; side: 'left' | 'right' | 'top' | 'bottom' }>({
+    style: sideInitialStyle, side: 'right',
+  })
   const initialScrollSynced = useRef(false)
   const pendingScroll = useRef(0)
 
@@ -136,7 +138,8 @@ export function useSelectSidePosition(
       '--face-runtime-select-side-content-max-height': `${position.maxHeight}px`,
       overflowY: 'visible',
     } as CSSProperties
-    setStyle(previous => sameSideStyle(previous, next) ? previous : next)
+    setPosition(previous => previous.side === position.side && sameSideStyle(previous.style, next)
+      ? previous : { style: next, side: position.side })
     pendingScroll.current = position.initialScrollTop
   }, [contentRef, triggerRef])
 
@@ -153,7 +156,7 @@ export function useSelectSidePosition(
   useEffect(() => {
     if (!open) {
       initialScrollSynced.current = false
-      setStyle(sideInitialStyle)
+      setPosition(previous => previous.style === sideInitialStyle ? previous : { ...previous, style: sideInitialStyle })
       return
     }
     let frame: number | null = null
@@ -195,5 +198,5 @@ export function useSelectSidePosition(
     }
   }, [contentRef, open, triggerRef, update])
 
-  return style
+  return { style, side, positioned: style !== sideInitialStyle }
 }

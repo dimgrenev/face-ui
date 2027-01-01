@@ -27,9 +27,9 @@
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  min-block-size: max(24px, var(--uf-control-height));
+  min-block-size: var(--uf-control-height);
   min-inline-size: 24px;
-  block-size: max(24px, var(--uf-control-height));
+  block-size: var(--uf-control-height);
   inline-size: 100%;
   margin: 0;
   font-family: var(--uf-font-family-base);
@@ -37,16 +37,16 @@
   line-height: var(--uf-control-line-height);
   text-align: center;
   transition: none;
-  background: var(--uf-control-surface-bg);
+  background: var(--uf-segmented-control-surface-bg);
   color: var(--uf-type-control-color);
 }
 .uf-toggle[data-scope] .uf-toggle-item:hover:not(:disabled) {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-segmented-control-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 .uf-toggle[data-scope] .uf-toggle-item[data-state="on"],
 .uf-toggle[data-scope] .uf-toggle-item:active:not(:disabled) {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-segmented-control-hover-bg);
   color: var(--uf-type-control-active-color);
 }
 /* System colors can flatten all button fills. Keep selection distinct from focus. */

@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Overlay",
   "description": "Floating content surface unifying tooltip, popover and hover card.",
@@ -208,5 +208,6 @@
       "Modal"
     ],
     "context": "app"
-  }
+  },
+  "kind": "component"
 }

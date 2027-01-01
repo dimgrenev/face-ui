@@ -2,7 +2,7 @@
 
 React implementation of Face UI: typed components, CSS tokens, interaction state machines, and machine-readable component contracts.
 
-It is built for product interfaces that need a strict visual system and a predictable API surface. The package ships ESM, CommonJS, TypeScript declarations, CSS, component metadata, and `face.json` contracts for tooling.
+It is built for product interfaces that need a strict visual system and a predictable API surface. The package ships ESM, CommonJS, TypeScript declarations, CSS, component metadata, and Userface JSON contracts for tooling. Each component contract declares `schema: "userface"`, `schema-version: 1` and `kind: "component"`. The main contract lives in `<Name>/<Name>.json`. Named scenarios use `<Name>.<scenario>.userface.json`.
 
 ## Install
 

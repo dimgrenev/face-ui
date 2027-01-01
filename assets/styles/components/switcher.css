@@ -26,7 +26,7 @@
   color: var(--uf-type-control-hover-color);
 }
 .uf-switcher[data-scope]:hover:not([data-disabled]) {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-switcher-hover-bg);
 }
 .uf-membrane:has(> .uf-switcher) {
   min-width: 0;
@@ -81,7 +81,7 @@
   width: 50%;
   height: 50%;
   border-radius: var(--uf-radius-full);
-  background: var(--uf-color-bg);
+  background: var(--uf-switcher-surface-bg);
   position: absolute;
   inset-block-start: 25%;
   inset-inline-start: 10%;

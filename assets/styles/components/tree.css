@@ -23,13 +23,13 @@
   text-align: start;
 }
 .uf-tree-item[data-scope]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-tree-hover-bg);
 }
 /* Selected uses the same surface as hover. Weight is what marks the row. */
 .uf-tree-item[data-scope][aria-selected="true"] {
-  background: var(--uf-color-hover-bg);
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  background: var(--uf-tree-hover-bg);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 /* Inherit from the nearest HTML direction boundary; CSS minifiers may lower :dir() to :lang(). */
 :where([dir="ltr"]) {
@@ -47,7 +47,7 @@
   inline-size: var(--uf-tree-branch-indicator-size);
   min-inline-size: 0;
   transform: rotate(var(--uf-tree-closed-angle, 0deg));
-  transition: transform var(--face-runtime-transition-duration-control) var(--uf-motion-ease-standard);
+  transition: transform var(--uf-layout-motion);
 }
 .uf-tree-item[aria-expanded="true"] > .uf-tree-indicator {
   transform: rotate(90deg);

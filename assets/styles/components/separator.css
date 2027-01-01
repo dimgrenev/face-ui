@@ -10,7 +10,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  background: var(--uf-color-border);
+  background: var(--uf-separator-line-bg);
 }
 /* Full width in a column. In a row it never overflows: it shrinks along with
    its siblings, which keep at least their narrowest width. An overflowing
@@ -48,7 +48,7 @@
   .uf-overlay-content[data-trigger="click"], [data-uf-dropdown-surface])
   .uf-separator[data-scope] {
   --uf-separator-inset-inline: var(--uf-control-pad-text);
-  background: var(--uf-dropdown-surface-border);
+  background: var(--uf-separator-dropdown-line-bg);
 }
 
 /* Forced colors repaint backgrounds with Canvas, which would erase the line. */

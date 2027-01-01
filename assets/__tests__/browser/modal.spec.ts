@@ -23,13 +23,71 @@ test.beforeEach(async ({ page }) => {
   await open(page, 'modal')
 })
 
+test('dialog opacity and dimming follow panel travel from the first frame, including in portals', { tag: ['@css'] }, async ({ page }) => {
+  for (const [animated, reduced] of [[false, false], [true, false], [false, true]] as const) {
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' })
+    await page.evaluate(enabled => document.documentElement.classList.toggle('uf-animated', enabled), animated)
+    await renderModal(page)
+    const result = await page.evaluate(async () => {
+      document.querySelector<HTMLElement>('[data-part="trigger"]')!.click()
+      await new Promise(requestAnimationFrame)
+      const backdrop = document.querySelector<HTMLElement>('.uf-modal-backdrop')!
+      const surface = document.querySelector<HTMLElement>('.uf-modal')!
+      const scrim = backdrop.getAnimations()
+      const tracks = surface.getAnimations()
+      const durations = [backdrop, surface].flatMap(node =>
+        getComputedStyle(node).animationDuration.split(',').map(value => parseFloat(value)))
+      const animations = [...scrim, ...tracks]
+      animations.forEach(animation => animation.pause())
+      const samples = [0, 1000 / 60, 50, 100, 250, 500].map(time => {
+        animations.forEach(animation => { animation.currentTime = time })
+        const style = getComputedStyle(surface)
+        return {
+          scrim: Number(getComputedStyle(backdrop).opacity),
+          content: Number(style.opacity),
+          offset: style.transform === 'none' ? 0 : new DOMMatrix(style.transform).m42,
+        }
+      })
+      animations.forEach(animation => animation.finish())
+      return {
+        durations, samples,
+        shadow: getComputedStyle(surface).boxShadow,
+        count: [scrim.length, tracks.length, surface.parentElement!.getAnimations().length],
+      }
+    })
+    expect(result.shadow).not.toBe('none')
+    if (reduced) {
+      expect(result.durations.every(duration => duration < 0.001)).toBe(true)
+      expect(result.samples[1]).toEqual({ scrim: 1, content: 1, offset: 0 })
+    } else {
+      expect(result.count).toEqual([1, 1, 0])
+      expect(result.durations).toEqual([0.5, 0.5])
+      const [start, firstFrame, at50, at100, halfway, end] = result.samples
+      expect(start.offset).toBeGreaterThan(0)
+      for (const sample of result.samples) {
+        const travel = 1 - sample.offset / start.offset
+        expect(sample.content).toBeCloseTo(travel, 4)
+        expect(sample.scrim).toBeCloseTo(travel, 4)
+      }
+      expect(firstFrame.content).toBeGreaterThan(0.2)
+      expect(at50.content).toBeGreaterThan(0.5)
+      expect(at100.content - at50.content).toBeLessThan(at50.content)
+      expect(halfway.content).toBeGreaterThan(0.9)
+      expect(halfway.offset).toBeGreaterThan(0)
+      expect(end).toEqual({ scrim: 1, content: 1, offset: 0 })
+    }
+    await button(page, 'Close').click()
+    await expect(page.locator('.uf-modal-backdrop')).toHaveCount(0)
+  }
+})
+
 test('dialogs dim without filtering and use an opaque floating surface in both themes', { tag: ['@css'] }, async ({ page }) => {
   await renderModal(page)
   await button(page, 'Open dialog').click()
   const backdrop = page.locator('.uf-modal-backdrop')
   for (const theme of ['dark', 'light']) {
     await page.evaluate((theme) => { document.documentElement.dataset.theme = theme }, theme)
-    await expect(backdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.8)')
+    await expect(backdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.6)')
     for (const layer of [backdrop, dialog(page)]) {
       await expect(layer).toHaveCSS('backdrop-filter', 'none')
     }
@@ -246,15 +304,11 @@ test.describe('geometry', () => {
 test('with motion opted in, the surface fades in and stays inert through its exit', { tag: ['@css', '@react'] }, async ({ page }) => {
   await page.evaluate(() => document.documentElement.classList.add('uf-animated'))
   await renderModal(page)
-  const entering = await page.evaluate(async () => {
+  await page.evaluate(async () => {
     document.querySelector<HTMLElement>('[data-part="trigger"]')!.click()
     await new Promise(requestAnimationFrame)
-    return {
-      supported: 'CSSStartingStyleRule' in window,
-      running: document.querySelector('.uf-modal-positioner')!.getAnimations().length,
-    }
+    await Promise.all(document.querySelector('.uf-modal')!.getAnimations().map(animation => animation.finished))
   })
-  if (entering.supported) expect(entering.running).toBeGreaterThan(0)
   await expect(page.locator('.uf-modal')).toHaveAttribute('data-state', 'open')
   const closing = await page.evaluate(async () => {
     document.querySelector<HTMLElement>('[data-part="close"]')!.click()

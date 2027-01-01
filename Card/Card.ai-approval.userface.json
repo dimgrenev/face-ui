@@ -1,0 +1,182 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Card / AI Approval",
+  "description": "AI Approval product scenario for the Card component.",
+  "framework": "react",
+  "root": {
+    "type": "Card",
+    "props": {
+      "title": {
+        "$ref": "props.title"
+      },
+      "description": {
+        "$ref": "props.description"
+      },
+      "footer": {
+        "$ref": "props.footer"
+      },
+      "variant": {
+        "$ref": "props.variant"
+      },
+      "padding": {
+        "$ref": "props.padding"
+      },
+      "radius": {
+        "$ref": "props.radius"
+      },
+      "border": {
+        "$ref": "props.border"
+      },
+      "hoverable": {
+        "$ref": "props.hoverable"
+      },
+      "fullWidth": {
+        "$ref": "props.fullWidth"
+      },
+      "footerAlign": {
+        "$ref": "props.footerAlign"
+      },
+      "children": {
+        "$ref": "props.children"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "title": "Approve database migration?",
+      "description": "Production change",
+      "children": "The agent will add one index and backfill 24,600 records.",
+      "radius": "lg",
+      "hoverable": true,
+      "footerAlign": "end",
+      "footer": [
+        {
+          "__componentName__": "Button",
+          "children": "Review SQL",
+          "variant": "outline",
+          "fullWidth": false
+        },
+        {
+          "__componentName__": "Button",
+          "children": "Approve",
+          "variant": "accent",
+          "fullWidth": false
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "title",
+      "type": "any",
+      "required": false,
+      "description": "Heading of the card header, rendered through Card.Title. With `title`, `description` or `footer` set, children fill the content part."
+    },
+    {
+      "name": "description",
+      "type": "any",
+      "required": false,
+      "description": "Secondary text under the title, rendered through Card.Description."
+    },
+    {
+      "name": "footer",
+      "type": "any",
+      "required": false,
+      "description": "Footer content: text, elements, component descriptors or arrays of them.",
+      "controlType": "object"
+    },
+    {
+      "name": "variant",
+      "type": "select",
+      "required": false,
+      "description": "Surface role: a standard contained surface, an unframed composition (`plain`) or a code canvas (`code`). Default: default.",
+      "options": [
+        "default",
+        "plain",
+        "code"
+      ],
+      "defaultValue": "default",
+      "controlType": "select"
+    },
+    {
+      "name": "padding",
+      "type": "select",
+      "required": false,
+      "description": "Inner surface inset, from the standard 7px rhythm down to flush. Default: default.",
+      "options": [
+        "default",
+        "control",
+        "membrane",
+        "none"
+      ],
+      "defaultValue": "default",
+      "controlType": "select"
+    },
+    {
+      "name": "radius",
+      "type": "select",
+      "required": false,
+      "description": "Corner geometry for contained, compact, dialog or flush surfaces. Default: md.",
+      "options": [
+        "md",
+        "lg",
+        "none"
+      ],
+      "defaultValue": "md",
+      "controlType": "select"
+    },
+    {
+      "name": "border",
+      "type": "boolean",
+      "required": false,
+      "description": "Draw the surface border, independently of padding, radius and variant. Default: true.",
+      "defaultValue": true
+    },
+    {
+      "name": "hoverable",
+      "type": "boolean",
+      "required": false,
+      "description": "Highlight the surface on hover or focus within; does not create an action.",
+      "defaultValue": false
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the available inline size; `false` fits the content and keeps the parent's alignment. Default: true.",
+      "defaultValue": true
+    },
+    {
+      "name": "footerAlign",
+      "type": "select",
+      "required": false,
+      "description": "Alignment of a nonempty `footer` shorthand only; use `Card.Footer align` in compound content, or this prop reports in development. Default: end.",
+      "options": [
+        "start",
+        "end",
+        "between"
+      ],
+      "defaultValue": "end"
+    },
+    {
+      "name": "children",
+      "type": "any",
+      "required": false,
+      "description": "Body of the card: the content part beside `title`/`description`/`footer`, or free composition of Card parts."
+    }
+  ],
+  "meta": {
+    "name": "AI Approval",
+    "component": "Card",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Card/Card.tsx",
+    "contract": "Card/Card.json"
+  }
+}

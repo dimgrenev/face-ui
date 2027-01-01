@@ -1,3 +1,5 @@
+import { Reveal, restingRect } from '../assets/adapters/react/Reveal'
+import type { useControlHeight } from '../assets/adapters/react/control-appearance'
 /** A nested menu opened from a submenu item. Placement belongs to the parent surface and the first option. */
 import {
   useId,
@@ -88,6 +90,8 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export function MenuSubmenuSurface({
+  open,
+  heightAttrs,
   submenu,
   triggerRef,
   parentPanelRef,
@@ -96,6 +100,8 @@ export function MenuSubmenuSurface({
   onClose,
   hover,
 }: {
+  open: boolean
+  heightAttrs: ReturnType<typeof useControlHeight>
   submenu: MenuSubmenu
   triggerRef: RefObject<HTMLElement | null>
   parentPanelRef: RefObject<HTMLElement | null>
@@ -122,9 +128,13 @@ export function MenuSubmenuSurface({
     disabled: (key) => collection.get(key)?.disabled !== false,
     orientation: 'vertical',
   })
-  const [style, setStyle] = useState({ top: -9999, left: -9999 })
+  const [style, setStyle] = useState({ top: -9999, left: -9999, openRight: true })
 
   useIsomorphicLayoutEffect(() => {
+    if (!open) {
+      setStyle(previous => previous.top === -9999 ? previous : { ...previous, top: -9999 })
+      return
+    }
     const place = () => {
       const trigger = triggerRef.current
       const parentPanel = parentPanelRef.current
@@ -133,8 +143,8 @@ export function MenuSubmenuSurface({
       const first = content?.querySelector<HTMLElement>('[role^="menuitem"]')
       const view = trigger?.ownerDocument.defaultView
       if (!trigger || !parentPanel || !content || !panel || !first || !view) return
-      const triggerRect = trigger.getBoundingClientRect()
-      const parentRect = parentPanel.getBoundingClientRect()
+      const triggerRect = restingRect(trigger)
+      const parentRect = restingRect(parentPanel)
       const contentRect = content.getBoundingClientRect()
       const panelRect = panel.getBoundingClientRect()
       const optionRect = first.getBoundingClientRect()
@@ -157,9 +167,9 @@ export function MenuSubmenuSurface({
       const maxTop = view.innerHeight - contentRect.height - VIEWPORT_INSET
       const top = clamp(preferredTop, minTop, maxTop)
       setStyle((previous) =>
-        previous.top === Math.round(top) && previous.left === Math.round(left)
+        previous.openRight === openRight && previous.top === Math.round(top) && previous.left === Math.round(left)
           ? previous
-          : { top: Math.round(top), left: Math.round(left) },
+          : { top: Math.round(top), left: Math.round(left), openRight },
       )
     }
     place()
@@ -173,10 +183,10 @@ export function MenuSubmenuSurface({
       view.removeEventListener('resize', place)
       view.removeEventListener('scroll', place, true)
     }
-  }, [parentPanelRef, submenu.items, triggerRef])
+  }, [open, parentPanelRef, submenu.items, triggerRef])
 
   useLayer({
-    enabled: portalTarget !== null,
+    enabled: open && portalTarget !== null,
     contentRef,
     triggerRef,
     autoFocus: focusOnOpen,
@@ -273,48 +283,53 @@ export function MenuSubmenuSurface({
       ? submenu.label
       : undefined
 
+  const side = style.openRight ? 'right' : 'left'
   return createPortal(
-    <div
-      {...part('content')}
-      ref={contentRefs}
-      data-submenu=""
-      data-state="open"
-      data-surface="popover"
-      className="uf-menu-content uf-overlay-dropdown"
-      style={{ position: 'fixed', top: style.top, left: style.left, right: 'auto', bottom: 'auto' }}
-      onPointerEnter={hover.onPointerEnter}
-      onPointerLeave={hover.onPointerLeave}
-      onPointerDown={(event: PointerEvent<HTMLDivElement>) => event.stopPropagation()}
-    >
-      <Membrane fullWidth as="div" className="uf-menu-contentMembrane">
-        <Card ref={panelRef} padding="membrane" radius="md" fullWidth className="uf-menu-contentPanel uf-surface-stable">
-          <div
-            {...part('list')}
-            ref={listRef}
-            id={listId}
-            role="menu"
-            aria-orientation="vertical"
-            aria-label={name}
-            tabIndex={-1}
-            className="uf-menu-list"
-            onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
-              const back = keyToMove(event, 'horizontal', readDirection(triggerRef.current)) === 'prev'
-              if (back && !event.nativeEvent.isComposing) {
-                event.preventDefault()
-                event.stopPropagation()
-                onClose(true)
-                return
-              }
-              roving.root.onKeyDown(event)
-            }}
-            onFocus={roving.root.onFocus}
-            onBlur={roving.root.onBlur}
-          >
-            {renderEntries(null)}
-          </div>
-        </Card>
-      </Membrane>
-    </div>,
+    <Reveal open={open} side={side} ready={style.top !== -9999}>
+      <div
+        {...part('content')}
+        ref={contentRefs}
+        data-submenu=""
+        data-side={side}
+        data-state="open"
+        data-surface="popover"
+        {...heightAttrs}
+        className="uf-menu-content uf-overlay-dropdown"
+        style={{ position: 'fixed', top: style.top, left: style.left, right: 'auto', bottom: 'auto' }}
+        onPointerEnter={hover.onPointerEnter}
+        onPointerLeave={hover.onPointerLeave}
+        onPointerDown={(event: PointerEvent<HTMLDivElement>) => event.stopPropagation()}
+      >
+        <Membrane fullWidth as="div" className="uf-menu-contentMembrane">
+          <Card ref={panelRef} padding="membrane" radius="md" fullWidth className="uf-menu-contentPanel uf-surface-stable">
+            <div
+              {...part('list')}
+              ref={listRef}
+              id={listId}
+              role="menu"
+              aria-orientation="vertical"
+              aria-label={name}
+              tabIndex={-1}
+              className="uf-menu-list"
+              onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+                const back = keyToMove(event, 'horizontal', readDirection(triggerRef.current)) === 'prev'
+                if (back && !event.nativeEvent.isComposing) {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  onClose(true)
+                  return
+                }
+                roving.root.onKeyDown(event)
+              }}
+              onFocus={roving.root.onFocus}
+              onBlur={roving.root.onBlur}
+            >
+              {renderEntries(null)}
+            </div>
+          </Card>
+        </Membrane>
+      </div>
+    </Reveal>,
     portalTarget,
   )
 }

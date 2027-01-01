@@ -92,13 +92,13 @@
   inline-size: var(--uf-range-circle-size);
   block-size: var(--uf-range-circle-size);
   flex: 0 0 var(--uf-range-circle-size);
-  background: transparent;
+  background: var(--uf-range-indicator-clear-bg);
 }
 .uf-range-indicator[data-shape="circle"] > .uf-range-indicator__track > .uf-range-indicator__indicator {
   inline-size: 100%;
   background: conic-gradient(var(--uf-range-fill-bg) var(--uf-range-percent), var(--uf-range-track-bg) 0);
-  -webkit-mask: radial-gradient(circle, transparent 52%, var(--uf-color-black-100) 54%);
-  mask: radial-gradient(circle, transparent 52%, var(--uf-color-black-100) 54%);
+  -webkit-mask: radial-gradient(circle, transparent 52%, var(--uf-mask-ink) 54%);
+  mask: radial-gradient(circle, transparent 52%, var(--uf-mask-ink) 54%);
 }
 .uf-range-indicator[data-shape="circle"] > .uf-range-indicator__track > .uf-range-indicator__indicator[data-state="indeterminate"] {
   animation-name: uf-range-circle-indeterminate;

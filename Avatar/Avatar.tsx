@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Avatar — a person's image, with initials or custom content until it loads. */
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { splitGraphemes } from 'unicode-segmenter/grapheme'
@@ -6,7 +7,8 @@ import { readNumber } from '../assets/runtime/props'
 import { cn } from '../assets/utils'
 
 export interface AvatarProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLSpanElement>,
     'children' | 'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
   > {
@@ -37,9 +39,10 @@ function initials(name: string) {
 
 /** A person's image with initials or custom fallback content while it is missing, pending or broken. */
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { src, name, fallback, fallbackDelay = 0, className, ...rest },
+  { controlHeight, src, name, fallback, fallbackDelay = 0, className, ...rest },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   const source = textOf(src)
   const label = textOf(name).replace(/\s+/g, ' ')
   const [status, image] = useImageStatus(source, {
@@ -48,6 +51,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
 
   return (
     <span
+      {...heightAttrs}
       ref={ref}
       data-scope="avatar"
       data-part="root"

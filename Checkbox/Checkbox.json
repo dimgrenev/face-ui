@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Checkbox",
   "description": "A native boolean choice, or an indeterminate summary of the choices below it, beside a visible label.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "checked": {
       "type": "union",
       "required": false,
@@ -233,5 +252,6 @@
   "preview": {
     "entryPath": "./Checkbox.preview.tsx",
     "exportName": "CheckboxPreview"
-  }
+  },
+  "kind": "component"
 }

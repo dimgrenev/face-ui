@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Skeleton",
   "description": "A pulsing placeholder in the shape of loading content, hidden from assistive technology; mark the region being loaded with aria-busy.",
@@ -111,5 +111,6 @@
       "Progress"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

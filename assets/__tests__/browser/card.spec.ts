@@ -218,9 +218,9 @@ test('Card header orientation places a long title and actions on the requested a
             scroll: node.scrollWidth,
           }))
         expect(actionLabel.scroll).toBeLessThanOrEqual(actionLabel.width)
-        await expect(
-          page.locator('[data-part="title"] .uf-text__content'),
-        ).toHaveCSS('text-overflow', 'ellipsis')
+        const caption = page.locator('[data-part="title"] .uf-text__content')
+        await expect(caption).toHaveAttribute('data-uf-overflow-end', '')
+        await expect(caption).toHaveCSS('mask-image', /linear-gradient/)
       }
     }
   }

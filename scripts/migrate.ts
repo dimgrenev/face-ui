@@ -658,7 +658,7 @@ function jsonUsages(document: unknown): JsonUsage[] {
   walk(document, '')
   if (!isObject(document)) return usages
   // A face document keeps the root component's current prop values beside the tree.
-  if (document.schema === 'face' && isObject(document.root) && isObject(document.currentState)) {
+  if ((document.schema === 'userface' || document.schema === 'face') && document.kind !== 'font' && isObject(document.root) && isObject(document.currentState)) {
     const { type } = document.root
     const { props } = document.currentState
     if (typeof type === 'string' && isObject(props)) usages.push(new JsonUsage(props, type, '/currentState/props'))

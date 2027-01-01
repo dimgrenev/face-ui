@@ -32,6 +32,9 @@
   margin-inline: auto;
 }
 .uf-toast[data-scope] {
+  --uf-card-bg: var(--uf-toast-bg);
+  --uf-card-background: var(--uf-card-bg);
+  --uf-card-shadow: var(--uf-toast-surface-shadow);
   --uf-card-border-width: var(--uf-toast-border-width);
   --uf-card-border: var(--uf-overlay-surface-border);
   display: flex;
@@ -63,19 +66,7 @@
   min-height: auto;
 }
 .uf-toast-title {
-  font-weight: var(--uf-type-heading-weight);
-  font-variation-settings: "wght" var(--uf-type-heading-weight);
-  font-size: var(--uf-type-heading-size);
-  line-height: var(--uf-type-heading-line-height);
-  color: var(--uf-type-heading-color);
   min-width: 0;
-}
-.uf-toast-description {
-  font-size: var(--uf-type-text-size);
-  line-height: var(--uf-type-text-line-height);
-  font-weight: var(--uf-type-text-weight);
-  color: var(--uf-color-fg-muted);
-  margin-top: 0;
 }
 .uf-toast-actionRow {
   display: flex;

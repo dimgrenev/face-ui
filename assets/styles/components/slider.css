@@ -1,6 +1,6 @@
 /* Adjacent surface segments follow CSS direction without stacking translucent tokens. */
 .uf-slider[data-scope="slider"] {
-  --uf-slider-target: max(24px, var(--uf-control-height));
+  --uf-slider-target: var(--uf-control-height);
   --uf-slider-control-height: var(--uf-slider-target);
   --uf-slider-thumb-inline: calc(var(--uf-slider-target) + var(--uf-membrane) * 2);
   --uf-slider-thumb-block: calc(var(--uf-slider-target) + var(--uf-membrane) * 2);

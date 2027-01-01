@@ -49,11 +49,11 @@
   border: none;
   box-shadow: none;
   outline: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-radio-clear-bg);
 }
 .uf-radio-option:hover,
 [data-scope="radio"] [data-part="item"]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-radio-hover-bg);
 }
 .uf-radio-text {
   min-width: 0;
@@ -69,7 +69,7 @@
   justify-content: center;
   flex-shrink: 0;
   color: currentColor;
-  background: var(--uf-color-black-0);
+  background: var(--uf-radio-clear-bg);
   border: none;
   box-shadow: none;
 }
@@ -89,7 +89,7 @@
   pointer-events: auto;
 }
 .uf-radio-option[data-scope="radio"][data-disabled]:hover {
-  background: var(--uf-color-black-0);
+  background: var(--uf-radio-clear-bg);
 }
 
 /* The visible row is the <label>; the input it hides is what actually takes

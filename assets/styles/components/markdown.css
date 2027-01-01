@@ -16,9 +16,9 @@
   --uf-markdown-underline-offset: calc(var(--uf-membrane) * 2);
   --uf-markdown-blockquote-border-width: calc(var(--uf-membrane) * 2);
   --uf-markdown-code-pad-y: calc(var(--uf-membrane) * 2);
-  --uf-markdown-code-pad-x: calc(var(--uf-spacing-2) - (var(--uf-membrane) * 2));
+  --uf-markdown-code-pad-x: var(--uf-spacing-2);
   --uf-markdown-table-pad-y: var(--uf-spacing-2);
-  --uf-markdown-table-pad-x: calc(var(--uf-spacing-2) + (var(--uf-membrane) * 2));
+  --uf-markdown-table-pad-x: var(--uf-spacing-3);
   --uf-markdown-table-border-width: var(--uf-membrane);
   display: block;
   width: 100%;
@@ -114,16 +114,16 @@
 }
 [data-scope="markdown"] a {
   color: var(--uf-type-control-color);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   text-decoration: underline;
   text-decoration-color: var(--uf-color-fg-muted);
   text-underline-offset: var(--uf-markdown-underline-offset);
 }
 [data-scope="markdown"] a:hover {
   color: var(--uf-type-control-hover-color);
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
   text-decoration-color: currentColor;
 }
 [data-scope="markdown"] blockquote {
@@ -133,18 +133,19 @@
 }
 [data-scope="markdown"] code {
   font-family: var(--uf-font-family-mono);
+  font-feature-settings: var(--uf-font-feature-settings-mono);
   font-size: var(--uf-type-code-size);
   font-weight: var(--uf-type-code-weight);
   line-height: var(--uf-type-code-line-height);
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-markdown-hover-bg);
   border-radius: var(--uf-radius-sm);
   padding: var(--uf-markdown-code-pad-y) var(--uf-markdown-code-pad-x);
 }
 [data-scope="markdown"] pre {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-markdown-hover-bg);
   border: none;
   border-radius: var(--uf-radius-md);
-  padding: var(--uf-markdown-block-gap);
+  padding: var(--uf-markdown-block-gap) calc(var(--uf-markdown-block-gap) + var(--uf-text-edge-inset));
   overflow-x: auto;
   /* Source code reads left to right on any page. */
   direction: ltr;

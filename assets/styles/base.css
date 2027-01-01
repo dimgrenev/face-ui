@@ -35,6 +35,7 @@ table[data-scope] {
 [data-scope][data-part="root"],
 .uf-overlay-content[data-scope] {
   font-family: var(--uf-font-family-base);
+  font-feature-settings: var(--uf-font-feature-settings-base);
   font-size: var(--uf-control-font-size);
   line-height: var(--uf-control-line-height);
   letter-spacing: var(--uf-control-letter-spacing);
@@ -60,7 +61,7 @@ table[data-scope] {
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border-radius: var(--uf-radius);
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-option-clear-bg);
   color: inherit;
   font: inherit;
   font-weight: var(--uf-font-weight);
@@ -71,7 +72,7 @@ table[data-scope] {
 
 [data-scope] .uf-option:hover,
 .uf-option[data-scope]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-option-hover-bg);
 }
 
 [data-scope] .uf-option[data-disabled],
@@ -86,7 +87,7 @@ table[data-scope] {
 
 [data-scope] .uf-option[data-highlighted],
 .uf-option[data-scope][data-highlighted] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-option-hover-bg);
 }
 
 /* ---------------------------------------------------------------
@@ -103,17 +104,13 @@ table[data-scope] {
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border-radius: var(--uf-radius);
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-control-clear-bg);
   color: inherit;
   font: inherit;
   font-weight: var(--uf-font-weight);
   cursor: pointer;
   user-select: none;
   transition: none;
-}
-
-[data-scope] .uf-control:hover,
-.uf-control[data-scope]:hover {
 }
 
 [data-scope] .uf-control[aria-current="true"],

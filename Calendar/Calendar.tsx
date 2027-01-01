@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import { forwardRef, useState } from 'react'
 import {
   CalendarGrid,
@@ -24,7 +25,7 @@ import {
 } from '../assets/runtime/date-labels'
 export type { CalendarLabels } from '../assets/runtime/date-labels'
 
-interface CalendarSharedProps extends CalendarRootAttributes {
+interface CalendarSharedProps extends ControlSizing, CalendarRootAttributes {
   /** Displayed month as YYYY-MM-DD, independently of selection. */
   viewDate?: string
   /** Initial displayed month as YYYY-MM-DD; read only on initialization. */
@@ -96,6 +97,7 @@ export type CalendarProps = CalendarSharedProps &
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
   function Calendar(props, ref) {
     const {
+      controlHeight,
       value,
       defaultValue,
       viewDate,
@@ -115,6 +117,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       className,
       ...nativeProps
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const project = (input: unknown, prop: string) =>
       projectDateValue(readDateShape(input, prop, readCivilDay), 'date', selection)
     const [current, setCurrent, replaceCurrent] = useControllableState({
@@ -151,6 +154,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     }
     return (
       <CalendarGrid
+        {...heightAttrs}
         {...nativeProps}
         ref={ref}
         value={selected}

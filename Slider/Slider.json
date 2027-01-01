@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Slider",
   "description": "Numeric input with ordered thumbs and an optional independently editable crop interval.",
@@ -13,6 +13,25 @@
       "type": "any",
       "required": false,
       "description": "Value on mount, restored by form reset; a number or an array, as for value. Defaults to min."
+    },
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
     },
     "label": {
       "type": "ReactNode",
@@ -340,5 +359,6 @@
       "Select"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

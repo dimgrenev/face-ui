@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Separator",
   "description": "A thin line between sections or between controls in a row, hidden from assistive technology unless `decorative` is false.",
@@ -107,5 +107,6 @@
     ],
     "alternatives": [],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

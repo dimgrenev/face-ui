@@ -1,8 +1,72 @@
 /* Generated from canonical design-system source. */
 
+:root,
+[data-theme='dark'] {
+  --uf-theme-weight-inverse: var(--uf-font-weight-400);
+  --uf-theme-weight-normal: var(--uf-font-weight-300);
+  --uf-theme-weight-medium: var(--uf-font-weight-400);
+  --uf-theme-weight-semibold: var(--uf-font-weight-500);
+  --uf-theme-weight-bold: var(--uf-font-weight-600);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] {
+  --uf-theme-weight-inverse: var(--uf-font-weight-300);
+  --uf-theme-weight-normal: var(--uf-font-weight-400);
+  --uf-theme-weight-medium: var(--uf-font-weight-500);
+  --uf-theme-weight-semibold: var(--uf-font-weight-600);
+  --uf-theme-weight-bold: var(--uf-font-weight-700);
+}
+
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+  --uf-theme-weight-normal-emphasis: calc(var(--uf-theme-weight-normal) + var(--uf-weight-step));
+  --uf-theme-weight-inverse-emphasis: calc(var(--uf-theme-weight-inverse) + var(--uf-weight-step));
+  --uf-font-weight-normal: var(--uf-theme-weight-normal);
+  --uf-font-weight-medium: var(--uf-theme-weight-medium);
+  --uf-font-weight-semibold: var(--uf-theme-weight-semibold);
+  --uf-font-weight-bold: var(--uf-theme-weight-bold);
+  --uf-type-small-weight: var(--uf-theme-weight-normal);
+  --uf-type-text-weight: var(--uf-theme-weight-normal);
+  --uf-type-text-color: var(--uf-theme-type-rest);
+  --uf-type-code-weight: var(--uf-theme-weight-normal);
+  --uf-type-control-weight: var(--uf-theme-weight-normal);
+  --uf-type-inverse-weight: var(--uf-theme-weight-inverse);
+  --uf-type-inverse-weight-emphasis: var(--uf-theme-weight-inverse-emphasis);
+  --uf-type-control-weight-emphasis: var(--uf-theme-weight-normal-emphasis);
+  --uf-type-control-color: var(--uf-theme-type-quiet);
+  --uf-type-control-hover-color: var(--uf-theme-type-emphasis);
+  --uf-type-control-active-color: var(--uf-theme-type-emphasis);
+  --uf-type-icon-color: var(--uf-type-text-color);
+  --uf-type-icon-control-color: var(--uf-type-control-color);
+  --uf-type-icon-control-hover-color: var(--uf-type-control-hover-color);
+  --uf-type-icon-control-active-color: var(--uf-type-control-active-color);
+  --uf-type-heading-weight: var(--uf-theme-weight-bold);
+  --uf-type-heading-color: var(--uf-theme-type-rest);
+  --uf-type-prose-weight: var(--uf-theme-weight-normal);
+  --uf-font-weight: var(--uf-type-text-weight);
+  --uf-text-color: var(--uf-type-text-color);
+  --uf-text-heading-font-weight: var(--uf-type-heading-weight);
+}
+
 :root {
+  --uf-theme-type-base: var(--uf-font-size-md);
+  --uf-theme-type-small: var(--uf-font-size-base);
+  --uf-theme-type-line: var(--uf-line-height-20);
+  --uf-theme-type-small-line: var(--uf-line-height-16);
+  --uf-theme-type-prose-line: var(--uf-line-height-22);
   --uf-font-family-base: 'Akt', sans-serif;
   --uf-font-family-mono: ui-monospace, monospace;
+  --uf-font-feature-settings-base: 'ss02' 1, 'ss04' 1, 'cv02' 1, 'cv06' 1;
+  --uf-font-feature-settings-mono: normal;
+  --uf-text-font-feature-settings: var(--uf-font-feature-settings-base);
+  --uf-weight-step: 50;
+  --uf-font-weight-300: 300;
+  --uf-font-weight-400: 400;
+  --uf-font-weight-500: 500;
+  --uf-font-weight-600: 600;
+  --uf-font-weight-700: 700;
   --uf-font-size-xs: 12px;
   --uf-font-size-sm: 12px;
   --uf-font-size-base: 12px;
@@ -13,34 +77,26 @@
   --uf-font-size-3xl: 24px;
   --uf-font-size-4xl: 32px;
   --uf-font-size-5xl: 48px;
-  --uf-font-weight-normal: 300;
-  --uf-font-weight-medium: 400;
-  --uf-font-weight-semibold: 500;
-  --uf-font-weight-bold: 600;
-  --uf-type-small-size: 12px;
-  --uf-type-small-line-height: 16px;
-  --uf-type-small-weight: 300;
-  --uf-type-text-size: 14px;
-  --uf-type-text-line-height: 20px;
-  --uf-type-text-weight: 300;
-  --uf-type-code-size: 14px;
-  --uf-type-code-line-height: 20px;
-  --uf-type-code-weight: 300;
-  --uf-type-control-size: 14px;
-  --uf-type-control-line-height: 20px;
-  --uf-type-control-weight: 300;
-  --uf-type-control-weight-emphasis: 400;
-  --uf-type-heading-size: 14px;
-  --uf-type-heading-line-height: 20px;
-  --uf-type-heading-weight: 600;
-  --uf-type-prose-size: 14px;
-  --uf-type-prose-line-height: 22px;
-  --uf-type-prose-weight: 300;
+  --uf-type-small-size: var(--uf-theme-type-small);
+  --uf-type-small-line-height: var(--uf-theme-type-small-line);
+  --uf-type-text-size: var(--uf-theme-type-base);
+  --uf-type-text-line-height: var(--uf-theme-type-line);
+  --uf-type-code-size: var(--uf-theme-type-base);
+  --uf-type-code-line-height: var(--uf-theme-type-line);
+  --uf-type-control-size: var(--uf-theme-type-base);
+  --uf-type-control-line-height: var(--uf-theme-type-line);
+  --uf-type-heading-size: var(--uf-theme-type-base);
+  --uf-type-heading-line-height: var(--uf-theme-type-line);
+  --uf-type-prose-size: var(--uf-theme-type-base);
+  --uf-type-prose-line-height: var(--uf-theme-type-prose-line);
+  --uf-line-height-14: 14px;
   --uf-line-height-16: 16px;
+  --uf-line-height-18: 18px;
   --uf-line-height-20: 20px;
   --uf-line-height-22: 22px;
   --uf-line-height-24: 24px;
   --uf-line-height-26: 26px;
+  --uf-line-height-28: 28px;
   --uf-line-height-32: 32px;
   --uf-line-height-tight: 1.2;
   --uf-line-height-normal: 1.5;
@@ -57,20 +113,16 @@
   --uf-font-family: var(--uf-font-family-base);
   --uf-font-mono: var(--uf-font-family-mono);
   --uf-font-size: var(--uf-control-font-size);
-  --uf-font-weight: var(--uf-font-weight-normal);
   --uf-text-font-family: var(--uf-font-family-base);
   --uf-text-font-size: initial;
   --uf-text-font-weight: initial;
   --uf-text-line-height: initial;
   --uf-text-letter-spacing: 0;
-  --uf-text-min-height: var(--uf-control-height);
-  --uf-text-pad-x: var(--uf-control-pad-text);
   --uf-text-label-font-size: var(--uf-font-size-base);
   --uf-text-label-line-height: 16px;
   --uf-text-label-min-height: var(--uf-spacing-6);
   --uf-text-label-pad-y: var(--uf-spacing-1);
   --uf-text-heading-font-size: var(--uf-font-size-xl);
-  --uf-text-heading-font-weight: var(--uf-type-heading-weight);
   --uf-text-size-font-size: initial;
   --uf-text-h1-delta: 12px;
   --uf-text-h2-delta: 8px;
@@ -87,29 +139,9 @@
 }
 
 :root,
-[data-theme='dark'] {
-  --uf-type-text-color: var(--uf-theme-type-rest);
-  --uf-type-control-color: var(--uf-theme-type-quiet);
-  --uf-type-control-hover-color: var(--uf-theme-type-emphasis);
-  --uf-type-control-active-color: var(--uf-theme-type-emphasis);
-  --uf-type-icon-color: var(--uf-type-text-color);
-  --uf-type-icon-control-color: var(--uf-type-control-color);
-  --uf-type-icon-control-hover-color: var(--uf-type-control-hover-color);
-  --uf-type-icon-control-active-color: var(--uf-type-control-active-color);
-  --uf-type-heading-color: var(--uf-theme-type-rest);
-  --uf-text-color: var(--uf-type-text-color);
-}
-
-:root[data-theme='light'],
-[data-theme='light'] {
-  --uf-type-text-color: var(--uf-theme-type-rest);
-  --uf-type-control-color: var(--uf-theme-type-quiet);
-  --uf-type-control-hover-color: var(--uf-theme-type-emphasis);
-  --uf-type-control-active-color: var(--uf-theme-type-emphasis);
-  --uf-type-icon-color: var(--uf-type-text-color);
-  --uf-type-icon-control-color: var(--uf-type-control-color);
-  --uf-type-icon-control-hover-color: var(--uf-type-control-hover-color);
-  --uf-type-icon-control-active-color: var(--uf-type-control-active-color);
-  --uf-type-heading-color: var(--uf-theme-type-rest);
-  --uf-text-color: var(--uf-type-text-color);
+.uf-compact,
+.uf-large,
+:where([data-uf-control-height], [data-uf-control-default]) {
+  --uf-text-min-height: var(--uf-control-height);
+  --uf-text-pad-x: var(--uf-control-pad-text);
 }

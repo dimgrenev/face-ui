@@ -1,7 +1,7 @@
 // @userface/face-ui-react - main barrel export
 
 export { FaceUiControlProvider } from './assets/adapters/react/control-appearance'
-export type { FaceUiControlProviderProps } from './assets/adapters/react/control-appearance'
+export type { FaceUiControlProviderProps, ControlHeight, ControlSizing } from './assets/adapters/react/control-appearance'
 export { FaceUiOverlayProvider } from './assets/adapters/react/overlay-context'
 export type { FaceUiOverlayProviderProps } from './assets/adapters/react/overlay-context'
 

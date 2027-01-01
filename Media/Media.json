@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Media",
   "description": "An image, video or audio source in a box sized by `width` and `height`, with `fallback` content when it fails. Native attributes and `ref` go to the `<img>`, `<video>` or `<audio>` element; `hidden` hides the whole box and its fallback. The box's `data-state` is `loading`, then `loaded` or `error`; a player counts as loaded once its metadata arrives or the browser holds off fetching until playback (`preload=\"none\"`).",
@@ -242,5 +242,6 @@
       "Icon"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

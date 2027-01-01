@@ -45,6 +45,18 @@ describe('components.css import list (import order = cascade order)', () => {
     expect(offenders).toEqual([])
   })
 
+  it('routes control fills through component tokens, including base control and option rows', () => {
+    const files = ['base.css', 'text.css', ...componentFiles.map(file => `components/${file}`)]
+    const directFill = /(?:^|[;{])\s*background(?:-color)?\s*:\s*var\(--uf-(?:theme-|color-)/
+    expect(files.filter(file => directFill.test(stripComments(read(file))))).toEqual([])
+  })
+
+  it('keeps theme decisions and literal ink or weights out of the component sheets', () => {
+    const files = ['base.css', 'type.css', 'text.css', ...componentFiles.map(file => `components/${file}`)]
+    const bypass = /--uf-(?:theme-|color-(?:white|black)\b|font-weight-\d)|#[\da-f]{3,8}\b|\brgba?\((?!from )|font-weight:\s*\d|["']wght["']\s*\d/i
+    expect(files.filter(file => bypass.test(stripComments(read(file))))).toEqual([])
+  })
+
   it('flattens into one stylesheet', () => {
     expect(stripComments(libraryCss())).not.toMatch(/@import/)
   })
@@ -130,14 +142,14 @@ function ownsSharedSemanticRule(file: string, selector: string, body: string): b
   if (!control || classes.some(name => !CONTROL_TYPOGRAPHY_CLASSES.has(name))
     || roles.some(name => !['select', 'accordion', 'switcher'].includes(name))) return false
   return declarations.length > 0 && declarations.every(value => (
-    /^(?:font-weight: var\(--uf-type-control-weight(?:-emphasis)?\)|font-variation-settings: "wght" var\(--uf-type-control-weight(?:-emphasis)?\)|color: (?:currentColor|var\(--uf-color-fg-muted\)|var\(--uf-text-color,\s*currentColor\)))$/.test(value)
+    /^(?:font-weight: var\(--uf-interactive-weight(?:-emphasis)?\)|font-variation-settings: "wght" var\(--uf-interactive-weight(?:-emphasis)?\)|color: (?:currentColor|var\(--uf-color-fg-muted\)|var\(--uf-text-color,\s*currentColor\)))$/.test(value)
   ))
 }
 
 describe('shared semantic CSS ownership', () => {
   it('allows control typography without granting arbitrary component styles', () => {
     const selector = '.uf-breadcrumb-label :is(.uf-text[data-scope], .uf-text__content, .uf-icon)'
-    expect(ownsSharedSemanticRule('interaction.css', selector, 'color: currentColor; font-weight: var(--uf-type-control-weight);')).toBe(true)
+    expect(ownsSharedSemanticRule('interaction.css', selector, 'color: currentColor; font-weight: var(--uf-interactive-weight);')).toBe(true)
     expect(ownsSharedSemanticRule('interaction.css', selector, 'display: grid;')).toBe(false)
     expect(ownsSharedSemanticRule('interaction.css', selector, 'color: red;')).toBe(false)
     expect(ownsSharedSemanticRule('interaction.css', selector + ' .foreign', 'color: currentColor;')).toBe(false)

@@ -1,0 +1,144 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Pagination / Search Results",
+  "description": "Search Results product scenario for the Pagination component.",
+  "framework": "react",
+  "preview": {
+    "entryPath": "./Pagination.preview.tsx",
+    "exportName": "PaginationPreview"
+  },
+  "root": {
+    "type": "Pagination",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "page": {
+        "$ref": "props.page"
+      },
+      "defaultPage": {
+        "$ref": "props.defaultPage"
+      },
+      "total": {
+        "$ref": "props.total"
+      },
+      "pageSize": {
+        "$ref": "props.pageSize"
+      },
+      "siblingCount": {
+        "$ref": "props.siblingCount"
+      },
+      "disabled": {
+        "$ref": "props.disabled"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "defaultPage": 4,
+      "total": 248,
+      "pageSize": 20,
+      "siblingCount": 2,
+      "membrane": true,
+      "labels": {
+        "choosePage": "Choose results page"
+      }
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "page",
+      "type": "number",
+      "required": false,
+      "description": "Controlled current page, from 1; a page past the last one shows the last page."
+    },
+    {
+      "name": "defaultPage",
+      "type": "number",
+      "required": false,
+      "description": "Uncontrolled page on mount, from 1; read once.",
+      "defaultValue": 1
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "required": false,
+      "description": "Number of items being paged, an integer from 0; no items still show page 1.",
+      "defaultValue": 0
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "description": "Items per page, an integer from 1.",
+      "defaultValue": 10
+    },
+    {
+      "name": "siblingCount",
+      "type": "number",
+      "required": false,
+      "description": "Page buttons on each side of the current page, an integer from 0 to 20; the bar keeps its length near either end.",
+      "defaultValue": 1
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disables page changes and the picker button; an open picker can still be closed.",
+      "defaultValue": false
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Membrane spacing around the navigation buttons; the picker dialog owns its own spacing.",
+      "defaultValue": true
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Names and text of the component's own controls; the nav itself takes a native aria-label or aria-labelledby."
+    }
+  ],
+  "meta": {
+    "name": "Search Results",
+    "component": "Pagination",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Pagination/Pagination.tsx",
+    "contract": "Pagination/Pagination.json"
+  }
+}

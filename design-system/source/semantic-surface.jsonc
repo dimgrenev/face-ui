@@ -7,12 +7,8 @@
       "name": "--uf-color-background",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-background)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-background)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main)"
         }
       ]
     },
@@ -21,11 +17,7 @@
       "name": "--uf-color-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-background)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-background)"
         }
       ]
@@ -35,12 +27,8 @@
       "name": "--uf-color-panel",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-panel)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-panel)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main)"
         }
       ]
     },
@@ -49,12 +37,8 @@
       "name": "--uf-color-props-panel",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-12)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-background)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main)"
         }
       ]
     },
@@ -63,11 +47,7 @@
       "name": "--uf-color-header",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-background)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-background)"
         }
       ]
@@ -77,12 +57,8 @@
       "name": "--uf-color-input",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-background)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-background)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-control)"
         }
       ]
     },
@@ -91,11 +67,7 @@
       "name": "--uf-color-bg-code",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-bg-code)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-bg-code)"
         }
       ]
@@ -105,11 +77,7 @@
       "name": "--uf-color-border",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-border)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-border)"
         }
       ]
@@ -119,11 +87,7 @@
       "name": "--uf-color-border-hover",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-border-hover)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-border-hover)"
         }
       ]
@@ -133,11 +97,7 @@
       "name": "--uf-color-border-subtle",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-border-subtle)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-border-subtle)"
         }
       ]
@@ -147,11 +107,7 @@
       "name": "--uf-color-ring",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-ring)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-ring)"
         }
       ]
@@ -161,11 +117,7 @@
       "name": "--uf-color-glyph-line",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-glyph-line)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-glyph-line)"
         }
       ]
@@ -175,12 +127,8 @@
       "name": "--uf-overlay-backdrop-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-overlay-backdrop-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-overlay-backdrop-bg)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-scrim)"
         }
       ]
     },
@@ -189,12 +137,8 @@
       "name": "--uf-overlay-surface-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-surface-sidebar, var(--uf-color-white-14))"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main)"
         }
       ]
     },
@@ -203,12 +147,8 @@
       "name": "--uf-overlay-surface-underlay-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-overlay-surface-underlay-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-overlay-surface-underlay-bg)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-underlay)"
         }
       ]
     },
@@ -217,11 +157,7 @@
       "name": "--uf-overlay-surface-background",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "linear-gradient(var(--uf-overlay-surface-bg), var(--uf-overlay-surface-bg)), var(--uf-overlay-surface-underlay-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "linear-gradient(var(--uf-overlay-surface-bg), var(--uf-overlay-surface-bg)), var(--uf-overlay-surface-underlay-bg)"
         }
       ]
@@ -231,12 +167,8 @@
       "name": "--uf-overlay-header-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-overlay-header-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-overlay-header-bg)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-header)"
         }
       ]
     },
@@ -245,11 +177,7 @@
       "name": "--uf-overlay-header-background",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-overlay-header-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-overlay-header-bg)"
         }
       ]
@@ -259,11 +187,7 @@
       "name": "--uf-overlay-surface-border",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-border)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-border)"
         }
       ]
@@ -273,12 +197,8 @@
       "name": "--uf-control-surface-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-white-4)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-black-2)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-control)"
         }
       ]
     },
@@ -287,12 +207,8 @@
       "name": "--uf-floating-surface-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "rgb(from var(--uf-color-white-10) round(nearest, calc(r * alpha), 1) round(nearest, calc(g * alpha), 1) round(nearest, calc(b * alpha), 1) / 1)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-floating)"
         }
       ]
     },
@@ -301,11 +217,7 @@
       "name": "--uf-dropdown-surface-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-floating-surface-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-floating-surface-bg)"
         }
       ]
@@ -315,12 +227,8 @@
       "name": "--uf-dropdown-surface-underlay-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-overlay-surface-underlay-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-color-white-100)"
         }
       ]
     },
@@ -329,11 +237,7 @@
       "name": "--uf-dropdown-surface-background",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-dropdown-surface-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-dropdown-surface-bg)"
         }
       ]
@@ -343,11 +247,7 @@
       "name": "--uf-dropdown-surface-border",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-dropdown-surface-border)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-dropdown-surface-border)"
         }
       ]
@@ -357,11 +257,7 @@
       "name": "--uf-tooltip-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-floating-surface-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-floating-surface-bg)"
         }
       ]
@@ -371,11 +267,7 @@
       "name": "--uf-tooltip-background",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-tooltip-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-tooltip-bg)"
         }
       ]
@@ -385,11 +277,7 @@
       "name": "--uf-tooltip-fg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-tooltip-fg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-tooltip-fg)"
         }
       ]
@@ -399,11 +287,7 @@
       "name": "--uf-tooltip-border",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-tooltip-border)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-tooltip-border)"
         }
       ]
@@ -413,11 +297,7 @@
       "name": "--uf-color-strip-s",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "0"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "0"
         }
       ]
@@ -427,12 +307,8 @@
       "name": "--uf-color-strip-l",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "1"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "0"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-strip-lightness)"
         }
       ]
     },
@@ -441,12 +317,458 @@
       "name": "--uf-color-strip-edge",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "0.02"
-        },
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-main-base",
+      "variants": [
         {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "0.02"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-bg-1)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-navigation-base",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-bg-2)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-main",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main-base)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-navigation",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-navigation-base)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-playground",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-sidebar",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-surface-main)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-sidebar-tint",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-sidebar-tint)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-floating",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-bg-0)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-control",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-1)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-clear",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-0)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-divider-active",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-divider-active)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-workspace-divider-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-border-subtle)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-workspace-divider-active-color",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-divider-active)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-scrim",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-overlay-backdrop-bg)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-underlay",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-overlay-surface-underlay-bg)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-header",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-overlay-header-bg)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-surface-emphasis)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-empty-workspace",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-empty-workspace)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-on-media",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-media)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-on-media-muted",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-media-muted)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-media-scrim-soft",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-media-scrim-soft)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-media-scrim-strong",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-media-scrim-strong)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-media-outline",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-media-outline)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-wash",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-surface-wash)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-tint",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-surface-tint)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-surface-highlight",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-surface-highlight)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-border-faint",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-border-faint)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-border-muted",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-border-muted)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-border-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-border-emphasis)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-on-media-dark",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-media-dark)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-media-outline-strong",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-media-outline-strong)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-scrim-compact",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-scrim-compact)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-checker-dark",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-checker-dark)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-checker-light",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-checker-light)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-inverse-control",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-inverse-control)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-inverse-hover",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-inverse-hover)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-inverse-emphasis",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-inverse-emphasis)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-chrome-hover",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-chrome-hover)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-inverse-chrome-hover",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-inverse-chrome-hover)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-chrome-grid",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-chrome-grid)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-inverse-chrome-grid",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-inverse-chrome-grid)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-chrome-caption",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-chrome-caption)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-inverse-chrome-caption",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-inverse-chrome-caption)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-border-soft",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-surface-tint)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-surface",
+      "name": "--uf-color-mask-ink",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-on-media-dark)"
         }
       ]
     }

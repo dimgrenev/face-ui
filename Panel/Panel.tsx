@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Panel — side navigation: links in expandable groups that collapses to a rail, or a sheet on narrow screens. */
 import {
   forwardRef,
@@ -52,7 +54,8 @@ export interface PanelItem extends Omit<CollectionItem, 'textValue'> {
 export type PanelLabels = Pick<CommonLabels, 'open' | 'close' | 'expand' | 'collapse'>
 
 export interface PanelProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLElement>,
     | 'children'
     | 'role'
@@ -136,6 +139,7 @@ const defaultRootLabels = Object.freeze({ nav: 'Sidebar' })
 export const Panel = forwardRef<HTMLElement, PanelProps>(
   function Panel(props, ref) {
     const {
+      controlHeight,
       items,
       value,
       defaultValue = null,
@@ -159,6 +163,7 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(
       style,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const strings = resolveLabels(defaultLabels, labels, 'Panel')
 
     const collection = readCollection<PanelItem>(items, {
@@ -340,10 +345,14 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(
                 </button>
               )}
             </Membrane>
-            {isOpen && (
-              <ul {...part('group')} id={groupId} className="uf-sidebar-group">
-                {renderRows(key, after)}
-              </ul>
+            {group && (
+              <Reveal>
+                {isOpen ? (
+                  <ul {...part('group')} id={groupId} className="uf-sidebar-group">
+                    {renderRows(key, after)}
+                  </ul>
+                ) : null}
+              </Reveal>
             )}
           </li>
         )
@@ -361,6 +370,7 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(
     )
     const root = {
       'aria-label': defaultRootLabels.nav,
+      ...heightAttrs,
       ...rest,
       ...part('root'),
       ref: rootRefs,

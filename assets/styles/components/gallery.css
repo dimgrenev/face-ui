@@ -59,7 +59,7 @@
 
 .uf-gallery-icon-button[data-scope="button"][data-icon-only] {
   --uf-icon-only-size: var(--face-gallery-header-control-height);
-  background: var(--uf-color-black-0);
+  background: var(--uf-gallery-clear-bg);
   border: none;
   margin: 0;
   color: var(--uf-type-control-color);
@@ -68,7 +68,7 @@
 }
 
 .uf-gallery-icon-button[data-scope="button"][data-icon-only]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-gallery-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 
@@ -177,5 +177,5 @@
 
 .uf-gallery[data-theme="dark"] .uf-table[data-scope] th,
 .uf-gallery[data-theme="dark"] .uf-table[data-scope] td {
-  background: var(--uf-color-bg);
+  background: var(--uf-gallery-surface-bg);
 }

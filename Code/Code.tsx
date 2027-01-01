@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useEffect,
@@ -51,7 +52,8 @@ const defaultLabels: CodeLabels = Object.freeze({
 const CONFIRMATION = 2000
 
 export interface CodeProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLDivElement>,
     'children' | 'title' | 'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
   > {
@@ -120,6 +122,7 @@ function readMarked(highlightedLines: unknown): ReadonlySet<number> {
 /** A block of source code with an optional title, line numbers, marked lines, syntax colors, copy and collapse. */
 export const Code = forwardRef<HTMLDivElement, CodeProps>(function Code(
   {
+    controlHeight,
     children,
     language,
     tokenizedLines,
@@ -136,6 +139,7 @@ export const Code = forwardRef<HTMLDivElement, CodeProps>(function Code(
   },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   const lines = readLines(children)
   const tokens = readTokens(tokenizedLines, lines)
   const marked = readMarked(highlightedLines)
@@ -203,6 +207,7 @@ export const Code = forwardRef<HTMLDivElement, CodeProps>(function Code(
 
   return (
     <div
+      {...heightAttrs}
       ref={ref}
       {...rest}
       {...codeAnatomy.getPartAttrs('root')}

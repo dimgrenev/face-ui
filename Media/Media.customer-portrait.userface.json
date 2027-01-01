@@ -1,0 +1,246 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Media / Customer Portrait",
+  "description": "Customer Portrait product scenario for the Media component.",
+  "framework": "react",
+  "root": {
+    "type": "Media",
+    "props": {
+      "src": {
+        "$ref": "props.src"
+      },
+      "width": {
+        "$ref": "props.width"
+      },
+      "height": {
+        "$ref": "props.height"
+      },
+      "fallback": {
+        "$ref": "props.fallback"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      },
+      "hidden": {
+        "$ref": "props.hidden"
+      },
+      "type": {
+        "$ref": "props.type"
+      },
+      "alt": {
+        "$ref": "props.alt"
+      },
+      "variant": {
+        "$ref": "props.variant"
+      },
+      "objectFit": {
+        "$ref": "props.objectFit"
+      },
+      "loading": {
+        "$ref": "props.loading"
+      },
+      "decoding": {
+        "$ref": "props.decoding"
+      },
+      "controls": {
+        "$ref": "props.controls"
+      },
+      "autoPlay": {
+        "$ref": "props.autoPlay"
+      },
+      "loop": {
+        "$ref": "props.loop"
+      },
+      "muted": {
+        "$ref": "props.muted"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      },
+      "children": {
+        "$ref": "props.children"
+      },
+      "poster": {
+        "$ref": "props.poster"
+      },
+      "playsInline": {
+        "$ref": "props.playsInline"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "type": "image",
+      "src": "/assets/media/examples/office-core/lobby-glass-blocks.webp",
+      "alt": "Customer profile portrait",
+      "variant": "circle",
+      "width": 96,
+      "membrane": true
+    }
+  },
+  "controls": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "description": "URL of the source; a missing or empty one counts as a failed load."
+    },
+    {
+      "name": "width",
+      "type": "any",
+      "required": false,
+      "description": "Width of the box: a number or numeric string is pixels, or pass a CSS length. Wins over `style.width`; default: full available width."
+    },
+    {
+      "name": "height",
+      "type": "any",
+      "required": false,
+      "description": "Height of the box: a number or numeric string is pixels, or pass a CSS length. Wins over `style.height`; default: the media's own ratio."
+    },
+    {
+      "name": "fallback",
+      "type": "any",
+      "required": false,
+      "description": "Content shown in place of the media while its source is missing or failed to load."
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Membrane spacing around the box, for media aligned with a row of controls.",
+      "defaultValue": false
+    },
+    {
+      "name": "hidden",
+      "type": "boolean",
+      "required": false,
+      "description": "Hide the entire media box, including its fallback and outer spacing."
+    },
+    {
+      "name": "type",
+      "type": "select",
+      "required": false,
+      "description": "Element that renders the source: `image` (default), `video` or `audio`; the other props follow it.",
+      "options": [
+        "image",
+        "video",
+        "audio"
+      ],
+      "defaultValue": "image"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "required": false,
+      "description": "Text that stands for the image to people who cannot see it; `\"\"` marks the image decorative."
+    },
+    {
+      "name": "variant",
+      "type": "select",
+      "required": false,
+      "description": "Frame of the image: the system radius (default), a circle cut from its center, or a bordered thumbnail.",
+      "options": [
+        "default",
+        "circle",
+        "thumbnail"
+      ],
+      "defaultValue": "default"
+    },
+    {
+      "name": "objectFit",
+      "type": "select",
+      "required": false,
+      "description": "How the media fills a box whose height is set: `cover` crops, `contain` letterboxes. Default: cover for images, contain for video.",
+      "options": [
+        "cover",
+        "contain",
+        "fill",
+        "none"
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "select",
+      "required": false,
+      "description": "`lazy` waits to fetch the image until it nears the viewport; `eager` (default) fetches it at once.",
+      "options": [
+        "eager",
+        "lazy"
+      ]
+    },
+    {
+      "name": "decoding",
+      "type": "select",
+      "required": false,
+      "description": "`async` (default) decodes the image off the main thread; `sync` shows it in the same frame as the content around it.",
+      "options": [
+        "async",
+        "sync",
+        "auto"
+      ],
+      "defaultValue": "async"
+    },
+    {
+      "name": "controls",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows the browser's playback controls; without them only `autoPlay` or script can play the media."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Starts playback as soon as it can; most browsers block it unless the media is `muted`."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "description": "Starts playback over from the beginning when it reaches the end."
+    },
+    {
+      "name": "muted",
+      "type": "boolean",
+      "required": false,
+      "description": "Starts with the sound off."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the player for assistive technology."
+    },
+    {
+      "name": "children",
+      "type": "any",
+      "required": false,
+      "description": "Native `<track>` elements for captions, subtitles, descriptions or chapters."
+    },
+    {
+      "name": "poster",
+      "type": "string",
+      "required": false,
+      "description": "URL of the image shown until playback starts."
+    },
+    {
+      "name": "playsInline",
+      "type": "boolean",
+      "required": false,
+      "description": "Plays inside the page on iPhone instead of switching to fullscreen, as a background video needs."
+    }
+  ],
+  "meta": {
+    "name": "Customer Portrait",
+    "component": "Media",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Media/Media.tsx",
+    "contract": "Media/Media.json"
+  }
+}

@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Panel",
   "description": "Side navigation: links in expandable groups that collapses to a rail, or a sheet on narrow screens.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "items": {
       "type": "array",
       "required": false,
@@ -364,5 +383,6 @@
       "Modal"
     ],
     "context": "app"
-  }
+  },
+  "kind": "component"
 }

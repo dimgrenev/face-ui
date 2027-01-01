@@ -27,7 +27,7 @@ export interface ParsedProp {
     example?: string;
   };
   // Enriched metadata
-  options?: string[]; // для union types (closed set)
+  options?: Array<string | number>; // для union types (closed set)
   suggestions?: string[]; // для mixed unions (open-ended with known values)
   enumValues?: Record<string, string | number>; // для enums
   isArray?: boolean;
@@ -630,16 +630,16 @@ export class AdvancedPropParser {
         } catch {}
 
         // Union literal options
-        let options: string[] | undefined;
+        let options: Array<string | number> | undefined;
         let hasFreeformMember = false;
         try {
           if (propType.isUnion && propType.isUnion()) {
-            const opts: string[] = [];
+            const opts: Array<string | number> = [];
             for (const u of propType.getUnionTypes()) {
               if (u.isUndefined && u.isUndefined()) continue;
               if (u.isNull && u.isNull()) continue;
               if (u.isStringLiteral && u.isStringLiteral()) opts.push(String(u.getLiteralValue()));
-              else if (u.isNumberLiteral && u.isNumberLiteral()) opts.push(String(u.getLiteralValue()));
+              else if (u.isNumberLiteral && u.isNumberLiteral()) opts.push(Number(u.getLiteralValue()));
               else if (u.isBooleanLiteral && u.isBooleanLiteral()) opts.push(String(u.getLiteralValue()));
               else {
                 // Non-literal member (bare `string`, `number`, `boolean`, etc.) →
@@ -723,7 +723,7 @@ export class AdvancedPropParser {
         let finalOptions = options;
         let suggestions: string[] | undefined;
         if (hasFreeformMember && options && options.length > 0) {
-          suggestions = options;
+          suggestions = options.map(String);
           finalOptions = undefined; // not a closed enum
         }
 

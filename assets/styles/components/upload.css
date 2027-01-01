@@ -17,7 +17,7 @@
 }
 .uf-upload[data-dragging] [data-scope="upload"][data-part="dropzone"] {
   border-color: var(--uf-color-fg);
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-upload-hover-bg);
 }
 .uf-upload[data-invalid] [data-scope="upload"][data-part="dropzone"] {
   border-color: var(--uf-color-destructive);

@@ -2,58 +2,36 @@
 
 :root {
   --uf-shadow-none: none;
-  --uf-elevation-0: var(--uf-shadow-none);
+  --uf-shadow-sm: 0 1px 2px var(--uf-color-black-10);
+  --uf-shadow-base: 0 2px 6px var(--uf-color-black-12);
+  --uf-shadow-md: 0 2px 4px -1px var(--uf-color-black-8), 0 6px 16px -4px var(--uf-color-black-14);
+  --uf-shadow-lg: 0 2px 6px -2px var(--uf-color-black-10), 0 10px 24px -6px var(--uf-color-black-16);
+  --uf-shadow-xl: 0 4px 12px -4px var(--uf-color-black-10), 0 16px 40px -10px var(--uf-color-black-20);
+  --uf-theme-shadow-0: var(--uf-shadow-none);
+  --uf-theme-shadow-1: var(--uf-shadow-sm);
+  --uf-theme-shadow-2: var(--uf-shadow-base);
+  --uf-theme-shadow-3: var(--uf-shadow-md);
+  --uf-theme-shadow-4: var(--uf-shadow-lg);
+  --uf-theme-shadow-5: var(--uf-shadow-xl);
+  --uf-elevation-0: var(--uf-theme-shadow-0);
+  --uf-elevation-1: var(--uf-theme-shadow-1);
+  --uf-elevation-2: var(--uf-theme-shadow-2);
+  --uf-elevation-3: var(--uf-theme-shadow-3);
+  --uf-elevation-4: var(--uf-theme-shadow-4);
+  --uf-elevation-5: var(--uf-theme-shadow-5);
+  --uf-overlay-surface-shadow: var(--uf-elevation-0);
+  --uf-tooltip-surface-shadow: var(--uf-elevation-2);
+  --uf-toast-surface-shadow: var(--uf-elevation-2);
+  --uf-dropdown-surface-shadow: var(--uf-elevation-3);
+  --uf-modal-surface-shadow: var(--uf-elevation-5);
   --uf-z-dropdown: 2300;
   --uf-z-overlay: 1900;
   --uf-z-modal: 2100;
   --uf-z-toast: 2400;
+  --uf-backdrop-blur-overlay: 120px;
   --uf-overlay-backdrop-blur: 0px;
   --uf-overlay-surface-blur: 24px;
-  --uf-overlay-surface-shadow: none;
   --uf-dropdown-surface-blur: var(--uf-overlay-surface-blur);
   --uf-overlay-enter-y: 10px;
   --uf-overlay-enter-scale: 0.985;
-}
-
-:root,
-[data-theme='light'],
-[data-theme='dark'] {
-  --uf-shadow-sm: 0 1px 2px var(--uf-color-black-6);
-  --uf-shadow-base: 0 1px 3px var(--uf-color-black-10), 0 1px 2px var(--uf-color-black-6);
-  --uf-shadow-md: 0 4px 6px var(--uf-color-black-10), 0 2px 4px var(--uf-color-black-6);
-  --uf-shadow-lg: 0 10px 15px var(--uf-color-black-10), 0 4px 6px var(--uf-color-black-6);
-  --uf-shadow-xl: 0 20px 25px var(--uf-color-black-10), 0 10px 10px var(--uf-color-black-4);
-  --uf-elevation-1: var(--uf-shadow-sm);
-  --uf-elevation-2: var(--uf-shadow-base);
-  --uf-elevation-3: var(--uf-shadow-md);
-  --uf-elevation-4: var(--uf-shadow-lg);
-  --uf-elevation-5: var(--uf-shadow-xl);
-  --uf-backdrop-blur-overlay: 120px;
-}
-
-:root[data-theme='light'],
-[data-theme='light'] {
-  --uf-shadow-sm: 0 1px 2px var(--uf-color-black-6);
-  --uf-shadow-base: 0 1px 3px var(--uf-color-black-10), 0 1px 2px var(--uf-color-black-6);
-  --uf-shadow-md: 0 4px 6px var(--uf-color-black-10), 0 2px 4px var(--uf-color-black-6);
-  --uf-shadow-lg: 0 10px 15px var(--uf-color-black-10), 0 4px 6px var(--uf-color-black-6);
-  --uf-shadow-xl: 0 20px 25px var(--uf-color-black-10), 0 10px 10px var(--uf-color-black-4);
-  --uf-backdrop-blur-overlay: 120px;
-  --uf-dropdown-surface-shadow: var(--uf-shadow-lg);
-}
-
-:root[data-theme='dark'],
-:root:not([data-theme]),
-[data-theme='dark'] {
-  --uf-shadow-sm: 0 1px 2px var(--uf-color-black-30);
-  --uf-shadow-base: 0 1px 3px var(--uf-color-black-40), 0 1px 2px var(--uf-color-black-30);
-  --uf-shadow-md: 0 4px 6px var(--uf-color-black-40), 0 2px 4px var(--uf-color-black-30);
-  --uf-shadow-lg: 0 10px 15px var(--uf-color-black-50), 0 4px 6px var(--uf-color-black-40);
-  --uf-shadow-xl: 0 20px 25px var(--uf-color-black-50), 0 10px 10px var(--uf-color-black-40);
-  --uf-backdrop-blur-overlay: 120px;
-}
-
-:root,
-[data-theme='dark'] {
-  --uf-dropdown-surface-shadow: none;
 }

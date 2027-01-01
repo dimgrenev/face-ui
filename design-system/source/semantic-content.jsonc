@@ -7,11 +7,7 @@
       "name": "--uf-color-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-foreground)"
         }
       ]
@@ -21,11 +17,7 @@
       "name": "--uf-color-fg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-foreground)"
         }
       ]
@@ -35,11 +27,7 @@
       "name": "--uf-color-text-primary",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-foreground)"
         }
       ]
@@ -49,12 +37,18 @@
       "name": "--uf-color-text-secondary",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-text-secondary)"
-        },
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-faint",
+      "variants": [
         {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-text-secondary)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-5)"
         }
       ]
     },
@@ -63,12 +57,8 @@
       "name": "--uf-color-fg-muted",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "color-mix(in srgb, var(--uf-color-foreground) 64%, transparent)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-6)"
         }
       ]
     },
@@ -77,11 +67,7 @@
       "name": "--uf-color-text-code",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-foreground)"
         }
       ]
@@ -91,11 +77,7 @@
       "name": "--uf-color-active-text",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-active-text)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-active-text)"
         }
       ]
@@ -105,11 +87,7 @@
       "name": "--uf-color-primary",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-primary)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-primary)"
         }
       ]
@@ -119,12 +97,78 @@
       "name": "--uf-color-primary-fg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-primary-fg)"
-        },
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-fg-transparent",
+      "variants": [
         {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
-          "value": "var(--uf-theme-primary-fg)"
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-fg-0)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-placeholder",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-color-fg-muted)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-dim",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-text-dim)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-disabled",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-text-disabled)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-quiet",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-text-quiet)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-muted",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-text-muted)"
+        }
+      ]
+    },
+    {
+      "sheet": "semantic-content",
+      "name": "--uf-color-text-supporting",
+      "variants": [
+        {
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
+          "value": "var(--uf-theme-text-supporting)"
         }
       ]
     }

@@ -1,0 +1,331 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Tile / Collapsible Workspace",
+  "description": "Collapsible Workspace product scenario for the Tile component.",
+  "framework": "react",
+  "root": {
+    "type": "Tile",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "children": {
+        "$ref": "props.children"
+      },
+      "variant": {
+        "$ref": "props.variant"
+      },
+      "density": {
+        "$ref": "props.density"
+      },
+      "tone": {
+        "$ref": "props.tone"
+      },
+      "actionVisibility": {
+        "$ref": "props.actionVisibility"
+      },
+      "icon": {
+        "$ref": "props.icon"
+      },
+      "iconPosition": {
+        "$ref": "props.iconPosition"
+      },
+      "leading": {
+        "$ref": "props.leading"
+      },
+      "meta": {
+        "$ref": "props.meta"
+      },
+      "disabled": {
+        "$ref": "props.disabled"
+      },
+      "active": {
+        "$ref": "props.active"
+      },
+      "interactive": {
+        "$ref": "props.interactive"
+      },
+      "stretchText": {
+        "$ref": "props.stretchText"
+      },
+      "chevron": {
+        "$ref": "props.chevron"
+      },
+      "aria-expanded": {
+        "$ref": "props.aria-expanded"
+      },
+      "aria-busy": {
+        "$ref": "props.aria-busy"
+      },
+      "fullWidth": {
+        "$ref": "props.fullWidth"
+      },
+      "align": {
+        "$ref": "props.align"
+      },
+      "indent": {
+        "$ref": "props.indent"
+      },
+      "truncate": {
+        "$ref": "props.truncate"
+      },
+      "overflowIndicator": {
+        "$ref": "props.overflowIndicator"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      },
+      "actions": {
+        "$ref": "props.actions"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "children": "Customer success",
+      "meta": "12",
+      "tone": "neutral",
+      "icon": "folder",
+      "chevron": "down",
+      "aria-expanded": false,
+      "active": true,
+      "fullWidth": true,
+      "align": "start",
+      "actionVisibility": "reveal",
+      "membrane": true
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "children",
+      "type": "any",
+      "required": false,
+      "description": "Label of the row; plain text truncates, rich content keeps its own layout."
+    },
+    {
+      "name": "variant",
+      "type": "select",
+      "required": false,
+      "description": "Visual variant.",
+      "options": [
+        "default",
+        "ghost"
+      ],
+      "defaultValue": "default"
+    },
+    {
+      "name": "density",
+      "type": "select",
+      "required": false,
+      "description": "Density adjusts internal padding while keeping the shared control rhythm.",
+      "options": [
+        "default",
+        "spacious"
+      ],
+      "defaultValue": "default"
+    },
+    {
+      "name": "tone",
+      "type": "select",
+      "required": false,
+      "description": "Semantic visual tone for muted, accent, status, or destructive rows.",
+      "options": [
+        "neutral",
+        "muted",
+        "accent",
+        "positive",
+        "warning",
+        "destructive"
+      ],
+      "defaultValue": "neutral"
+    },
+    {
+      "name": "actionVisibility",
+      "type": "select",
+      "required": false,
+      "description": "Controls how the actions slot is revealed.",
+      "options": [
+        "reveal",
+        "hover",
+        "always",
+        "hidden"
+      ],
+      "defaultValue": "reveal"
+    },
+    {
+      "name": "icon",
+      "type": "any",
+      "required": false,
+      "description": "Icon (string from registry or ReactNode)."
+    },
+    {
+      "name": "iconPosition",
+      "type": "select",
+      "required": false,
+      "description": "Icon at the start or end of the label, following text direction. Default: start.",
+      "options": [
+        "start",
+        "end"
+      ],
+      "defaultValue": "start"
+    },
+    {
+      "name": "leading",
+      "type": "any",
+      "required": false,
+      "description": "Isolated leading slot for nested controls such as disclosure or file action buttons."
+    },
+    {
+      "name": "meta",
+      "type": "any",
+      "required": false,
+      "description": "Secondary text or status at the inline end of the row, before actions."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disable the primary action. Nested controls own their disabled state.",
+      "defaultValue": false
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "required": false,
+      "description": "Active / selected state.",
+      "defaultValue": false
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": "Enable a primary action; inferred from onClick, aria-expanded or an explicit button/tab role."
+    },
+    {
+      "name": "stretchText",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch text area (flex:1)."
+    },
+    {
+      "name": "chevron",
+      "type": "select",
+      "required": false,
+      "description": "Trailing disclosure chevron: `down` flips with aria-expanded; `end` points to the inline end, mirrors in right-to-left text and turns down when expanded.",
+      "options": [
+        "down",
+        "end"
+      ]
+    },
+    {
+      "name": "aria-expanded",
+      "type": "boolean",
+      "required": false,
+      "description": "Expanded state of the controlled region; makes the row a disclosure button and orients the chevron.",
+      "options": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "aria-busy",
+      "type": "boolean",
+      "required": false,
+      "description": "Busy state of the row region, reflected by the wait cursor.",
+      "options": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Full width tile.",
+      "defaultValue": true
+    },
+    {
+      "name": "align",
+      "type": "select",
+      "required": false,
+      "description": "Inline alignment of the content, following text direction. Default: start.",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "defaultValue": "start"
+    },
+    {
+      "name": "indent",
+      "type": "number",
+      "required": false,
+      "description": "Indent steps for nested rows, an integer from 0 to 9."
+    },
+    {
+      "name": "truncate",
+      "type": "boolean",
+      "required": false,
+      "description": "Keep the plain caption on one clipped line. Rich content keeps its own layout.",
+      "defaultValue": true
+    },
+    {
+      "name": "overflowIndicator",
+      "type": "select",
+      "required": false,
+      "description": "Overflow cue for the plain caption. Composed Text owns its own cue. Default: fade.",
+      "options": [
+        "fade",
+        "ellipsis"
+      ],
+      "defaultValue": "fade"
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Membrane spacing around the tile.",
+      "defaultValue": true
+    },
+    {
+      "name": "actions",
+      "type": "any",
+      "required": false,
+      "description": "Nested action buttons at the inline end; their clicks do not reach the tile."
+    }
+  ],
+  "meta": {
+    "name": "Collapsible Workspace",
+    "component": "Tile",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Tile/Tile.tsx",
+    "contract": "Tile/Tile.json"
+  }
+}

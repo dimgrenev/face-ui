@@ -1,38 +1,113 @@
 /* Generated from canonical design-system source. */
 
 :root {
-  --uf-control-font-size: 14px;
-  --uf-control-line-height: 20px;
-  --uf-control-pad-y: 6px;
+  --uf-control-font-size: var(--uf-type-control-size);
+  --uf-control-line-height: var(--uf-type-control-line-height);
   --uf-control-height: 32px;
-  --uf-control-pad-text: 8px;
-  --uf-control-pad-icon: 6px;
   --uf-control-gap: 8px;
-  --uf-text-body-size: 14px;
-  --uf-text-body-line-height: 20px;
-  --uf-text-section-size: 12px;
-  --uf-text-section-line-height: 16px;
+  --uf-text-body-size: var(--uf-type-text-size);
+  --uf-text-body-line-height: var(--uf-type-text-line-height);
+  --uf-text-section-size: var(--uf-type-small-size);
+  --uf-text-section-line-height: var(--uf-type-small-line-height);
   --uf-text-pad-y: 0px;
-  --uf-topbar-control-height: 32px;
   --uf-topbar-pad-top: 12px;
   --uf-topbar-pad-right: 12px;
   --uf-topbar-pad-bottom: 2px;
   --uf-topbar-pad-left: 12px;
   --uf-topbar-slot-pad-y: 0px;
-  --uf-control-pad-start: var(--uf-control-pad-text);
-  --uf-control-pad-end: var(--uf-control-pad-text);
   --uf-option-indent: calc(var(--uf-icon-size) + var(--uf-control-gap) - var(--uf-spacing-1));
   --uf-content-inset: 12px;
   --uf-icon-size: 20px;
-  --uf-icon-only-size: 32px;
   --uf-hidden-input-size: 1px;
   --uf-hidden-input-offset: -1px;
-  --uf-interactive-weight: 300;
+}
+
+:root,
+.uf-compact,
+.uf-large,
+:where([data-uf-control-height], [data-uf-control-default]) {
+  --uf-control-pad-y: max(0px, calc((var(--uf-control-height) - var(--uf-control-line-height)) / 2));
+  --uf-control-pad-text: calc(var(--uf-control-pad-y) + 2 * var(--uf-text-edge-inset));
+  --uf-control-pad-icon: max(0px, calc((var(--uf-control-height) - var(--uf-icon-size)) / 2));
+  --uf-topbar-control-height: var(--uf-control-height);
+  --uf-control-pad-start: var(--uf-control-pad-text);
+  --uf-control-pad-end: var(--uf-control-pad-text);
+  --uf-icon-only-size: var(--uf-control-height);
+}
+
+:where([data-uf-control-height], [data-uf-control-default]) {
+  --uf-control-height: var(--uf-control-scope-height, var(--uf-control-requested-height));
 }
 
 :root,
 [data-theme='light'],
 [data-theme='dark'] {
-  --uf-workspace-resize-line-color: var(--uf-color-border);
-  --uf-workspace-resize-line-active-color: var(--uf-color-border-hover);
+  --uf-workspace-resize-line-color: var(--uf-workspace-divider-color);
+  --uf-workspace-resize-line-active-color: var(--uf-workspace-divider-active-color);
+  --uf-interactive-weight-emphasis: var(--uf-type-control-weight-emphasis);
+  --uf-interactive-weight: var(--uf-type-control-weight);
+}
+
+[data-uf-control-height] {
+  --uf-control-scope-height: var(--uf-control-requested-height);
+}
+
+[data-uf-control-height="20"],
+[data-uf-control-default="20"] {
+  --uf-control-requested-height: 20px;
+}
+
+[data-uf-control-height="24"],
+[data-uf-control-default="24"] {
+  --uf-control-requested-height: 24px;
+}
+
+[data-uf-control-height="28"],
+[data-uf-control-default="28"] {
+  --uf-control-requested-height: 28px;
+}
+
+[data-uf-control-height="32"],
+[data-uf-control-default="32"] {
+  --uf-control-requested-height: 32px;
+}
+
+[data-uf-control-height="36"],
+[data-uf-control-default="36"] {
+  --uf-control-requested-height: 36px;
+}
+
+[data-uf-control-height="40"],
+[data-uf-control-default="40"] {
+  --uf-control-requested-height: 40px;
+}
+
+[data-uf-control-height="44"],
+[data-uf-control-default="44"] {
+  --uf-control-requested-height: 44px;
+}
+
+[data-uf-control-height="48"],
+[data-uf-control-default="48"] {
+  --uf-control-requested-height: 48px;
+}
+
+[data-uf-control-height="52"],
+[data-uf-control-default="52"] {
+  --uf-control-requested-height: 52px;
+}
+
+[data-uf-control-height="56"],
+[data-uf-control-default="56"] {
+  --uf-control-requested-height: 56px;
+}
+
+[data-uf-control-height="60"],
+[data-uf-control-default="60"] {
+  --uf-control-requested-height: 60px;
+}
+
+[data-uf-control-height="64"],
+[data-uf-control-default="64"] {
+  --uf-control-requested-height: 64px;
 }

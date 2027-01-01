@@ -23,12 +23,17 @@
   /* ---------------------------------------------------------------
    * Component defaults
    * --------------------------------------------------------------- */
+  /* Mask ink supplies coverage only, independent of the theme palette. */
+  --uf-mask-ink: var(--uf-color-mask-ink);
+  /* Match the panel's travel so the first frames of motion are visible. */
+  --uf-overlay-backdrop-enter: uf-fade-in var(--uf-layout-motion);
+  --uf-modal-enter: uf-modal-in var(--uf-layout-motion);
+  --uf-overlay-backdrop-exit: uf-fade-out var(--uf-duration-exit) var(--uf-ease-exit) forwards;
   --uf-button-outline-width: var(--uf-border-width-thin);
   --uf-button-focus-ring-width: var(--uf-border-width-base);
-  --uf-tile-bg: var(--uf-color-black-0);
   --uf-tile-pad: calc(var(--uf-membrane) * 3);
   --uf-tile-pad-y: var(--uf-tile-pad);
-  --uf-tile-pad-x: var(--uf-tile-pad);
+  --uf-tile-pad-x: calc(var(--uf-tile-pad) + var(--uf-text-edge-inset));
   --uf-tile-level-compensation: calc(var(--uf-membrane) * 6);
   --uf-tile-action-size: calc(var(--uf-control-height) - (var(--uf-tile-pad) * 2) - (var(--uf-membrane) * 2));
   --uf-tile-focus-ring-width: var(--uf-border-width-base);
@@ -52,8 +57,6 @@
   --uf-range-track-height: var(--uf-membrane);
   --uf-range-circle-size: var(--uf-control-height);
   --uf-rating-gap: 4px;
-  --uf-slider-surface-bg: var(--uf-color-hover-bg);
-  --uf-slider-fill-bg: var(--uf-color-slider-fill);
   --uf-slider-line-size: 4px;
   --uf-slider-track-hit-size: 20px;
   --uf-slider-thumb-size: 16px;
@@ -103,12 +106,12 @@
   --uf-command-dialog-list-viewport-gap: var(--uf-spacing-3);
   --uf-modal-pad: var(--uf-sidebar-inset);
   --uf-modal-max-w: 520px;
-  --uf-modal-enter-y: 10px;
+  --uf-modal-enter-y: var(--uf-spacing-4);
   --uf-modal-viewport-gap: var(--uf-spacing-4);
   --uf-modal-sheet-gap: var(--uf-spacing-3);
   --uf-modal-sheet-inset: var(--uf-spacing-3);
   --uf-modal-side-w-default: 420px;
-  --uf-modal-side-enter-x: 16px;
+  --uf-modal-side-enter-x: var(--uf-spacing-6);
   --uf-modal-stack-h-default: 420px;
   --uf-overlay-content-border-width: var(--uf-border-width-thin);
   --uf-overlay-content-max-w: 420px;
@@ -157,9 +160,9 @@
   --uf-markdown-list-indent: var(--uf-spacing-5);
   --uf-markdown-list-item-gap: var(--uf-spacing-1);
   --uf-markdown-task-gap: var(--uf-spacing-1);
-  --uf-markdown-code-pad-x: 6px;
+  --uf-markdown-code-pad-x: var(--uf-spacing-2);
   --uf-markdown-code-pad-y: 2px;
-  --uf-markdown-table-pad-x: var(--uf-spacing-2);
+  --uf-markdown-table-pad-x: var(--uf-spacing-3);
   --uf-markdown-table-pad-y: var(--uf-spacing-2);
   --uf-markdown-table-border-width: var(--uf-border-width-thin);
   --uf-markdown-blockquote-border-width: var(--uf-border-width-thick);
@@ -202,6 +205,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --uf-layout-motion-duration: var(--uf-motion-duration-reduced);
     --uf-motion-duration-fast: var(--uf-motion-duration-reduced);
     --uf-motion-duration-short: var(--uf-motion-duration-reduced);
     --uf-motion-duration-control: var(--uf-motion-duration-reduced);
@@ -222,22 +226,12 @@
  * --------------------------------------------------------------- */
 .uf-compact {
   --uf-control-height: 28px;
-  --uf-control-font-size: var(--uf-type-control-size);
-  --uf-control-line-height: var(--uf-type-control-line-height);
-  --uf-control-pad-y: 4px;
-  --uf-control-pad-text: 10px;
-  --uf-control-pad-icon: 5px;
   --uf-control-gap: 8px;
   --uf-content-inset: 10px;
 }
 
 .uf-large {
   --uf-control-height: 40px;
-  --uf-control-font-size: var(--uf-type-control-size);
-  --uf-control-line-height: var(--uf-type-control-line-height);
-  --uf-control-pad-y: 10px;
-  --uf-control-pad-text: 16px;
-  --uf-control-pad-icon: 8px;
   --uf-control-gap: 12px;
   --uf-content-inset: 16px;
 }
@@ -246,6 +240,85 @@
 :root,
 [data-theme='light'],
 [data-theme='dark'] {
+  /* Editing handles retain their contrast over arbitrary user artwork. */
+  --uf-media-handle-fg: var(--uf-color-on-media);
+  --uf-media-handle-outline: var(--uf-color-on-media-dark);
+  --uf-media-guide-outline: var(--uf-color-media-outline-strong);
+  --uf-transparency-grid-dark: var(--uf-color-checker-dark);
+  --uf-transparency-grid-light: var(--uf-color-checker-light);
+  --uf-compact-panel-scrim: var(--uf-color-scrim-compact);
+  /* Rebind component fills inside nested light and dark surfaces. */
+  --uf-accordion-clear-bg: var(--uf-color-surface-clear);
+  --uf-accordion-hover-bg: var(--uf-color-hover-bg);
+  --uf-avatar-surface-bg: var(--uf-color-surface-emphasis);
+  --uf-avatar-hover-bg: var(--uf-color-hover-bg);
+  --uf-badge-clear-bg: var(--uf-color-surface-clear);
+  --uf-breadcrumb-clear-bg: var(--uf-color-surface-clear);
+  --uf-breadcrumb-hover-bg: var(--uf-color-hover-bg);
+  --uf-button-indicator-bg: var(--uf-color-accent);
+  --uf-calendar-active-bg: var(--uf-color-active-bg);
+  --uf-calendar-clear-bg: var(--uf-color-surface-clear);
+  --uf-calendar-hover-bg: var(--uf-color-hover-bg);
+  --uf-calendar-indicator-bg: var(--uf-color-fg);
+  --uf-carousel-clear-bg: var(--uf-color-surface-clear);
+  --uf-checkbox-clear-bg: var(--uf-color-surface-clear);
+  --uf-checkbox-hover-bg: var(--uf-color-hover-bg);
+  --uf-code-hover-bg: var(--uf-color-hover-bg);
+  --uf-code-surface-bg: var(--uf-color-bg-code);
+  --uf-command-clear-bg: var(--uf-color-surface-clear);
+  --uf-command-hover-bg: var(--uf-color-hover-bg);
+  --uf-control-clear-bg: var(--uf-color-surface-clear);
+  --uf-control-hover-bg: var(--uf-color-hover-bg);
+  --uf-control-active-bg: var(--uf-color-active-bg);
+  --uf-date-clear-bg: var(--uf-color-surface-clear);
+  --uf-date-hover-bg: var(--uf-color-hover-bg);
+  --uf-gallery-clear-bg: var(--uf-color-surface-clear);
+  --uf-gallery-hover-bg: var(--uf-color-hover-bg);
+  --uf-gallery-surface-bg: var(--uf-color-bg);
+  --uf-input-clear-bg: var(--uf-color-surface-clear);
+  --uf-input-hover-bg: var(--uf-color-hover-bg);
+  --uf-input-placeholder-fg: var(--uf-color-text-placeholder);
+  --uf-markdown-hover-bg: var(--uf-color-hover-bg);
+  --uf-media-hover-bg: var(--uf-color-hover-bg);
+  --uf-membrane-hover-bg: var(--uf-color-hover-bg);
+  --uf-menu-clear-bg: var(--uf-color-surface-clear);
+  --uf-menu-hover-bg: var(--uf-color-hover-bg);
+  --uf-modal-surface-bg: var(--uf-floating-surface-bg);
+  --uf-navigation-clear-bg: var(--uf-color-surface-clear);
+  --uf-navigation-hover-bg: var(--uf-color-hover-bg);
+  --uf-option-clear-bg: var(--uf-color-surface-clear);
+  --uf-option-hover-bg: var(--uf-color-hover-bg);
+  --uf-overlay-clear-bg: var(--uf-color-surface-clear);
+  --uf-panel-clear-bg: var(--uf-color-surface-clear);
+  --uf-panel-hover-bg: var(--uf-color-hover-bg);
+  --uf-radio-clear-bg: var(--uf-color-surface-clear);
+  --uf-radio-hover-bg: var(--uf-color-hover-bg);
+  --uf-range-indicator-clear-bg: var(--uf-color-surface-clear);
+  --uf-rating-clear-bg: var(--uf-color-surface-clear);
+  --uf-rating-hover-bg: var(--uf-color-hover-bg);
+  --uf-segmented-control-hover-bg: var(--uf-color-hover-bg);
+  --uf-segmented-control-surface-bg: var(--uf-control-surface-bg);
+  --uf-select-clear-bg: var(--uf-color-surface-clear);
+  --uf-select-hover-bg: var(--uf-color-hover-bg);
+  --uf-separator-dropdown-line-bg: var(--uf-dropdown-surface-border);
+  --uf-separator-line-bg: var(--uf-color-border);
+  --uf-skeleton-hover-bg: var(--uf-color-hover-bg);
+  --uf-slider-surface-bg: var(--uf-color-hover-bg);
+  --uf-slider-fill-bg: var(--uf-color-slider-fill);
+  --uf-switcher-hover-bg: var(--uf-color-hover-bg);
+  --uf-switcher-surface-bg: var(--uf-color-bg);
+  --uf-table-surface-bg: var(--uf-color-bg);
+  --uf-tabs-clear-bg: var(--uf-color-surface-clear);
+  --uf-tabs-hover-bg: var(--uf-color-hover-bg);
+  --uf-text-hover-bg: var(--uf-color-hover-bg);
+  --uf-tile-clear-bg: var(--uf-color-surface-clear);
+  --uf-tile-bg: var(--uf-tile-clear-bg);
+  --uf-toast-bg: var(--uf-floating-surface-bg);
+  --uf-toc-hover-bg: var(--uf-color-hover-bg);
+  --uf-toc-indicator-bg: var(--uf-color-fg);
+  --uf-toc-line-bg: var(--uf-color-border);
+  --uf-tree-hover-bg: var(--uf-color-hover-bg);
+  --uf-upload-hover-bg: var(--uf-color-hover-bg);
   --uf-tile-fg: var(--uf-type-control-color);
   --uf-tile-hover-bg: var(--uf-color-hover-bg);
   --uf-card-bg: var(--uf-overlay-surface-bg);
@@ -254,4 +327,17 @@
   --uf-badge-fg: var(--uf-color-fg);
   --uf-badge-border: var(--uf-color-border);
   --uf-table-resize-line-color: var(--uf-workspace-resize-line-active-color, var(--uf-color-border-hover));
+}
+
+/* An inverse surface changes only the label's weight axis. Preserve the host
+   palette and let a nested theme boundary rebind both interactive tokens. */
+:where(
+  .uf-button[data-scope]:is([data-variant="primary"], [data-variant="accent"]):not([data-bordered]),
+  .uf-button[data-scope][data-variant="outline"]:not([data-bordered], :disabled, [data-disabled]):is(:hover, :active, [aria-pressed="true"], [data-state="on"], [data-state="open"], [data-active]),
+  .uf-membrane[data-membrane-hover]:is(:hover, :focus-within) > .uf-button[data-scope][data-variant="outline"]:not([data-bordered], :disabled, [data-disabled], [aria-disabled="true"]),
+  .uf-badge[data-scope][data-variant="fill"]:is([data-tone="accent"], [data-tone="positive"], [data-tone="warning"], [data-tone="destructive"]),
+  [data-scope="calendar"] [data-part="day"][data-selected]:not([data-range-start], [data-range-between], [data-range-end])
+) {
+  --uf-interactive-weight: var(--uf-type-inverse-weight);
+  --uf-interactive-weight-emphasis: var(--uf-type-inverse-weight-emphasis);
 }

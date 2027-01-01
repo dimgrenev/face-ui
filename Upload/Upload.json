@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Upload",
   "description": "A field that collects files picked from the system or dropped onto it, and lists them.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "label": {
       "type": "ReactNode",
       "required": false,
@@ -253,5 +272,6 @@
       "Select"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

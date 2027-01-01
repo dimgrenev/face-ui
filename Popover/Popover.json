@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Popover",
   "description": "Floating interactive surface anchored to a trigger element; a click on the trigger toggles it.",
@@ -158,5 +158,6 @@
       "Panel"
     ],
     "context": "app"
-  }
+  },
+  "kind": "component"
 }

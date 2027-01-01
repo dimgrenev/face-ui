@@ -42,6 +42,20 @@ test.beforeEach(async ({ page }) => {
   await open(page, 'toast')
 })
 
+test('status title and description use regular body text in either theme', { tag: ['@css'] }, async ({ page }) => {
+  await renderToaster(page, {})
+  await showToast(page, { title: 'Version conflict', description: 'Compare versions', duration: 0 })
+  for (const [theme, weight] of [['light', '400'], ['dark', '300']] as const) {
+    await page.evaluate(value => { document.documentElement.dataset.theme = value }, theme)
+    const title = page.locator('.uf-toast-title')
+    const description = page.locator('.uf-toast-description')
+    await expect(title).toHaveCSS('font-weight', weight)
+    await expect(description).toHaveCSS('font-weight', weight)
+    await expect(title).toHaveCSS('font-variation-settings',
+      await description.evaluate(node => getComputedStyle(node).fontVariationSettings))
+  }
+})
+
 for (const direction of ['ltr', 'rtl'] as const)
   for (const placement of ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end'] as const)
     test(`${direction} ${placement}: the stack sits at its edge, newest nearest it, without overlap`, { tag: ['@layout'] }, async ({
@@ -215,7 +229,15 @@ test('the entrance animation shrinks to the reduced-motion duration', { tag: ['@
     })
   await renderToaster(page, {}, { animated: true })
   await showToast(page, { title: 'Saved', duration: 0 })
-  expect(await animation()).toEqual(['uf-slide-up-fade', '0.3s'])
+  const layoutDuration = await toasts(page).first().evaluate(node => {
+    const probe = node.appendChild(document.createElement('span'))
+    probe.style.animationDuration = 'var(--uf-layout-motion-duration)'
+    const duration = getComputedStyle(probe).animationDuration
+    probe.remove()
+    return duration
+  })
+  expect(parseFloat(layoutDuration)).toBeGreaterThan(0)
+  expect(await animation()).toEqual(['uf-slide-up-fade', layoutDuration])
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const [name, duration] = await animation()
   expect(name).toBe('uf-slide-up-fade')

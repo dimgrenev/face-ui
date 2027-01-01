@@ -2,6 +2,19 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
 
+// A sheet is an editing category. Layers describe ownership across sheets.
+function tokenLayer(name, file) {
+  if (name.startsWith('--uf-theme-')) return 'theme'
+  if (
+    /^--uf-(?:button|text(?!-transform-)|control|overlay|tooltip|toast|modal|dropdown|workspace|range|slider)-/.test(name) ||
+    file === 'themes-default.jsonc'
+  ) return 'component'
+  if (file.startsWith('semantic-') || file === 'compatibility.jsonc' ||
+      file === 'geometry.jsonc' || /^--uf-(type-|elevation-|font-weight-[a-z]|color-data-|floating-surface-)/.test(name))
+    return 'semantic'
+  return 'primitive'
+}
+
 /** Generate every authored CSS shard and both tooling manifests from JSONC. */
 export function generateDesignSystem(root, write) {
   const outputs = new Map()
@@ -27,6 +40,9 @@ export function generateDesignSystem(root, write) {
     for (const token of source.tokens) {
       if (!/^--[\w-]+$/.test(token.name) || !token.variants.length)
         throw new Error(`Invalid token in ${file}`)
+      const layer = tokenLayer(token.name, file)
+      if (layer === 'semantic' && new Set(token.variants.map(({ value }) => value)).size !== 1)
+        throw new Error(`Theme-dependent semantic mapping for ${token.name} in ${file}. Move the switch to Theme.`)
       for (const { selector, value } of token.variants) {
         // A declaration in a later shard would silently win in the runtime bundle.
         // Ownership therefore applies across every source/output, not per file.
@@ -44,6 +60,7 @@ export function generateDesignSystem(root, write) {
       const entry = {
         name: token.name.slice(2),
         sheet: token.sheet,
+        layer,
         profile: 'design-system',
         generatedPath: source.generatedPath,
         selectors: token.variants.map((variant) => variant.selector),
@@ -60,16 +77,30 @@ export function generateDesignSystem(root, write) {
   const componentTokensPath = join(root, 'assets/styles/component-tokens.css')
   if (existsSync(componentTokensPath)) {
     const css = readFileSync(componentTokensPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-    const defaults = /^\s*:root\s*\{([^}]*)\}/m.exec(css)?.[1]
-    if (!defaults) throw new Error('Missing component token :root defaults')
-    for (const [, name] of defaults.matchAll(/^\s*(--[\w-]+)\s*:/gm)) {
-      const key = `:root\0${name}`
-      const previous = declarations.get(key)
-      if (previous)
-        throw new Error(
-          `Duplicate declaration: ${name} at ":root" in ${previous} and assets/styles/component-tokens.css`,
-        )
-      declarations.set(key, 'assets/styles/component-tokens.css')
+    // Capture both the ordinary root and the root shared by nested themes.
+    // Conditional overrides (motion, density) are not new default owners.
+    const defaults = [...css.matchAll(/^(:root(?:,[^{]+)?)\s*\{([^}]*)\}/gm)]
+    if (!defaults.length) throw new Error('Missing component token :root defaults')
+    const owners = new Map(manifest.map((entry) => [entry.name, entry.generatedPath]))
+    const generatedPath = 'assets/styles/component-tokens.css'
+    for (const [, selector, body] of defaults) {
+      for (const [, name, value] of body.matchAll(/^\s*--([\w-]+)\s*:\s*([^;]+);/gm)) {
+        const previous = declarations.get(`:root\0--${name}`) ?? owners.get(name)
+        if (previous)
+          throw new Error(
+            `Duplicate declaration: --${name} at ":root" in ${previous} and ${generatedPath}`,
+          )
+        owners.set(name, generatedPath)
+        manifest.push({
+          name,
+          layer: 'component',
+          sheet: 'component',
+          profile: 'design-system',
+          generatedPath,
+          selectors: [selector.trim()],
+          values: [value.trim()],
+        })
+      }
     }
   }
   const generated = new Map(

@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Code",
   "description": "A block of source code with an optional title, line numbers, marked lines, syntax colors, copy and collapse.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "children": {
       "type": "string",
       "required": false,
@@ -172,5 +191,6 @@
       "Markdown"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

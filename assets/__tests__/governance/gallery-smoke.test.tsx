@@ -47,7 +47,7 @@ describe('face-ui-react gallery smoke', () => {
     ;({ host: container, root } = mount())
   })
 
-  it('renders every active face.json gallery component with non-empty preview content', async () => {
+  it('renders every active Userface JSON gallery component with non-empty preview content', async () => {
     await act(async () => {
       root.render(<FaceUiReact />)
     })

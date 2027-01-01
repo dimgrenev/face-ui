@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /**
  * Tree — nested items with disclosure and selection.
  *
@@ -51,7 +53,7 @@ export interface TreeRenderNodeDetails {
   selected: boolean
 }
 
-export interface TreeProps extends Omit<
+export interface TreeProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   | 'children'
   | 'role'
@@ -110,6 +112,7 @@ const defaultRootLabels = Object.freeze({ tree: 'Tree' })
 /** Nested items with disclosure and selection. */
 export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   {
+    controlHeight,
     items,
     value,
     selectedValues,
@@ -131,6 +134,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   const collection = readCollection<TreeItem>(items, {
     component: 'Tree',
     key: (item) => item.value,
@@ -292,10 +296,14 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
             </button>
             {!blocked.has(key) && renderActions?.({ item, expanded: expandedNow, selected: isSelected })}
           </Membrane>
-          {expandedNow && (
-            <div {...part('group')} role="group" className="uf-tree-group" style={depth}>
-              {renderLevel(key)}
-            </div>
+          {branch && (
+            <Reveal>
+              {expandedNow ? (
+                <div {...part('group')} role="group" className="uf-tree-group" style={depth}>
+                  {renderLevel(key)}
+                </div>
+              ) : null}
+            </Reveal>
           )}
         </Fragment>
       )
@@ -307,6 +315,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
 
   return (
     <div
+      {...heightAttrs}
       {...rest}
       {...part('root')}
       ref={ref}

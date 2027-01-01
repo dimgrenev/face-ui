@@ -1,13 +1,32 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Toast",
   "description": "A notification surface: title, description, one action and a close button; `<Toaster>` shows, times and stacks them.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "title": {
       "type": "ReactNode",
       "required": false,
-      "description": "Main line of the notification, in bold."
+      "description": "Main line of the notification, using the regular body text style."
     },
     "description": {
       "type": "ReactNode",
@@ -190,5 +209,6 @@
       "Modal"
     ],
     "context": "app"
-  }
+  },
+  "kind": "component"
 }

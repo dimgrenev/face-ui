@@ -13,7 +13,7 @@ export interface ToastAction {
 export interface ToastOptions {
   /** Updates the toast with this id in place, content and timer, if it is still there; `toast()` returns the id. */
   id?: string
-  /** Main line of the notification, in bold. */
+  /** Main line of the notification, using the regular body text style. */
   title: ReactNode
   /** Supporting text under the title. */
   description?: ReactNode

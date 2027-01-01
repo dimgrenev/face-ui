@@ -1,7 +1,7 @@
 /**
  * Face UI — Opt-in Animations
  *
- * State transitions and entrance animations are OFF by default.
+ * Most transitions are opt-in. Dialogs and scrims enter by default.
  * Activate via `.uf-animated` on an ancestor that contains the rendered surface.
  * Portaled surfaces need that class on the portal container or a document ancestor.
  * Indeterminate/loading indicators keep their functional animation.
@@ -184,55 +184,16 @@
  * Modal animations
  * --------------------------------------------------------------- */
 
-/* Backdrop */
-.uf-animated .uf-modal-backdrop[data-state="open"] {
-  animation: uf-fade-in var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* Center dialog */
-.uf-animated .uf-modal[data-variant="center"][data-state="open"] {
-  animation: uf-scale-in var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* Edge placement variants */
-.uf-animated .uf-modal[data-variant="end"][data-state="open"] {
-  animation: uf-slide-in-right var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-.uf-animated .uf-modal[data-variant="start"][data-state="open"] {
-  animation: uf-slide-in-left var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-.uf-animated .uf-modal[data-variant="end"][data-state="open"]:dir(rtl) {
-  animation-name: uf-slide-in-left;
-}
-
-.uf-animated .uf-modal[data-variant="start"][data-state="open"]:dir(rtl) {
-  animation-name: uf-slide-in-right;
-}
-
-.uf-animated .uf-modal[data-variant="top"][data-state="open"] {
-  animation: uf-slide-in-top var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-.uf-animated .uf-modal[data-variant="bottom"][data-state="open"] {
-  animation: uf-slide-in-bottom var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* ---------------------------------------------------------------
- * Overlay (Tooltip / Popover) animations
- * --------------------------------------------------------------- */
-
-.uf-animated .uf-overlay-content[data-state="open"] {
-  animation: uf-scale-in var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* ---------------------------------------------------------------
- * Menu animations
- * --------------------------------------------------------------- */
-
-.uf-animated .uf-menu-content[data-state="open"] {
-  animation: uf-scale-in var(--uf-duration-enter) var(--uf-ease-enter);
+/* One track moves and reveals the surface together with its shadow. */
+@keyframes uf-modal-in {
+  from {
+    opacity: 0;
+    transform: var(--uf-modal-away, translateY(var(--uf-modal-enter-y)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -240,16 +201,7 @@
  * --------------------------------------------------------------- */
 
 .uf-animated .uf-toast {
-  animation: uf-slide-up-fade var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* ---------------------------------------------------------------
- * Accordion / Collapsible animations
- * --------------------------------------------------------------- */
-
-.uf-animated .uf-accordion [data-part="content"]:not([hidden]) {
-  animation: uf-collapse-down var(--uf-duration-enter) var(--uf-ease-enter);
-  overflow: hidden;
+  animation: uf-slide-up-fade var(--uf-layout-motion);
 }
 
 /* ---------------------------------------------------------------
@@ -261,30 +213,16 @@
 }
 
 /* ---------------------------------------------------------------
- * Select / Command dropdown
- * --------------------------------------------------------------- */
-
-.uf-animated .uf-select [data-part="content"][data-state="open"] {
-  animation: uf-slide-up-fade var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-.uf-animated .uf-command [data-part="list"] {
-  animation: uf-fade-in var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* ---------------------------------------------------------------
- * Navigation dropdown
- * --------------------------------------------------------------- */
-
-.uf-animated .uf-navigation [data-part="content"][data-state="open"] {
-  animation: uf-scale-in var(--uf-duration-enter) var(--uf-ease-enter);
-}
-
-/* ---------------------------------------------------------------
  * Reduced motion — disable ALL animations
  * --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+  /* A nonzero reduced duration can start implicit top/left transitions as a
+     floating surface is positioned. Reveal skips its own motion in this mode. */
+  [data-uf-reveal] {
+    transition-property: none !important;
+  }
+
   [data-scope][data-part],
   [data-scope][data-part]::before,
   [data-scope][data-part]::after,

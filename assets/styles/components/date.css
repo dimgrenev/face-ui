@@ -19,14 +19,14 @@
   padding-inline-end: var(--uf-control-pad-icon);
   border: none;
   border-radius: var(--uf-radius);
-  background: var(--uf-color-black-0);
+  background: var(--uf-date-clear-bg);
   color: var(--uf-type-control-color);
   gap: var(--uf-icon-label-gap);
   cursor: pointer;
   font: inherit;
 }
 .uf-date__trigger:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-date-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 .uf-date__trigger:active,
@@ -53,16 +53,13 @@
   max-width: min(var(--uf-date-content-max-width), calc(100vw - var(--uf-date-content-viewport-gap)));
   max-height: min(80vh, var(--uf-date-content-max-height));
   overflow: visible;
-  background: var(--uf-color-black-0);
+  background: var(--uf-date-clear-bg);
   border-radius: 0;
   z-index: var(--uf-z-dropdown);
   padding: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear var(--face-runtime-transition-duration-exit);
 }
 .uf-date__content[data-surface="sheet"] {
   position: fixed;
@@ -79,14 +76,14 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear 0s;
 }
 .uf-date__content[data-state="closed"] {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+.uf-date__contentMembrane {
+  max-height: inherit;
 }
 :where(.uf-date__contentPanel.uf-card[data-scope]) {
   --uf-surface-pad-block: var(--uf-dropdown-surface-padding);
@@ -114,9 +111,6 @@
   transform: translateY(var(--uf-overlay-enter-y)) scale(var(--uf-overlay-enter-scale));
   transform-origin: top center;
   opacity: 0;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter);
 }
 .uf-date__content[data-surface="sheet"] .uf-date__contentPanel {
   width: 100%;

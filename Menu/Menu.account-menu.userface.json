@@ -1,0 +1,247 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Menu / Account Menu",
+  "description": "Account Menu product scenario for the Menu component.",
+  "framework": "react",
+  "root": {
+    "type": "Menu",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "children": {
+        "$ref": "props.children"
+      },
+      "items": {
+        "$ref": "props.items"
+      },
+      "openOn": {
+        "$ref": "props.openOn"
+      },
+      "open": {
+        "$ref": "props.open"
+      },
+      "defaultOpen": {
+        "$ref": "props.defaultOpen"
+      },
+      "disabled": {
+        "$ref": "props.disabled"
+      },
+      "surface": {
+        "$ref": "props.surface"
+      },
+      "side": {
+        "$ref": "props.side"
+      },
+      "align": {
+        "$ref": "props.align"
+      },
+      "sideOffset": {
+        "$ref": "props.sideOffset"
+      },
+      "attachmentSelector": {
+        "$ref": "props.attachmentSelector"
+      },
+      "alignToOption": {
+        "$ref": "props.alignToOption"
+      },
+      "matchTriggerWidth": {
+        "$ref": "props.matchTriggerWidth"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "children": "Account",
+      "surface": "popover",
+      "align": "end",
+      "sideOffset": 4,
+      "aria-label": "Account actions",
+      "items": [
+        {
+          "value": "profile",
+          "label": "Profile settings",
+          "icon": "user"
+        },
+        {
+          "value": "billing",
+          "label": "Billing"
+        },
+        {
+          "value": "help",
+          "label": "Help center",
+          "href": "#help"
+        },
+        {
+          "type": "separator"
+        },
+        {
+          "value": "logout",
+          "label": "Sign out",
+          "tone": "destructive"
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "children",
+      "type": "any",
+      "required": false,
+      "description": "The trigger: one element that takes the trigger props and ref, or text shown as a Button; without it nothing renders."
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": false,
+      "description": "Items, submenus, separators and labelled groups in menu order; an item repeating an earlier value is dropped."
+    },
+    {
+      "name": "openOn",
+      "type": "select",
+      "required": false,
+      "description": "Opens on click, pointer hover (with click fallback), or a context menu at the pointer. Default click. Hover preserves trigger focus until keyboard entry.",
+      "options": [
+        "click",
+        "hover",
+        "context"
+      ],
+      "defaultValue": "click"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled visibility; a disabled Menu, or one without a trigger, stays closed."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Visibility on mount when `open` is not set; read once.",
+      "defaultValue": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disables the trigger and closes an open menu.",
+      "defaultValue": false
+    },
+    {
+      "name": "surface",
+      "type": "select",
+      "required": false,
+      "description": "Where the menu opens: auto is a popover, or a bottom sheet below 900px.",
+      "options": [
+        "auto",
+        "popover",
+        "sheet"
+      ],
+      "defaultValue": "auto"
+    },
+    {
+      "name": "side",
+      "type": "select",
+      "required": false,
+      "description": "Preferred side of the trigger for a click menu's popover; flips when the opposite side has more room. Default bottom.",
+      "options": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "defaultValue": "bottom"
+    },
+    {
+      "name": "align",
+      "type": "select",
+      "required": false,
+      "description": "Alignment of a click menu's popover on the cross axis, following the trigger's direction. Default end.",
+      "options": [
+        "center",
+        "end",
+        "start"
+      ],
+      "defaultValue": "end"
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "required": false,
+      "description": "Gap in pixels between the trigger and a click menu's popover; negative values overlap them. Default 4.",
+      "defaultValue": 4
+    },
+    {
+      "name": "attachmentSelector",
+      "type": "string",
+      "required": false,
+      "description": "Nearest ancestor used for a click menu's left/right attachment; --uf-dropdown-panel-gap measures the painted surface gap. Vertical alignment still follows the trigger."
+    },
+    {
+      "name": "alignToOption",
+      "type": "string",
+      "required": false,
+      "description": "Aligns a measured visible row opposite the trigger on left/right surfaces; usually `[role^=\"menuitem\"]`. Context menus ignore it."
+    },
+    {
+      "name": "matchTriggerWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "A top or bottom menu takes the trigger width, or the attachment width inset by the trigger's start padding when `attachmentSelector` is set, and the height its rows need.",
+      "defaultValue": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the menu and titles the sheet; without it a click menu is named by its trigger."
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Strings Menu renders itself: `close` names the sheet's close button."
+    }
+  ],
+  "meta": {
+    "name": "Account Menu",
+    "component": "Menu",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Menu/Menu.tsx",
+    "contract": "Menu/Menu.json"
+  }
+}

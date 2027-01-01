@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import { forwardRef, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '../assets/utils'
 import {
@@ -9,7 +10,7 @@ import { Text } from '../Text/Text'
 import { CheckOnIcon, CheckOffIcon, CheckMixedIcon } from '../assets/icons'
 import { Membrane } from '../assets/adapters/react/Membrane'
 
-export interface CheckboxProps extends CheckedInputAttributes {
+export interface CheckboxProps extends ControlSizing, CheckedInputAttributes {
   /** Controlled selection. Indeterminate summarizes a partially selected collection; it does not submit a value. */
   checked?: boolean | 'indeterminate'
   /** Uncontrolled initial selection, also restored by form reset. */
@@ -50,6 +51,7 @@ export interface CheckboxProps extends CheckedInputAttributes {
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
     {
+      controlHeight,
       checked: checkedProp,
       defaultChecked = false,
       onCheckedChange,
@@ -70,6 +72,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     },
     ref,
   ) {
+    const heightAttrs = useControlHeight(controlHeight)
     const { checked, inputProps } = useCheckedInput({
       component: 'Checkbox',
       checked: checkedProp,
@@ -100,6 +103,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         target="input"
       >
         <label
+          {...heightAttrs}
           {...part('root')}
           {...shared}
           style={style}

@@ -1,3 +1,4 @@
+import { restingRect } from './Reveal'
 import {
   useEffect,
   useReducer,
@@ -198,8 +199,8 @@ function createIntent(
     const target = region === CONTENT ? triggers.get(open) : content
     if (!source || !target) return false
     const point = { x: event.clientX, y: event.clientY }
-    const from = source.getBoundingClientRect(),
-      to = target.getBoundingClientRect()
+    const from = restingRect(source),
+      to = restingRect(target)
     const toward =
       (to.top >= from.bottom && point.y >= from.bottom - 1) ||
       (to.bottom <= from.top && point.y <= from.top + 1) ||

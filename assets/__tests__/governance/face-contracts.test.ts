@@ -23,6 +23,7 @@ describe('face-ui-react contracts', () => {
   it('keeps Upload contract props aligned to the public component API', () => {
     const [upload] = collectFaceJsonContracts('Upload')
     const expectedProps = [
+      'controlHeight',
       'label',
       'description',
       'error',
@@ -49,6 +50,11 @@ describe('face-ui-react contracts', () => {
     expect(upload.changed).toBe(false)
     expect(Object.keys(upload.currentContract.props).sort()).toEqual([...expectedProps].sort())
     expect(Object.keys(upload.nextContract.props).sort()).toEqual([...expectedProps].sort())
+    expect(upload.currentContract.props.controlHeight).toMatchObject({
+      type: 'enum',
+      required: false,
+      options: [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64],
+    })
     expect(upload.currentContract.props).not.toHaveProperty('size')
     expect(upload.currentContract.props).not.toHaveProperty('type')
     expect(upload.currentContract.props).not.toHaveProperty('reason')
@@ -177,8 +183,9 @@ describe('face-ui-react contracts', () => {
       for (const contract of componentProductContracts) {
         expect(contract.changed, `${entry.componentName}: ${contract.scenarioName}`).toBe(false)
         expect(contract.currentContract, `${entry.componentName}: ${contract.scenarioName}`).not.toBeNull()
-        expect(contract.contractPath).toMatch(/\.face\.json$/)
-        expect(contract.currentContract?.schema).toBe('face')
+        expect(contract.contractPath).toMatch(/\.userface\.json$/)
+        expect(contract.currentContract?.schema).toBe('userface')
+        expect(contract.currentContract?.kind).toBe('component')
         expect(contract.currentContract?.['schema-version']).toBe(1)
         expect(contract.currentContract?.root.type).toBe(entry.componentName)
         expect(contract.currentContract?.meta.kind).toBe('product-scenario')

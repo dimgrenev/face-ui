@@ -171,19 +171,22 @@ test('nested captions fade inside the text window without moving icons or fading
       const caption = row.locator('.uf-overflow-label')
       await expect(caption).toHaveAttribute('data-uf-overflow-end', '')
       const bounds = await caption.boundingBox()
-      await caption.evaluate((el, sign) => { el.scrollLeft = sign * el.scrollWidth }, dir === 'rtl' ? -1 : 1)
-      await expect(caption).toHaveAttribute('data-uf-overflow-start', '')
-      await expect(caption).not.toHaveAttribute('data-uf-overflow-end')
-      // Resolve the actual stop length in the caption's own font and width.
-      const [stop, expected] = await caption.evaluate(el => {
+      // Resolve both stops at the actual caption width, including narrow RTL rows.
+      const measureStop = (edge: 'start' | 'end') => caption.evaluate((el, side) => {
         const css = getComputedStyle(el)
         const probe = document.createElement('span')
-        probe.style.cssText = 'display:block;height:0;width:var(--uf-overflow-mask-start)'
+        probe.style.cssText = `display:block;height:0;width:var(--uf-overflow-mask-${side})`
         el.append(probe)
         const width = probe.getBoundingClientRect().width
         probe.remove()
-        return [width, Math.min(parseFloat(css.fontSize), el.clientWidth / 4)]
-      })
+        return [width, Math.min(parseFloat(css.fontSize) + 2, el.clientWidth / 4)]
+      }, edge)
+      const [end, endLimit] = await measureStop('end')
+      expect(end).toBeCloseTo(endLimit, 0)
+      await caption.evaluate((el, sign) => { el.scrollLeft = sign * el.scrollWidth }, dir === 'rtl' ? -1 : 1)
+      await expect(caption).toHaveAttribute('data-uf-overflow-start', '')
+      await expect(caption).not.toHaveAttribute('data-uf-overflow-end')
+      const [stop, expected] = await measureStop('start')
       if (kind === 'zero') expect(stop).toBeLessThan(expected)
       else expect(stop).toBeCloseTo(expected, 0)
       expect(await caption.boundingBox()).toEqual(bounds)

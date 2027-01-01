@@ -27,7 +27,7 @@ const focused = (page: Page) =>
 const events = (page: Page) => page.evaluate(() => (window as any).treeEvents)
 const expanded = (page: Page) =>
   page
-    .locator('[role="treeitem"][aria-expanded="true"]')
+    .getByRole('treeitem', { expanded: true })
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-value')))
 const selected = (page: Page) =>
   page
@@ -274,4 +274,26 @@ test('forced colors keep the selected item in Highlight', { tag: ['@forced-color
 test('the tree and its states pass axe', { tag: ['@a11y'] }, async ({ page }) => {
   await render(page, { defaultExpanded: ['src', 'docs'], defaultValue: 'index', variant: 'lines' })
   expect(await axe(page)).toEqual([])
+})
+
+test('rapidly reversing a tree disclosure retains the branch and clears transient sizing', { tag: ['@layout', '@focus'] }, async ({ page }) => {
+  const parent = item(page, 'src')
+  await parent.focus()
+  await page.keyboard.press('ArrowRight')
+  const branch = page.locator('.uf-tree-group').first()
+  const height = await branch.evaluate(node => {
+    const motion = node.getAnimations()[0]
+    motion.pause()
+    motion.currentTime = 50
+    return node.getBoundingClientRect().height / node.scrollHeight
+  })
+  expect(height).toBeGreaterThan(0)
+  expect(height).toBeLessThan(1)
+  await page.keyboard.press('ArrowLeft')
+  await expect(branch).toHaveAttribute('inert')
+  await page.keyboard.press('ArrowRight')
+  await expect(branch).not.toHaveAttribute('inert')
+  await expect.poll(() => branch.evaluate(node => node.getAnimations().length)).toBe(0)
+  await expect(branch).toBeVisible()
+  expect(await focused(page)).toBe('src')
 })

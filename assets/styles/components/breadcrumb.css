@@ -27,7 +27,7 @@
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border: 0;
   border-radius: var(--uf-radius);
-  background: transparent;
+  background: var(--uf-breadcrumb-clear-bg);
   color: var(--uf-type-icon-control-color);
   text-decoration: none;
   font: inherit;
@@ -36,8 +36,8 @@
   text-align: start;
   overflow-wrap: anywhere;
 }
-.uf-breadcrumb-label.uf-control:hover { background: var(--uf-color-hover-bg); }
-.uf-breadcrumb-label[aria-current="page"] { background: var(--uf-color-hover-bg); color: var(--uf-type-control-active-color); }
+.uf-breadcrumb-label.uf-control:hover { background: var(--uf-breadcrumb-hover-bg); }
+.uf-breadcrumb-label[aria-current="page"] { background: var(--uf-breadcrumb-hover-bg); color: var(--uf-type-control-active-color); }
 .uf-breadcrumb-popup[data-scope] { max-width: min(360px, calc(100vw - var(--uf-spacing-4))); }
 .uf-breadcrumb-overflowList { flex-direction: column; align-items: stretch; }
 .uf-breadcrumb-overflowList .uf-breadcrumb-label[data-scope] { width: 100%; }

@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useRef,
@@ -47,6 +48,7 @@ const defaultLabels: InputLabels = Object.freeze({ clear: 'Clear input' })
 
 interface InputSharedProps
   extends
+    ControlSizing,
     FieldProps,
     Omit<
       InputHTMLAttributes<InputControl>,
@@ -164,6 +166,7 @@ export type InputProps = InputSharedProps &
 export const Input = forwardRef<InputControl, InputProps>(
   function Input(props, ref) {
     const {
+      controlHeight,
       value: valueProp,
       defaultValue = '',
       id,
@@ -203,6 +206,7 @@ export const Input = forwardRef<InputControl, InputProps>(
       'aria-invalid': ariaInvalid,
       ...nativeProps
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const [value, setValue, replaceValue] = useControllableState({
       value: valueProp,
       defaultValue,
@@ -284,6 +288,7 @@ export const Input = forwardRef<InputControl, InputProps>(
 
     return (
       <div
+        {...heightAttrs}
         {...field.rootProps}
         data-scope="input"
         data-part="root"

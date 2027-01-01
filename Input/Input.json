@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Input",
   "description": "A native text field with a label, help and error text, an optional clear action and multiline sizing.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "label": {
       "type": "ReactNode",
       "required": false,
@@ -413,5 +432,6 @@
       "Date"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /**
  * Modal — a dialog above the page, centered or against a viewport edge.
  *
@@ -39,7 +40,7 @@ export type ModalLabels = Pick<CommonLabels, 'close'>
 
 const defaultLabels: ModalLabels = Object.freeze({ close: 'Close' })
 
-export interface ModalProps extends Omit<
+export interface ModalProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   | 'title'
   | 'content'
@@ -134,6 +135,7 @@ function renderBody(children: SlotContent): SlotContent {
 export const Modal = forwardRef<HTMLDivElement, ModalProps>(
   function Modal(props, ref) {
     const {
+      controlHeight,
       open,
       defaultOpen = false,
       onOpenChange,
@@ -162,6 +164,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       id,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const [isOpen, setOpen] = useControllableState<boolean>({
       value: open,
       defaultValue: defaultOpen,
@@ -289,6 +292,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
           )}
         >
           <Card
+            {...heightAttrs}
             {...rest}
             ref={surfaceRef}
             id={contentId}

@@ -22,6 +22,22 @@ test.describe('DOM', () => {
   test.beforeEach(async ({ page }) => {
     await open(page, 'calendar')
   })
+  test('selected day keeps inverse ink and weight on hover', { tag: ['@css', '@pointer'] }, async ({ page }) => {
+    await render(page, { defaultValue: '2026-09-12' })
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(value => document.documentElement.dataset.theme = value, theme)
+      const selected = day(page, '2026-09-12')
+      await day(page, '2026-09-13').hover()
+      const inverse = theme === 'light' ? 300 : 400
+      await expect(selected).toHaveCSS('font-weight', String(inverse + 50))
+      const read = () => selected.evaluate(el => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor])
+      const rest = await read()
+      await selected.hover()
+      await expect(selected).toHaveCSS('font-weight', String(inverse + 50))
+      expect(await read()).toEqual(rest)
+    }
+  })
+
   for (const dir of ['ltr', 'rtl'])
     for (const theme of ['light', 'dark']) {
       test(`${dir}/${theme}: native root identity, dimensions, naming and visibility update without replacing the calendar`, { tag: ['@layout', '@css', '@a11y', '@focus'] }, async ({

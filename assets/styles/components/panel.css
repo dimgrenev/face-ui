@@ -59,7 +59,7 @@
   border-radius: var(--uf-sidebar-row-radius);
 }
 .uf-sidebar-item[data-scope]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-panel-hover-bg);
   color: var(--uf-type-icon-control-hover-color);
 }
 .uf-sidebar-item[data-scope][aria-current="page"],
@@ -86,7 +86,7 @@
 .uf-sidebar-itemIndicator {
   display: inline-flex;
   flex: none;
-  transition: transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter);
+  transition: transform var(--uf-layout-motion);
 }
 .uf-sidebar-itemIndicator:dir(rtl) {
   transform: scaleX(-1);
@@ -98,12 +98,12 @@
   width: auto;
   opacity: 1;
   color: var(--uf-type-icon-control-color);
-  background: var(--uf-color-black-0);
+  background: var(--uf-panel-clear-bg);
   box-shadow: none;
 }
 .uf-sidebar-toggleButton[data-scope="button"]:hover {
   color: var(--uf-type-icon-control-hover-color);
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-panel-hover-bg);
 }
 /* Sidebar icons point at the start edge, which is on the right in right-to-left text. */
 .uf-sidebar-toggleButton [data-part="icon"]:dir(rtl),

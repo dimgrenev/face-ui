@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Table — data table with sortable columns, row selection, and resizable, sticky columns. */
 import {
   forwardRef,
@@ -102,7 +103,8 @@ export interface TableRowDetails<T = any> {
 }
 
 export interface TableProps<T = any>
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     TableHTMLAttributes<HTMLTableElement>,
     | 'children'
     | 'dangerouslySetInnerHTML'
@@ -364,6 +366,7 @@ const sameSort = (a: TableSort | null, b: TableSort | null) =>
 /** A data table: sortable columns, row selection, row actions, and resizable, sticky columns. */
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(props, ref) {
   const {
+    controlHeight,
     columns,
     rows,
     rowKey,
@@ -388,6 +391,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(pro
     className,
     ...rest
   } = props
+  const heightAttrs = useControlHeight(controlHeight)
   const text = resolveLabels(defaultLabels, labels, 'Table')
   const columnList = useMemo(
     () =>
@@ -501,6 +505,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(pro
 
   const table = (
     <table
+      {...heightAttrs}
       {...rest}
       ref={ref}
       role="table"

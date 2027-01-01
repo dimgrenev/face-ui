@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useEffect,
@@ -44,8 +45,8 @@ const defaultLabels: ToastLabels = Object.freeze({ close: 'Close notification' }
 /** Landmark name until a native aria-label or aria-labelledby names the region (K14); F8 reaches it. */
 const defaultRootLabels = Object.freeze({ region: 'Notifications (F8)' })
 
-export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children' | 'role'> {
-  /** Main line of the notification, in bold. */
+export interface ToastProps extends ControlSizing, Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children' | 'role'> {
+  /** Main line of the notification, using the regular body text style. */
   title?: ReactNode
   /** Supporting text under the title. */
   description?: ReactNode
@@ -68,6 +69,7 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 /** A notification surface: title, description, one action and a close button; `<Toaster>` shows, times and stacks them. */
 export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(props, ref) {
   const {
+    controlHeight,
     title,
     description,
     action,
@@ -80,6 +82,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(props
     onKeyDown,
     ...rest
   } = props
+  const heightAttrs = useControlHeight(controlHeight)
   const id = useId()
   const text = resolveLabels(defaultLabels, labels, 'Toast')
   const close = closable ? onClose : undefined
@@ -88,6 +91,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(props
 
   return (
     <Card
+      {...heightAttrs}
       data-scope="toast"
       data-part="root"
       data-tone={tone}
@@ -172,7 +176,7 @@ export type ToastPlacement =
   | 'bottom-center'
   | 'bottom-end'
 
-export interface ToasterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role'> {
+export interface ToasterProps extends ControlSizing, Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role'> {
   /** Viewport edge and side the stack sits at, newest toast nearest the edge; start and end follow the text direction. Default: bottom-center. */
   placement?: ToastPlacement
   /** Gives every toast a close button and closes the focused toast on Escape. Default: true. */
@@ -208,22 +212,26 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
 
   /** The notification region: a polite live region that stacks the visible toasts; hover and focus pause their timers. */
   const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster(props, ref) {
-    const { placement = 'bottom-center', closable = true, labels, buttonProps, className, onFocus, onPointerDown, ...rest } = props
+    const { controlHeight, placement = 'bottom-center', closable = true, labels, buttonProps, className, onFocus, onPointerDown, ...rest } = props
     const shown = useSyncExternalStore(store.subscribe, store.getSnapshot, serverToasts)
     // Dismissal is immediate in the store and for keyboard navigation. Retain
     // only the painted row until its optional exit transition has settled.
     const [presence, setPresence] = useState({ shown, rows: shown })
     const active = new Set(shown.map((toast) => toast.id))
+    // Only committed rows can animate out. A concurrent render may be replayed
+    // while a new editor mounts and the previous owner dismisses its notice.
+    // Never use the identity of a render-phase state update to release a row.
+    let rows = presence.rows
     if (presence.shown !== shown) {
-      const rows = [...shown]
+      const merged = [...shown]
       presence.rows.forEach((row, index) => {
-        if (!active.has(row.id)) rows.splice(index, 0, row)
+        if (!active.has(row.id)) merged.splice(index, 0, row)
       })
-      setPresence({ shown, rows })
+      rows = merged
     }
     const top = /^top/.test(placement)
     const keys = top ? [...active].reverse() : [...active]
-    const toasts = top ? [...presence.rows].reverse() : presence.rows
+    const toasts = top ? [...rows].reverse() : rows
     const regionRef = useRef<HTMLDivElement>(null)
     const composedRef = useComposedRefs(ref, regionRef)
     const scope = useFaceUiOverlayBoundary()?.scope
@@ -237,19 +245,23 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
       return unsubscribe
     }, [scope])
     useIsomorphicLayoutEffect(() => {
-      if (presence.rows.length === shown.length) return
+      if (presence.shown !== shown) {
+        setPresence({ shown, rows })
+        return
+      }
+      if (rows.length === shown.length) return
       const children = regionRef.current?.children
       let live = true
       const exiting = Array.from(children ?? []).filter((row) => row.hasAttribute('inert'))
       const animations = exiting.flatMap((row) => row.getAnimations?.() ?? [])
         .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
       const release = () => {
-        if (live) setPresence((current) => current === presence ? { shown, rows: shown } : current)
+        if (live) setPresence({ shown, rows: shown })
       }
       if (!animations.length) release()
       else void Promise.allSettled(animations.map((animation) => animation.finished)).then(release)
       return () => { live = false }
-    }, [presence, shown, modalTarget])
+    }, [presence, shown, rows, modalTarget])
     const previousKeys = useRef<readonly string[]>([])
     // Where focus came from when it entered the region, and whether a pointer was last used in it.
     const origin = useRef<HTMLElement | null>(null)
@@ -323,6 +335,7 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
       }
     }, [modalTarget])
 
+    const heightAttrs = useControlHeight(controlHeight)
     const region = (
       <div
         aria-label={defaultRootLabels.region}
@@ -334,6 +347,7 @@ export function createToastContext(options?: ToasterOptions): ToastContextValue 
         data-scope="toast"
         data-part="group"
         data-placement={placement}
+        {...heightAttrs}
         className={cn('uf-toaster', className)}
         onFocus={composeHandlers(onFocus, (event) => {
           // Focus recovered after a toast was removed comes from nowhere and keeps the origin.

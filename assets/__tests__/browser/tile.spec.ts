@@ -61,6 +61,37 @@ test('Tile tone reaches its own label without repainting a nested Button', { tag
     expect(colors.action).not.toBe(colors.root)
   }
 })
+test('Tile icon actions use the ghost surface and own their hover color', { tag: ['@css', '@pointer'] }, async ({ page }) => {
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate((theme) => {
+      document.documentElement.dataset.theme = theme
+      const { React: R, renderProps, propComponents: { Button } } = window as unknown as MountWindow
+      renderProps('Tile', {
+        children: 'Actions',
+        actionVisibility: 'always',
+        interactive: true,
+        leading: R.createElement(Button, { icon: 'minus', iconOnly: true, 'aria-label': 'Decrease' }),
+        actions: R.createElement('span', null,
+          R.createElement(Button, { icon: 'plus', 'aria-label': 'Increase' }),
+          R.createElement(Button, { icon: 'plus', variant: 'primary', 'aria-label': 'Create' }),
+        ),
+      })
+    }, theme)
+    await expect(page.getByRole('button', { name: 'Create' })).toHaveAttribute('data-variant', 'primary')
+    for (const name of ['Decrease', 'Increase']) {
+      const button = page.getByRole('button', { name, exact: true })
+      await page.locator('.uf-tile__label').hover()
+      await expect(button).toHaveAttribute('data-variant', 'ghost')
+      await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      const icon = button.locator('[data-part="icon"]').first()
+      const color = await icon.evaluate((node) => getComputedStyle(node).color)
+      await button.hover()
+      await expect(icon).not.toHaveCSS('color', color)
+      await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    }
+  }
+})
+
 test('Tile stretchText works when a disclosure indicator is present', { tag: ['@layout'] }, async ({
   page,
 }) => {

@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import { forwardRef, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '../assets/utils'
 import {
@@ -8,7 +9,7 @@ import { hasSlotContent } from '../assets/slot-content'
 import { Text } from '../Text/Text'
 import { Membrane } from '../assets/adapters/react/Membrane'
 
-export interface SwitcherProps extends CheckedInputAttributes {
+export interface SwitcherProps extends ControlSizing, CheckedInputAttributes {
   /** Controlled on/off setting. Parent updates do not emit change notifications. */
   checked?: boolean
   /** Uncontrolled initial setting, also restored by form reset. */
@@ -51,6 +52,7 @@ export interface SwitcherProps extends CheckedInputAttributes {
 export const Switcher = forwardRef<HTMLInputElement, SwitcherProps>(
   function Switcher(
     {
+      controlHeight,
       checked: checkedProp,
       defaultChecked = false,
       onCheckedChange,
@@ -72,6 +74,7 @@ export const Switcher = forwardRef<HTMLInputElement, SwitcherProps>(
     },
     ref,
   ) {
+    const heightAttrs = useControlHeight(controlHeight)
     const { checked, inputProps } = useCheckedInput({
       component: 'Switcher',
       checked: checkedProp,
@@ -96,6 +99,7 @@ export const Switcher = forwardRef<HTMLInputElement, SwitcherProps>(
         target="input"
       >
         <label
+          {...heightAttrs}
           {...part('root')}
           {...shared}
           style={style}

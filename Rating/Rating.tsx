@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Rating — a star scale field for choosing a score, or for showing an average read-only. */
 import {
   forwardRef,
@@ -33,7 +34,8 @@ export interface RatingValueDetails {
 }
 
 interface RatingBaseProps
-  extends FieldProps,
+  extends ControlSizing,
+    FieldProps,
     Omit<
       HTMLAttributes<HTMLDivElement>,
       | 'children'
@@ -125,6 +127,7 @@ function Star({ fill }: { fill: number }) {
 /** A star scale field for choosing a score, or for showing an average read-only. */
 export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   {
+    controlHeight,
     value,
     defaultValue = 0,
     max: maxProp = 5,
@@ -155,6 +158,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
   },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   const max = readNumber('Rating', 'max', maxProp, 5, {
     integer: true,
     min: 1,
@@ -244,6 +248,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 
   return (
     <div
+      {...heightAttrs}
       {...nativeProps}
       {...field.controlProps}
       {...field.rootProps}

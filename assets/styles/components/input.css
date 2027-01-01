@@ -8,7 +8,7 @@
   border: none;
   outline: none;
   box-shadow: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-input-clear-bg);
 }
 .uf-input[data-scope="input"][data-full-width] {
   inline-size: 100%;
@@ -25,7 +25,7 @@
   border: none;
   outline: none;
   box-shadow: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-input-clear-bg);
   border-radius: var(--uf-pill-radius, var(--uf-input-control-radius, var(--uf-radius)));
 }
 [data-scope="input"] [data-part="input"],
@@ -38,7 +38,7 @@
   padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-control-pad-text)) + var(--uf-input-pill-extra-end));
   border: none;
   border-radius: inherit;
-  background: var(--uf-color-black-0);
+  background: var(--uf-input-clear-bg);
   color: var(--uf-type-control-color);
   font: inherit;
   font-size: var(--uf-control-font-size);
@@ -51,7 +51,7 @@
 }
 [data-scope="input"] [data-part="input"]:hover,
 [data-scope="input"] [data-part="textarea"]:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-input-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 [data-scope="input"] [data-part="input"]:focus,
@@ -61,7 +61,7 @@
 /* Use fill and active text for editing, including keyboard focus. */
 .uf-input[data-scope="input"] [data-part="input"]:focus,
 .uf-input[data-scope="input"] [data-part="textarea"]:focus {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-input-hover-bg);
   outline: none;
   border: none;
   box-shadow: none;
@@ -75,7 +75,7 @@
 }
 [data-scope="input"] [data-part="input"]::placeholder,
 [data-scope="input"] [data-part="textarea"]::placeholder {
-  color: var(--uf-color-fg-muted);
+  color: var(--uf-input-placeholder-fg);
 }
 [data-scope="input"] [data-part="input"]:disabled,
 [data-scope="input"] [data-part="textarea"]:disabled {
@@ -157,7 +157,7 @@
   height: var(--uf-input-icon-size);
   padding: 0;
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-input-clear-bg);
   color: var(--uf-type-icon-control-color);
   cursor: pointer;
   opacity: 0;

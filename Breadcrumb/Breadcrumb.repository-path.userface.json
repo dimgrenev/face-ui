@@ -1,0 +1,122 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Breadcrumb / Repository Path",
+  "description": "Repository Path product scenario for the Breadcrumb component.",
+  "framework": "react",
+  "root": {
+    "type": "Breadcrumb",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "items": {
+        "$ref": "props.items"
+      },
+      "separator": {
+        "$ref": "props.separator"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      },
+      "maxItems": {
+        "$ref": "props.maxItems"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "separator": "/",
+      "membrane": true,
+      "maxItems": 4,
+      "items": [
+        {
+          "label": "workspace"
+        },
+        {
+          "label": "apps"
+        },
+        {
+          "label": "dashboard"
+        },
+        {
+          "label": "components"
+        },
+        {
+          "label": "Button.tsx"
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": false,
+      "description": "Ordered locations from root to current; the last kept item is the current page. Groups and separators are dropped with a report."
+    },
+    {
+      "name": "separator",
+      "type": "any",
+      "required": false,
+      "description": "Decorative separator. '/' uses the slash icon; empty content removes the separator.",
+      "defaultValue": "/"
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Membrane spacing around inline items and the overflow trigger.",
+      "defaultValue": true
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "required": false,
+      "description": "Visible positions including the overflow button, an integer from 3; null shows every item.",
+      "defaultValue": 4
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Names of the component's own controls: `more` names the overflow button and its dialog."
+    }
+  ],
+  "meta": {
+    "name": "Repository Path",
+    "component": "Breadcrumb",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Breadcrumb/Breadcrumb.tsx",
+    "contract": "Breadcrumb/Breadcrumb.json"
+  }
+}

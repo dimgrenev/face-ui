@@ -16,6 +16,7 @@ type SelectSideRect = Pick<
 >
 
 export interface SelectSidePosition {
+  side: 'left' | 'right' | 'top' | 'bottom'
   top: number
   left: number
   width: number
@@ -140,6 +141,7 @@ export function computeSelectSidePosition(params: {
           )
         : 0
     return {
+      side: openBelow ? 'bottom' : 'top',
       top: Math.round(clamp(top, verticalMin, verticalMax - height)),
       left: Math.round(
         clamp(
@@ -174,6 +176,7 @@ export function computeSelectSidePosition(params: {
     : 0
 
   return {
+    side: openLeft ? 'left' : 'right',
     top: Math.round(top),
     left: Math.round(
       clamp(desiredLeft, viewportLeft, viewportRight - panelWidth),

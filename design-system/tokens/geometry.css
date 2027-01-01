@@ -1,6 +1,7 @@
 /* Generated from canonical design-system source. */
 
 :root {
+  --uf-text-edge-inset: calc(var(--uf-spacing-1) / 2);
   --uf-topbar-height: calc( var(--uf-topbar-control-height) + var(--uf-topbar-pad-top) + var(--uf-topbar-pad-bottom) );
   --uf-panel-pad-x: 7px;
   --uf-panel-pad-y: 7px;

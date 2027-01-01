@@ -179,7 +179,7 @@ for (const relative of ['assets/Icons/Icons.json']) {
 await write('Icon/Icon.tsx', (await fs.readFile(path.join(owner,'Icon/Icon.tsx'),'utf8')).replace('Public component wrapper around the shared icon runtime.', 'Public wrapper around the local Iconoteka runtime with stable Face UI aliases.'));
 // Public contracts and scenarios belong to Face UI's own contract generator.
 execFileSync('pnpm', ['contracts:sync'], { cwd: owner, stdio: 'inherit' });
-changed.push('Icon/Icon.json', 'Icon/Icon.accessible-action.face.json', 'Icon/Icon.status-symbol.face.json');
+changed.push('Icon/Icon.json', 'Icon/Icon.accessible-action.userface.json', 'Icon/Icon.status-symbol.userface.json');
 await write('integrations/iconoteka/import.mjs', (await fs.readFile(process.argv[1],'utf8')).replace("process.argv[2] || '../face-ui'", "process.argv[2] || '.'"));
 await write('integrations/iconoteka/import-files.json', `${JSON.stringify(changed.sort(),null,2)}\n`);
 console.log(JSON.stringify({owner,version,aliases:Object.keys(aliases).length,contours:Object.keys(contours).length,files:changed.length},null,2));

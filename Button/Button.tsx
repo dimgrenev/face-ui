@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useCallback,
+  useContext,
   type CSSProperties,
   type HTMLAttributes,
   type MouseEvent,
@@ -13,7 +14,7 @@ import { copyText as copyToClipboard } from '../assets/runtime/clipboard'
 import { readNumber } from '../assets/runtime/props'
 import { Icon } from '../Icon/Icon'
 import { Membrane } from '../assets/adapters/react/Membrane'
-import { useBorderedControl } from '../assets/adapters/react/control-appearance'
+import { TileActionContext, useBorderedControl, useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import { hasSlotContent } from '../assets/slot-content'
 import { Spinner } from '../Spinner/Spinner'
 import { OverflowLabel } from '../assets/internal/OverflowLabel'
@@ -47,7 +48,7 @@ export type ButtonVariant =
 
 export type ButtonChevron = 'down' | 'end'
 
-export interface ButtonProps extends Omit<
+export interface ButtonProps extends ControlSizing, Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'children' | 'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
 > {
@@ -89,7 +90,7 @@ export interface ButtonProps extends Omit<
   onCopied?: () => void
 }
 
-export interface ButtonGroupProps extends Omit<
+export interface ButtonGroupProps extends ControlSizing, Omit<
   HTMLAttributes<HTMLDivElement>,
   'dangerouslySetInnerHTML' | 'defaultChecked' | 'defaultValue'
 > {
@@ -106,11 +107,13 @@ export interface ButtonGroupProps extends Omit<
 
 export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
   function ButtonGroup(
-    { children, orientation = 'horizontal', className, ...rest },
+    { controlHeight, children, orientation = 'horizontal', className, ...rest },
     ref,
   ) {
+    const heightAttrs = useControlHeight(controlHeight)
     return (
       <div
+        {...heightAttrs}
         ref={ref}
         role="group"
         {...buttonAnatomy.getPartAttrs('group')}
@@ -132,9 +135,10 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(props, ref) {
     const {
+      controlHeight,
       children,
       meta,
-      variant = 'default',
+      variant,
       bordered,
       icon,
       iconPosition = 'start',
@@ -155,8 +159,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       type = 'button',
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
 
-    const isBordered = useBorderedControl(bordered)
     const steps =
       indent == null
         ? undefined
@@ -181,6 +185,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const hasLabel = hasSlotContent(children)
     const hasMeta = hasSlotContent(meta)
     const isIconOnly = iconOnly || (hasIcon && !hasLabel && !hasMeta)
+    const tileAction = useContext(TileActionContext) && isIconOnly
+    const resolvedVariant = variant ?? (tileAction ? 'ghost' : 'default')
+    const isBordered = useBorderedControl(
+      bordered ?? (tileAction && resolvedVariant === 'ghost' ? false : undefined),
+    )
     const hasChevron = chevron != null
     const expanded =
       rest['aria-expanded'] === true || rest['aria-expanded'] === 'true'
@@ -194,12 +203,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Membrane enabled={membrane} fullWidth={fullWidth} interactive>
         <button
+          {...heightAttrs}
           ref={ref}
           type={type}
           disabled={disabled || loading}
           aria-busy={loading ? true : undefined}
           {...buttonAnatomy.getPartAttrs('root')}
-          data-variant={variant}
+          data-variant={resolvedVariant}
           data-bordered={isBordered || undefined}
           data-icon-only={isIconOnly ? '' : undefined}
           data-stretch-text={stretchText ? '' : undefined}

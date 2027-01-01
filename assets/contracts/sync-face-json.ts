@@ -39,8 +39,9 @@ export interface ProductScenario {
 export type ProductScenarioPair = readonly [ProductScenario, ProductScenario]
 
 export interface ProductScenarioFaceContract {
-  schema: 'face'
+  schema: 'userface'
   'schema-version': 1
+  kind: 'component'
   name: string
   description: string
   framework: 'react'
@@ -446,6 +447,7 @@ const CONTRACT_OVERRIDES: Record<string, ContractOverride> = {
       { name: 'Default', props: { name: 'settings' } },
       { name: 'Direction Left', props: { name: 'left' } },
       { name: 'Direction Right', props: { name: 'right' } },
+      { name: 'Text glyph', props: { text: 'Á' } },
       { name: 'Accessible', props: { name: 'account', 'aria-label': 'Account' } },
     ],
   },
@@ -1295,7 +1297,7 @@ function productScenarioSlug(scenarioName: string): string {
 }
 
 function productScenarioContractPath(entry: ComponentContractEntry, scenario: ProductScenario): string {
-  return path.join(entry.componentDir, `${entry.componentName}.${productScenarioSlug(scenario.name)}.face.json`)
+  return path.join(entry.componentDir, `${entry.componentName}.${productScenarioSlug(scenario.name)}.userface.json`)
 }
 
 function productScenarioControlType(prop: FaceJsonProp): string {
@@ -1347,8 +1349,9 @@ function buildProductScenarioFaceContract(
   }
 
   return {
-    schema: 'face',
+    schema: 'userface',
     'schema-version': 1,
+    kind: 'component',
     name: `${entry.componentName} / ${displayName}`,
     description: `${displayName} product scenario for the ${entry.componentName} component.`,
     framework: 'react',
@@ -1389,7 +1392,7 @@ function readProductScenarioContract(filePath: string): ProductScenarioFaceContr
 
 function listGeneratedProductScenarioContractPaths(entries: ComponentContractEntry[]): string[] {
   return entries.flatMap((entry) => fs.readdirSync(entry.componentDir)
-    .filter((fileName) => fileName.endsWith('.face.json'))
+    .filter((fileName) => /\.(?:userface|face)\.json$/.test(fileName))
     .map((fileName) => path.join(entry.componentDir, fileName))
     .filter((filePath) => readProductScenarioContract(filePath)?.generatedBy === PRODUCT_SCENARIO_GENERATOR))
 }
@@ -1470,6 +1473,9 @@ export function buildFaceJsonContract(entry: ComponentContractEntry): FaceJsonCo
 
   return {
     ...current,
+    schema: 'userface',
+    'schema-version': 1,
+    kind: 'component',
     name: current.name || entry.componentName,
     description,
     props,

@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Radio",
   "description": "A field of native radio inputs for one choice among visible items.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "label": {
       "type": "ReactNode",
       "required": false,
@@ -305,5 +324,6 @@
       "SegmentedControl"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

@@ -1,3 +1,4 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
 /** Select — a button that opens a list of items to choose one value, or several with `multiple`. */
 import {
   Children,
@@ -15,18 +16,16 @@ import {
 import { createPortal } from 'react-dom'
 import { FormValue } from '../assets/adapters/react/FormValue'
 import { Membrane } from '../assets/adapters/react/Membrane'
-import { useBorderedControl } from '../assets/adapters/react/control-appearance'
+import { useBorderedControl, useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import { OverflowLabel } from '../assets/internal/OverflowLabel'
 import { composeHandlers } from '../assets/adapters/react/merge-props'
-import { useBodyScrollLock } from '../assets/adapters/react/use-body-scroll-lock'
 import { useComposedRefs } from '../assets/adapters/react/use-composed-refs'
 import { useControllableState } from '../assets/adapters/react/use-controllable-state'
 import { useFloatingPosition } from '../assets/adapters/react/use-floating-position'
 import { useHoverIntent } from '../assets/adapters/react/use-hover-intent'
 import { useIsomorphicLayoutEffect } from '../assets/adapters/react/use-isomorphic-layout-effect'
 import { useLayer } from '../assets/adapters/react/use-layer'
-import { usePortalTarget } from '../assets/adapters/react/use-portal-target'
-import { useResponsiveOverlaySurface } from '../assets/adapters/react/use-responsive-overlay-surface'
+import { useChoiceSurface } from '../assets/adapters/react/floating/use-choice-surface'
 import { createAnatomy } from '../assets/anatomy'
 import {
   FieldLayout,
@@ -71,7 +70,7 @@ export type SelectSurface = 'auto' | 'popover' | 'sheet' | 'side'
 export type SelectLabels = Pick<CommonLabels, 'close'>
 
 /** The shared Select button; the parent owns its popup, value and interactions. */
-export interface SelectTriggerProps extends Omit<
+export interface SelectTriggerProps extends ControlSizing, Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'children' | 'dangerouslySetInnerHTML' | 'type' | 'aria-expanded'
 > {
@@ -102,7 +101,8 @@ export interface SelectTriggerProps extends Omit<
 }
 
 interface SelectBaseProps
-  extends FieldProps,
+  extends ControlSizing,
+    FieldProps,
     Omit<
       ButtonHTMLAttributes<HTMLButtonElement>,
       | 'children'
@@ -246,6 +246,7 @@ function renderLabel(node: ReactNode, className?: string, truncate = false) {
 /** The same controlled trigger used by Select and externally owned popups. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
   function SelectTrigger({
+    controlHeight,
     children,
     bordered,
     open = false,
@@ -262,6 +263,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     className,
     ...rest
   }, ref) {
+    const heightAttrs = useControlHeight(controlHeight)
     const isBordered = useBorderedControl(bordered)
     return (
       <Membrane
@@ -272,6 +274,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         data-icon-only={iconOnly || undefined}
       >
         <button
+          {...heightAttrs}
           {...rest}
           {...part('trigger')}
           ref={ref}
@@ -331,6 +334,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(
   function Select(props, ref) {
     const {
+      controlHeight,
       items,
       value,
       defaultValue,
@@ -379,6 +383,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       'aria-invalid': ariaInvalid,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
 
     // A flat list must discard structural items before they can reserve option keys.
     const collection = readFlatCollection<SelectItem>(items, {
@@ -533,19 +538,17 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     )
     const contentRef = useRef<HTMLDivElement | null>(null)
     const listboxRef = useRef<HTMLDivElement | null>(null)
-    const responsive = useResponsiveOverlaySurface(
-      surface === 'side' ? 'popover' : surface,
+    const { resolved: responsive, isSheet, portalTarget } = useChoiceSurface(
+      surface === 'side' ? 'popover' : surface, isOpen, 'inline-sheet',
     )
     const resolvedSurface = surface === 'side' ? 'side' : responsive
     const isSide = resolvedSurface === 'side'
-    const isSheet = resolvedSurface === 'sheet'
-    const portalTarget = usePortalTarget()
     const [direction, setDirection] = useState<Direction>('ltr')
     useIsomorphicLayoutEffect(() => {
       const next = readDirection(triggerElRef.current)
       if (next !== direction) setDirection(next)
     })
-    const { style: floatingStyle } = useFloatingPosition({
+    const floating = useFloatingPosition({
       open: isOpen && portalTarget !== null && resolvedSurface === 'popover',
       triggerRef: triggerElRef,
       contentRef,
@@ -553,12 +556,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       align,
       sideOffset: 4,
     })
-    const sideStyle = useSelectSidePosition(
+    const sidePosition = useSelectSidePosition(
       isOpen && isSide,
       triggerElRef,
       contentRef,
     )
-    useBodyScrollLock(isOpen && isSheet)
     const hover = useHoverIntent({
       value: isOpen ? 'list' : null,
       onValueChange: (next) => {
@@ -634,11 +636,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     const contentStyle =
       resolvedSurface === 'popover'
         ? ({
-            ...floatingStyle,
+            ...floating.style,
             '--face-runtime-select-content-min-width': minWidth,
           } as CSSProperties)
         : isSide
-          ? sideStyle
+          ? sidePosition.style
           : undefined
 
     const trigger = (
@@ -693,110 +695,116 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         {triggerLabel}
       </SelectTrigger>
     )
+    const placement = isSide ? sidePosition : floating
     const content = (
-      <div
-        {...part('content')}
-        ref={contentRefs}
-        id={contentId}
-        role={isSheet ? 'dialog' : undefined}
-        aria-modal={isSheet || undefined}
-        aria-labelledby={
-          !isSheet ? undefined : sheetTitle !== undefined ? titleId : field.labelledBy
-        }
-        data-state="open"
-        dir={direction}
-        lang={lang}
-        className={cn('uf-select__content', 'uf-overlay-dropdown', contentClassName)}
-        data-surface={resolvedSurface}
-        data-icon-only={iconOnly || undefined}
-        data-uf-select-scrollable={
-          (isSide && entries.length > SELECT_SIDE_VISIBLE_OPTION_COUNT) ||
-          undefined
-        }
-        data-uf-select-side-boundary={isSide || undefined}
-        data-uf-select-side-panel={isSide || undefined}
-        style={contentStyle}
-        onPointerEnter={hover.content.onPointerEnter}
-        onPointerLeave={hover.content.onPointerLeave}
-      >
-        <Membrane
-          as="div"
-          fullWidth
-          className="uf-select__contentMembrane"
+      <Reveal open={isOpen} side={isSheet ? 'sheet' : placement.side} ready={isSheet || placement.positioned}>
+        <div
+          {...heightAttrs}
+          {...part('content')}
+          ref={contentRefs}
+          id={contentId}
+          role={isSheet ? 'dialog' : undefined}
+          aria-modal={isSheet || undefined}
+          aria-labelledby={
+            !isSheet ? undefined : sheetTitle !== undefined ? titleId : field.labelledBy
+          }
+          data-state="open"
+          dir={direction}
+          lang={lang}
+          className={cn('uf-select__content', 'uf-overlay-dropdown', contentClassName)}
+          data-surface={resolvedSurface}
+          data-side={isSheet ? undefined : placement.side}
+          data-icon-only={iconOnly || undefined}
+          data-uf-select-scrollable={
+            (isSide && entries.length > SELECT_SIDE_VISIBLE_OPTION_COUNT) ||
+            undefined
+          }
+          data-uf-select-side-boundary={isSide || undefined}
+          data-uf-select-side-panel={isSide || undefined}
+          style={contentStyle}
+          onPointerEnter={hover.content.onPointerEnter}
+          onPointerLeave={hover.content.onPointerLeave}
         >
-          <Card
-            padding="membrane"
-            radius="md"
-            className="uf-select__contentPanel uf-surface-stable"
+          <Membrane
+            as="div"
+            fullWidth
+            className="uf-select__contentMembrane"
           >
-            {isSheet && (
-              <ResponsiveSheetHeader
-                title={sheetTitle}
-                titleId={titleId}
-                closeLabel={resolveLabels(defaultLabels, labels, 'Select').close}
-                onClose={() => closeList()}
-              />
-            )}
-            <div
-              {...part('listbox')}
-              ref={listboxRef}
-              id={listboxId}
-              role="listbox"
-              aria-labelledby={field.labelledBy}
-              aria-label={accessibleName}
-              aria-activedescendant={
-                isSheet && active !== null ? optionId(active) : undefined
-              }
-              aria-multiselectable={multiple || undefined}
-              tabIndex={isSheet ? 0 : -1}
-              onKeyDown={onListKeyDown}
+            <Card
+              padding="membrane"
+              radius="md"
+              className="uf-select__contentPanel uf-surface-stable"
             >
-              {entries.map(({ key, item, disabled: off }) => {
-                const isSelected = selected.includes(key)
-                return (
-                  <Membrane
-                    enabled={membrane}
-                    key={key}
-                    fullWidth
-                    className="uf-select__optionMembrane"
-                    interactive
-                  >
-                    <div
-                      {...part('option')}
-                      id={optionId(key)}
-                      role="option"
-                      aria-selected={isSelected}
-                      aria-disabled={off || undefined}
-                      aria-label={item.textValue}
-                      data-state={isSelected ? 'selected' : undefined}
-                      data-highlighted={key === active || undefined}
-                      data-disabled={off || undefined}
-                      data-value={key}
-                      className="uf-select-option uf-option uf-control"
-                      onClick={() => choose(key)}
-                      onPointerMove={(event) => {
-                        if (!off && event.pointerType !== 'touch' && key !== active)
-                          setHighlight(key)
-                      }}
-                      // Keeps focus, and so the active descendant, on the trigger.
-                      onMouseDown={(event) => event.preventDefault()}
+              {isSheet && (
+                <ResponsiveSheetHeader
+                  title={sheetTitle}
+                  titleId={titleId}
+                  closeLabel={resolveLabels(defaultLabels, labels, 'Select').close}
+                  onClose={() => closeList()}
+                />
+              )}
+              <div
+                {...part('listbox')}
+                ref={listboxRef}
+                id={listboxId}
+                role="listbox"
+                aria-labelledby={field.labelledBy}
+                aria-label={accessibleName}
+                aria-activedescendant={
+                  isSheet && active !== null ? optionId(active) : undefined
+                }
+                aria-multiselectable={multiple || undefined}
+                tabIndex={isSheet ? 0 : -1}
+                onKeyDown={onListKeyDown}
+              >
+                {entries.map(({ key, item, disabled: off }) => {
+                  const isSelected = selected.includes(key)
+                  return (
+                    <Membrane
+                      enabled={membrane}
+                      key={key}
+                      fullWidth
+                      className="uf-select__optionMembrane"
+                      interactive
                     >
-                      {renderLabel(item.label, 'uf-select-optionLabel')}
-                      <span className="uf-select__check" aria-hidden="true">
-                        <Icon name="check" />
-                      </span>
-                    </div>
-                  </Membrane>
-                )
-              })}
-            </div>
-          </Card>
-        </Membrane>
-      </div>
+                      <div
+                        {...part('option')}
+                        id={optionId(key)}
+                        role="option"
+                        aria-selected={isSelected}
+                        aria-disabled={off || undefined}
+                        aria-label={item.textValue}
+                        data-state={isSelected ? 'selected' : undefined}
+                        data-highlighted={key === active || undefined}
+                        data-disabled={off || undefined}
+                        data-value={key}
+                        className="uf-select-option uf-option uf-control"
+                        onClick={() => choose(key)}
+                        onPointerMove={(event) => {
+                          if (!off && event.pointerType !== 'touch' && key !== active)
+                            setHighlight(key)
+                        }}
+                        // Keeps focus, and so the active descendant, on the trigger.
+                        onMouseDown={(event) => event.preventDefault()}
+                      >
+                        {renderLabel(item.label, 'uf-select-optionLabel')}
+                        <span className="uf-select__check" aria-hidden="true">
+                          <Icon name="check" />
+                        </span>
+                      </div>
+                    </Membrane>
+                  )
+                })}
+              </div>
+            </Card>
+          </Membrane>
+        </div>
+      </Reveal>
     )
     return (
       // Phrasing root and wrapper: a select can sit in running text such as a <p>.
       <span
+        {...heightAttrs}
         {...part('root')}
         {...field.rootProps}
         className={cn('uf-field uf-select', className)}
@@ -837,14 +845,13 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
               onChange={setIntent}
               onReport={setNativeError}
             />
-            {isOpen && isSheet && (
+            <Reveal open={isOpen && isSheet} side="backdrop">
               <div className="uf-responsive-overlay-backdrop" data-state="open" />
-            )}
+            </Reveal>
             {/* Before mount (server, hydration) a popover has nowhere to portal. */}
-            {isOpen &&
-              (isSheet
+            {isSheet
                 ? content
-                : portalTarget && createPortal(content, portalTarget))}
+                : portalTarget && createPortal(content, portalTarget)}
           </span>
         </FieldLayout>
       </span>

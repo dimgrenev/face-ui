@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Upload — a field that collects files picked from the system or dropped onto it, and lists them. */
 import {
   forwardRef,
@@ -79,7 +80,8 @@ export interface UploadLabels extends Pick<CommonLabels, 'open' | 'remove'> {
 }
 
 export interface UploadProps
-  extends FieldProps,
+  extends ControlSizing,
+    FieldProps,
     Omit<
       HTMLAttributes<HTMLDivElement>,
       'children' | 'dangerouslySetInnerHTML' | 'defaultValue' | 'defaultChecked' | 'role'
@@ -174,6 +176,7 @@ function mirror(input: HTMLInputElement | null, list: readonly UploadFile[]) {
 /** A field that collects files picked from the system or dropped onto it, and lists them. */
 export const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   {
+    controlHeight,
     files,
     defaultFiles,
     onFilesChange,
@@ -206,6 +209,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   },
   ref,
 ) {
+  const heightAttrs = useControlHeight(controlHeight)
   const text = resolveLabels(defaultLabels, labels, 'Upload')
   const [current, setFiles, replaceFiles] = useControllableState<readonly UploadFile[]>({
     value: files,
@@ -340,6 +344,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
 
   return (
     <div
+      {...heightAttrs}
       {...nativeProps}
       {...field.controlProps}
       {...field.rootProps}

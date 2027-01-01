@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Tooltip",
   "description": "Non-interactive floating text hint anchored to a trigger element, shown on hover and keyboard focus.",
@@ -189,5 +189,6 @@
       "Popover"
     ],
     "context": "app"
-  }
+  },
+  "kind": "component"
 }

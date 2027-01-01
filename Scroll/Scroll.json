@@ -1,5 +1,5 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Scroll",
   "description": "A framed box whose content scrolls natively; it is a named tab stop only while it can scroll.",
@@ -113,5 +113,6 @@
       "Code"
     ],
     "context": "app"
-  }
+  },
+  "kind": "component"
 }

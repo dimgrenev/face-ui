@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Avatar",
   "description": "A person's image with initials or custom fallback content while it is missing, pending or broken.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "src": {
       "type": "string",
       "required": false,
@@ -114,5 +133,6 @@
       "Icon"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

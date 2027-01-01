@@ -1,3 +1,4 @@
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import {
   forwardRef,
   useId,
@@ -80,6 +81,7 @@ export interface SliderFormatDetails {
 
 interface SliderBaseProps
   extends
+    ControlSizing,
     FieldProps,
     Omit<
       HTMLAttributes<HTMLDivElement>,
@@ -197,6 +199,7 @@ function readValues(raw: unknown, prop: string, fallback: number): number[] {
 const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
   function Slider(props, ref) {
     const {
+      controlHeight,
       value,
       defaultValue,
       onValueChange,
@@ -238,6 +241,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
       onPointerDown,
       ...nativeProps
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const vertical = orientation === 'vertical'
     const grid = useMemo(() => createRange(min, max, step), [min, max, step])
     // The stored value is the intent; what the controls show is its projection onto the current
@@ -642,6 +646,7 @@ const SliderRender = forwardRef<HTMLDivElement, SliderProps>(
     const end = grid.ratio(values[values.length - 1])
     return (
       <div
+        {...heightAttrs}
         {...nativeProps}
         {...field.controlProps}
         {...field.rootProps}

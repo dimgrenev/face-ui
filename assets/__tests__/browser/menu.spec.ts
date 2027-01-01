@@ -16,9 +16,17 @@ const item = (page: Page, name: string) =>
   menu(page).getByRole('menuitem', { name, exact: true })
 const box = async (page: Page, selector: string) =>
   (await page.locator(selector).boundingBox())!
+// Geometry and contrast assertions are about the resting state. Motion itself
+// is sampled independently below, including the first frame after a flip.
+async function settle(page: Page) {
+  await page.locator('.uf-menu-content').evaluateAll(nodes =>
+    Promise.allSettled(nodes.flatMap(node => node.getAnimations().map(motion => motion.finished))))
+}
+
 /** The surface's box once it has been placed (it starts off-screen). */
 const surfaceBox = async (page: Page) => {
   await expect(page.locator('.uf-menu-content')).not.toHaveCSS('top', '-9999px')
+  await settle(page)
   return box(page, '.uf-menu-content')
 }
 const events = (page: Page) =>
@@ -127,6 +135,7 @@ test('a submenu shares the parent border line and aligns its first option with t
   await item(page, 'Help').hover()
   await expect(page.locator('[data-submenu]')).toBeVisible()
   await expect(page.locator('[data-submenu]')).not.toHaveCSS('top', '-9999px')
+  await settle(page)
   const native = await measure()
   expect(native.stroke).toBeGreaterThan(0)
   expect(native.borderDelta).toBeLessThanOrEqual(1)
@@ -142,6 +151,7 @@ test('a submenu shares the parent border line and aligns its first option with t
   await item(page, 'Help').hover()
   await expect(page.locator('[data-submenu]')).toBeVisible()
   await expect(page.locator('[data-submenu]')).not.toHaveCSS('top', '-9999px')
+  await settle(page)
   const stable = await measure()
   expect(stable.border).toBe(0)
   expect(stable.stroke).toBeGreaterThan(0)
@@ -318,7 +328,7 @@ test('menus and sheets paint the same solid surface and only sheets dim the page
     await page.locator('#trigger').click()
     const backdrop = page.locator('.uf-responsive-overlay-backdrop')
     if (surface === 'sheet') {
-      await expect(backdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.8)')
+      await expect(backdrop).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.6)')
       await expect(backdrop).toHaveCSS('backdrop-filter', 'none')
     } else {
       await expect(backdrop).toHaveCount(0)
@@ -381,7 +391,44 @@ test('the open menu, its groups and checkbox items pass axe', { tag: ['@a11y'] }
   await render(page, { 'aria-label': 'Canvas actions' })
   await page.locator('#trigger').click()
   await expect(menu(page)).toBeVisible()
+  await expect(page.locator('.uf-menu-content')).toHaveCSS('opacity', '1')
+  await settle(page)
   expect(await axe(page, '.uf-menu-content')).toEqual([])
   await expect(menu(page).getByRole('group', { name: 'View' })).toBeVisible()
   await expect(menu(page).getByRole('menuitemcheckbox', { name: 'Snap to grid' })).toBeChecked()
+})
+
+test('a flyout travels away from its actual anchor edge on the panel curve', { tag: ['@layout', '@css'] }, async ({ page }) => {
+  for (const bottom of [false, true]) {
+    await render(page, { side: 'bottom', surface: 'popover' }, { bottom })
+    await page.locator('#trigger').click()
+    const flyout = page.locator('.uf-menu-content')
+    await expect(flyout).toHaveAttribute('data-side', bottom ? 'top' : 'bottom')
+    await page.waitForFunction(() => document.querySelector('.uf-menu-content')?.getAnimations().length)
+    const sample = await flyout.evaluate(node => {
+      const motion = node.getAnimations()[0]
+      motion.pause()
+      motion.currentTime = 0
+      const style = getComputedStyle(node)
+      const start = parseFloat(style.translate.split(' ')[1])
+      motion.currentTime = 50
+      const progress = Number(style.opacity)
+      const distance = parseFloat(style.translate.split(' ')[1])
+      motion.finish()
+      return { start, distance, progress }
+    })
+    expect(Math.sign(sample.start)).toBe(bottom ? 1 : -1)
+    expect(sample.progress).toBeGreaterThan(0.5)
+    expect(sample.progress).toBeLessThan(0.7)
+    expect(sample.distance / sample.start).toBeCloseTo(1 - sample.progress)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menu')).toHaveCount(0)
+    await expect(flyout).toHaveAttribute('inert')
+    await expect(flyout).toHaveCount(0)
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('#trigger').click()
+  expect(await page.locator('.uf-menu-content').evaluate(node => node.getAnimations().length)).toBe(0)
+  await page.keyboard.press('Escape')
+  expect(await page.locator('.uf-menu-content').count()).toBe(0)
 })

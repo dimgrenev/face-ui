@@ -3,8 +3,8 @@ import { act, type ComponentType } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Modal, type ModalProps } from '../../Modal/Modal'
 import descriptor from '../../Modal/Modal.json'
-import createProject from '../../Modal/Modal.create-project.face.json'
-import recordInspector from '../../Modal/Modal.record-inspector.face.json'
+import createProject from '../../Modal/Modal.create-project.userface.json'
+import recordInspector from '../../Modal/Modal.record-inspector.userface.json'
 import { mount } from './harness'
 
 type CheckContext = {

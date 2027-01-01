@@ -1,12 +1,12 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Icon",
-  "description": "Local Iconoteka pictograms, with Face UI's stable sizing and API.",
+  "description": "Fixed 20×20 icon for a named pictogram or a short text glyph.",
   "props": {
     "name": {
       "type": "string",
-      "required": true,
+      "required": false,
       "description": "Stable Face UI alias. Unknown names render notdef; a blank name renders nothing."
     },
     "aria-label": {
@@ -18,6 +18,11 @@
       "type": "string",
       "required": false,
       "description": "Native pointer hint and accessible name when aria-label is absent."
+    },
+    "text": {
+      "type": "string",
+      "required": false,
+      "description": "A glyph or short text in the same 20px slot, using body typography."
     }
   },
   "states": [
@@ -37,6 +42,12 @@
       "name": "Direction Right",
       "props": {
         "name": "right"
+      }
+    },
+    {
+      "name": "Text glyph",
+      "props": {
+        "text": "Á"
       }
     },
     {
@@ -91,5 +102,6 @@
       "Avatar"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

@@ -76,6 +76,11 @@
       "import": "./dist/esm/assets/adapters/react/Membrane.js",
       "require": "./dist/cjs/assets/adapters/react/Membrane.js"
     },
+    "./assets/adapters/react/Reveal": {
+      "types": "./dist/types/assets/adapters/react/Reveal.d.ts",
+      "import": "./dist/esm/assets/adapters/react/Reveal.js",
+      "require": "./dist/cjs/assets/adapters/react/Reveal.js"
+    },
     "./assets/adapters/react/use-floating-position": {
       "types": "./dist/types/assets/adapters/react/use-floating-position.d.ts",
       "import": "./dist/esm/assets/adapters/react/use-floating-position.js",
@@ -281,9 +286,11 @@
       "import": "./dist/esm/Meter/Meter.js",
       "require": "./dist/cjs/Meter/Meter.js"
     },
-    "./Meter/Meter.context-window.face.json": "./dist/esm/Meter/Meter.context-window.face.json",
+    "./Meter/Meter.context-window.face.json": "./dist/esm/Meter/Meter.context-window.userface.json",
+    "./Meter/Meter.context-window.userface.json": "./dist/esm/Meter/Meter.context-window.userface.json",
     "./Meter/Meter.json": "./dist/esm/Meter/Meter.json",
-    "./Meter/Meter.storage-quota.face.json": "./dist/esm/Meter/Meter.storage-quota.face.json",
+    "./Meter/Meter.storage-quota.face.json": "./dist/esm/Meter/Meter.storage-quota.userface.json",
+    "./Meter/Meter.storage-quota.userface.json": "./dist/esm/Meter/Meter.storage-quota.userface.json",
     "./Menu/*.json": "./dist/esm/Menu/*.json",
     "./Menu": {
       "types": "./dist/types/Menu/Menu.d.ts",

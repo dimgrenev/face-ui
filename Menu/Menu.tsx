@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 /** Menu — a list of actions opened from its trigger, or at the pointer as a context menu. */
 import {
   forwardRef,
@@ -14,7 +16,6 @@ import { createPortal, flushSync } from 'react-dom'
 import { Membrane } from '../assets/adapters/react/Membrane'
 import { Trigger, getTriggerChild } from '../assets/adapters/react/Trigger'
 import { composeHandlers } from '../assets/adapters/react/merge-props'
-import { useBodyScrollLock } from '../assets/adapters/react/use-body-scroll-lock'
 import { useComposedRefs } from '../assets/adapters/react/use-composed-refs'
 import { useControllableState } from '../assets/adapters/react/use-controllable-state'
 import {
@@ -25,11 +26,10 @@ import {
 import { useHoverIntent } from '../assets/adapters/react/use-hover-intent'
 import { useIsomorphicLayoutEffect } from '../assets/adapters/react/use-isomorphic-layout-effect'
 import { useLayer } from '../assets/adapters/react/use-layer'
-import { usePortalTarget } from '../assets/adapters/react/use-portal-target'
 import {
-  useResponsiveOverlaySurface,
+  useChoiceSurface,
   type ResponsiveOverlaySurface,
-} from '../assets/adapters/react/use-responsive-overlay-surface'
+} from '../assets/adapters/react/floating/use-choice-surface'
 import { useRovingFocus } from '../assets/adapters/react/use-roving-focus'
 import { createAnatomy } from '../assets/anatomy'
 import type { ItemGroup } from '../assets/internal/item'
@@ -72,7 +72,8 @@ export type { MenuItem, MenuSubmenu, MenuItemEntry } from '../assets/internal/me
 export type MenuLabels = Pick<CommonLabels, 'close'>
 
 export interface MenuProps
-  extends Omit<
+  extends ControlSizing,
+    Omit<
     HTMLAttributes<HTMLDivElement>,
     | 'children'
     | 'role'
@@ -170,6 +171,7 @@ function renderLabel(node: ReactNode) {
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(
   function MenuView(props, ref) {
     const {
+      controlHeight,
       children,
       items,
       onSelect,
@@ -197,6 +199,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       'aria-labelledby': ariaLabelledby,
       ...rest
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const context = openOn === 'context'
     const hoverMenu = openOn === 'hover'
     const lateral = hoverMenu && (side === 'left' || side === 'right')
@@ -280,9 +283,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
     }
 
     // Surfaces.
-    const resolved = useResponsiveOverlaySurface(surface)
-    const isSheet = resolved === 'sheet'
-    const portalTarget = usePortalTarget()
+    const { resolved, isSheet, portalTarget } = useChoiceSurface(surface, isOpen, 'portal')
     // Server and hydrating renders have no surface: a <div> is invalid in phrasing content.
     const shows = isOpen && portalTarget !== null
     const generatedId = useId()
@@ -353,7 +354,6 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       dir: dir ?? direction,
       viewportInset: VIEWPORT_INSET,
     })
-    useBodyScrollLock(shows && isSheet)
     useLayer({
       enabled: shows,
       contentRef,
@@ -570,24 +570,24 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
           {submenu ? (
             <>
               {row}
-              {submenuKey === key && !off && (
-                <MenuSubmenuSurface
-                  submenu={submenu}
-                  triggerRef={submenuItemRef}
-                  parentPanelRef={panelRef}
-                  focusOnOpen={submenuKeyboard}
-                  onSelect={(details) => {
-                    onSelect?.(details)
-                    close()
-                  }}
-                  onClose={(restoreFocus) => {
-                    setSubmenuKey(null)
-                    setSubmenuKeyboard(false)
-                    if (restoreFocus) submenuItemRef.current?.focus()
-                  }}
-                  hover={submenuHover.content}
-                />
-              )}
+              <MenuSubmenuSurface
+                open={submenuKey === key && !off}
+                heightAttrs={heightAttrs}
+                submenu={submenu}
+                triggerRef={submenuItemRef}
+                parentPanelRef={panelRef}
+                focusOnOpen={submenuKeyboard}
+                onSelect={(details) => {
+                  onSelect?.(details)
+                  close()
+                }}
+                onClose={(restoreFocus) => {
+                  setSubmenuKey(null)
+                  setSubmenuKeyboard(false)
+                  if (restoreFocus) submenuItemRef.current?.focus()
+                }}
+                hover={submenuHover.content}
+              />
             </>
           ) : row}
         </Membrane>
@@ -663,44 +663,47 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       </div>
     )
     const content = (
-      <div
-        {...part('content')}
-        ref={contentRefs}
-        onPointerEnter={hover.content.onPointerEnter}
-        onPointerLeave={hover.content.onPointerLeave}
-        id={contentId}
-        role={isSheet ? 'dialog' : undefined}
-        aria-modal={isSheet || undefined}
-        aria-labelledby={isSheet ? (title !== undefined ? titleId : labelledBy) : undefined}
-        dir={dir ?? direction}
-        data-state="open"
-        data-surface={resolved}
-        data-open-on={openOn}
-        data-side={isSheet ? undefined : position.side}
-        data-match-trigger-width={!isSheet && matchTriggerWidth ? '' : undefined}
-        className={cn('uf-menu-content', 'uf-overlay-dropdown', className)}
-        style={isSheet ? style : { ...style, ...position.style }}
-      >
-        <Membrane fullWidth as="div" className="uf-menu-contentMembrane">
-          <Card
-            ref={panelRef}
-            padding="membrane"
-            radius="md"
-            fullWidth
-            className="uf-menu-contentPanel uf-surface-stable"
-          >
-            {isSheet && (
-              <ResponsiveSheetHeader
-                title={title}
-                titleId={title !== undefined ? titleId : undefined}
-                closeLabel={strings.close}
-                onClose={close}
-              />
-            )}
-            {list}
-          </Card>
-        </Membrane>
-      </div>
+      <Reveal open={shows} side={isSheet ? 'sheet' : position.side} ready={isSheet || position.positioned}>
+        <div
+          {...heightAttrs}
+          {...part('content')}
+          ref={contentRefs}
+          onPointerEnter={hover.content.onPointerEnter}
+          onPointerLeave={hover.content.onPointerLeave}
+          id={contentId}
+          role={isSheet ? 'dialog' : undefined}
+          aria-modal={isSheet || undefined}
+          aria-labelledby={isSheet ? (title !== undefined ? titleId : labelledBy) : undefined}
+          dir={dir ?? direction}
+          data-state="open"
+          data-surface={resolved}
+          data-open-on={openOn}
+          data-side={isSheet ? undefined : position.side}
+          data-match-trigger-width={!isSheet && matchTriggerWidth ? '' : undefined}
+          className={cn('uf-menu-content', 'uf-overlay-dropdown', className)}
+          style={isSheet ? style : { ...style, ...position.style }}
+        >
+          <Membrane fullWidth as="div" className="uf-menu-contentMembrane">
+            <Card
+              ref={panelRef}
+              padding="membrane"
+              radius="md"
+              fullWidth
+              className="uf-menu-contentPanel uf-surface-stable"
+            >
+              {isSheet && (
+                <ResponsiveSheetHeader
+                  title={title}
+                  titleId={title !== undefined ? titleId : undefined}
+                  closeLabel={strings.close}
+                  onClose={close}
+                />
+              )}
+              {list}
+            </Card>
+          </Membrane>
+        </div>
+      </Reveal>
     )
 
     if (!hasTrigger) return null
@@ -708,6 +711,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       // Phrasing root: a menu can sit in running text such as a <p>.
       <span
         {...part('root')}
+        {...heightAttrs}
         className="uf-menu"
         dir={dir}
         data-state={isOpen ? 'open' : 'closed'}
@@ -726,15 +730,15 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
         >
           {children}
         </Trigger>
-        {shows && isSheet && (
+        <Reveal open={shows && isSheet} side="backdrop">
           <div className="uf-responsive-overlay-backdrop" data-state="open" />
-        )}
-        {shows &&
+        </Reveal>
+        {portalTarget &&
           (isSheet
             ? content
             : createPortal(
                 <>
-                  {context && point && (
+                  {shows && context && point && (
                     <span
                       ref={pointRef}
                       aria-hidden="true"

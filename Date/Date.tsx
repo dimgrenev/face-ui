@@ -1,3 +1,5 @@
+import { Reveal } from '../assets/adapters/react/Reveal'
+import { useControlHeight, type ControlSizing } from '../assets/adapters/react/control-appearance'
 import React, { forwardRef, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { areContextValuesEqual } from '../assets/create-machine'
@@ -84,7 +86,8 @@ export interface DatePreset<
 }
 
 interface DateSharedProps
-  extends FieldProps,
+  extends ControlSizing,
+    FieldProps,
     Omit<
       React.ButtonHTMLAttributes<HTMLButtonElement>,
       | 'children'
@@ -264,6 +267,7 @@ export type DateProps = DateSharedProps &
 export const Date = forwardRef<HTMLButtonElement, DateProps>(
   function Date(props, ref) {
     const {
+      controlHeight,
       mode = 'date',
       selection = 'single',
       openTo,
@@ -316,6 +320,7 @@ export const Date = forwardRef<HTMLButtonElement, DateProps>(
       'aria-invalid': ariaInvalid,
       ...nativeProps
     } = props
+    const heightAttrs = useControlHeight(controlHeight)
     const resolvedLabels = resolveLabels(defaultDateLabels, labels, 'Date')
     const { locale, timeZone: timezone } = useMemo(
       () => resolveDateLocale('Date', requestedLocale, requestedTimezone),
@@ -468,7 +473,7 @@ export const Date = forwardRef<HTMLButtonElement, DateProps>(
       panelRef.current?.querySelector<HTMLElement>('[tabindex="0"]') ??
       panelRef.current?.querySelector<HTMLElement>('button:not(:disabled)') ??
       null
-    const { style: floatingStyle } = useFloatingPosition({
+    const { style: floatingStyle, side, positioned } = useFloatingPosition({
       open: isOpen && portalTarget !== null && resolvedSurface === 'popover',
       triggerRef,
       contentRef,
@@ -733,6 +738,7 @@ export const Date = forwardRef<HTMLButtonElement, DateProps>(
 
     return (
       <div
+        {...heightAttrs}
         {...api.getRootProps()}
         {...field.rootProps}
         data-state={isOpen ? 'open' : 'closed'}
@@ -804,57 +810,61 @@ export const Date = forwardRef<HTMLButtonElement, DateProps>(
             </button>
           </Membrane>
         </FieldLayout>
-        {isOpen && portalTarget
+        {portalTarget
           ? createPortal(
               <>
-                {resolvedSurface === 'sheet' ? (
+                <Reveal open={isOpen && resolvedSurface === 'sheet'} side="backdrop">
                   <div
                     className="uf-responsive-overlay-backdrop"
                     data-state="open"
                   />
-                ) : null}
-
-                <div
-                  {...contentProps}
-                  ref={contentRef}
-                  onFocusCapture={(event) => {
-                    panelHadFocus.current = Boolean(
-                      panelRef.current?.contains(event.target as Node),
-                    )
-                  }}
-                  onBlurCapture={(event) => {
-                    if (
-                      event.relatedTarget &&
-                      !event.currentTarget.contains(event.relatedTarget as Node)
-                    )
-                      panelHadFocus.current = false
-                  }}
-                  id={contentId}
-                  aria-modal="true"
-                  aria-labelledby={field.labelledBy}
-                  aria-label={
-                    field.labelledBy ? undefined : field.controlProps['aria-label']
-                  }
-                  hidden={false}
-                  data-state="open"
-                  data-keyboard-focus={keyboardFocus || undefined}
-                  dir={direction}
-                  lang={surfaceLanguage}
-                  tabIndex={-1}
-                  style={
-                    resolvedSurface === 'popover' ? floatingStyle : undefined
-                  }
-                  className="uf-date__content"
-                  data-surface={resolvedSurface}
-                >
-                  <Membrane
-                    as="div"
-                    fullWidth
-                    className="uf-date__contentMembrane"
+                </Reveal>
+                <Reveal open={isOpen} side={resolvedSurface === 'sheet' ? 'sheet' : side}
+                  ready={resolvedSurface === 'sheet' || positioned}>
+                  <div
+                    {...heightAttrs}
+                    {...contentProps}
+                    ref={contentRef}
+                    onFocusCapture={(event) => {
+                      panelHadFocus.current = Boolean(
+                        panelRef.current?.contains(event.target as Node),
+                      )
+                    }}
+                    onBlurCapture={(event) => {
+                      if (
+                        event.relatedTarget &&
+                        !event.currentTarget.contains(event.relatedTarget as Node)
+                      )
+                        panelHadFocus.current = false
+                    }}
+                    id={contentId}
+                    aria-modal="true"
+                    aria-labelledby={field.labelledBy}
+                    aria-label={
+                      field.labelledBy ? undefined : field.controlProps['aria-label']
+                    }
+                    hidden={false}
+                    data-state="open"
+                    data-keyboard-focus={keyboardFocus || undefined}
+                    dir={direction}
+                    lang={surfaceLanguage}
+                    tabIndex={-1}
+                    style={
+                      resolvedSurface === 'popover' ? floatingStyle : undefined
+                    }
+                    data-side={resolvedSurface === 'sheet' ? undefined : side}
+                    className="uf-date__content"
+                    data-surface={resolvedSurface}
                   >
-                    {contentPanel}
-                  </Membrane>
-                </div>
+                    <Membrane
+                      as="div"
+                      fullWidth
+                      className="uf-date__contentMembrane"
+                    >
+                      {contentPanel}
+                    </Membrane>
+                  </div>
+                </Reveal>
               </>,
               portalTarget,
             )

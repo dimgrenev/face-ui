@@ -1,0 +1,152 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Code / Build Log",
+  "description": "Build Log product scenario for the Code component.",
+  "framework": "react",
+  "root": {
+    "type": "Code",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "children": {
+        "$ref": "props.children"
+      },
+      "language": {
+        "$ref": "props.language"
+      },
+      "tokenizedLines": {
+        "$ref": "props.tokenizedLines"
+      },
+      "title": {
+        "$ref": "props.title"
+      },
+      "showLineNumbers": {
+        "$ref": "props.showLineNumbers"
+      },
+      "highlightedLines": {
+        "$ref": "props.highlightedLines"
+      },
+      "collapsed": {
+        "$ref": "props.collapsed"
+      },
+      "defaultCollapsed": {
+        "$ref": "props.defaultCollapsed"
+      },
+      "collapsedLines": {
+        "$ref": "props.collapsedLines"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "title": "production-build.log",
+      "language": "text",
+      "defaultCollapsed": true,
+      "collapsedLines": 3,
+      "children": "Installing dependencies...\nCompiling application...\nRunning tests...\nCreating optimized bundle...\nUploading source maps...\nDeployment completed."
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "children",
+      "type": "string",
+      "required": false,
+      "description": "Source text, shown line by line and copied verbatim; a final line break ends the last line instead of adding an empty one."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "description": "Language of the source, set as the `language-*` class of `<code>` for highlighters; Code itself does not color the text."
+    },
+    {
+      "name": "tokenizedLines",
+      "type": "array",
+      "required": false,
+      "description": "Syntax colors from a highlighter, one token array per line of `children`; a line whose tokens are missing or spell other text (a highlighter still catching up) renders plain."
+    },
+    {
+      "name": "title",
+      "type": "any",
+      "required": false,
+      "description": "Header text such as a file name; without it a one-line source keeps its copy button beside it instead of a header."
+    },
+    {
+      "name": "showLineNumbers",
+      "type": "boolean",
+      "required": false,
+      "description": "Number each line in a gutter that is never selected, copied or read aloud.",
+      "defaultValue": false
+    },
+    {
+      "name": "highlightedLines",
+      "type": "array",
+      "required": false,
+      "description": "Numbers of the lines to mark, whole and from 1; each renders as a highlighted `<mark>`."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled collapse: a source longer than `collapsedLines` shows only its first lines and cannot scroll, yet every line stays readable to assistive technology (so the toggle is named by `labels.expand`/`labels.collapse`, without `aria-expanded`); a shorter source shows in full."
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "required": false,
+      "description": "Uncontrolled `collapsed` on mount; read once.",
+      "defaultValue": false
+    },
+    {
+      "name": "collapsedLines",
+      "type": "number",
+      "required": false,
+      "description": "Lines a collapsed source shows, an integer from 1; a source with no more lines cannot collapse.",
+      "defaultValue": 8
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Names of the copy and collapse buttons and the copy confirmation."
+    }
+  ],
+  "meta": {
+    "name": "Build Log",
+    "component": "Code",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Code/Code.tsx",
+    "contract": "Code/Code.json"
+  }
+}

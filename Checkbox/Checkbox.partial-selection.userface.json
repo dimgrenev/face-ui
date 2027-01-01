@@ -1,0 +1,204 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Checkbox / Partial Selection",
+  "description": "Partial Selection product scenario for the Checkbox component.",
+  "framework": "react",
+  "preview": {
+    "entryPath": "./Checkbox.preview.tsx",
+    "exportName": "CheckboxPreview"
+  },
+  "root": {
+    "type": "Checkbox",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "checked": {
+        "$ref": "props.checked"
+      },
+      "defaultChecked": {
+        "$ref": "props.defaultChecked"
+      },
+      "label": {
+        "$ref": "props.label"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      },
+      "aria-labelledby": {
+        "$ref": "props.aria-labelledby"
+      },
+      "aria-describedby": {
+        "$ref": "props.aria-describedby"
+      },
+      "disabled": {
+        "$ref": "props.disabled"
+      },
+      "required": {
+        "$ref": "props.required"
+      },
+      "name": {
+        "$ref": "props.name"
+      },
+      "value": {
+        "$ref": "props.value"
+      },
+      "form": {
+        "$ref": "props.form"
+      },
+      "autoFocus": {
+        "$ref": "props.autoFocus"
+      },
+      "fullWidth": {
+        "$ref": "props.fullWidth"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "label": "Select all team members",
+      "checked": "indeterminate",
+      "name": "members",
+      "membrane": true
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "checked",
+      "type": "any",
+      "required": false,
+      "description": "Controlled selection. Indeterminate summarizes a partially selected collection; it does not submit a value.",
+      "options": [
+        true,
+        false,
+        "indeterminate"
+      ]
+    },
+    {
+      "name": "defaultChecked",
+      "type": "any",
+      "required": false,
+      "description": "Uncontrolled initial selection, also restored by form reset.",
+      "options": [
+        true,
+        false,
+        "indeterminate"
+      ],
+      "defaultValue": false
+    },
+    {
+      "name": "label",
+      "type": "any",
+      "required": false,
+      "description": "Visible label content. Empty content adds no label slot; zero remains visible."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name, including when there is no visible label."
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": "External label element IDs; takes native precedence over aria-label."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "External description element IDs."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Exclude the checkbox from activation, focus navigation and form submission.",
+      "defaultValue": false
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Require an actual checked value for native form validation; mixed is not checked.",
+      "defaultValue": false
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "FormData key. Without a name the checkbox does not contribute a field."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Value submitted only when checked. It does not control selection.",
+      "defaultValue": "on"
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "required": false,
+      "description": "ID of an external native form that owns the input."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "description": "Focus the native input on mount."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Expand the membrane and clickable label to the container width.",
+      "defaultValue": false
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Shared outer spacing; toggling it preserves input identity and state.",
+      "defaultValue": true
+    }
+  ],
+  "meta": {
+    "name": "Partial Selection",
+    "component": "Checkbox",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Checkbox/Checkbox.tsx",
+    "contract": "Checkbox/Checkbox.json"
+  }
+}

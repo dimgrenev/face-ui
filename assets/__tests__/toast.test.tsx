@@ -39,19 +39,14 @@ describe('Toast surface', () => {
       root.render(<Toast {...props} />)
     })
 
-  it('title uses the heading typography role and names the status; no title renders no title part', async () => {
+  it('title uses body text and names the status; no title renders no title part', async () => {
     await render({ title: 'Deployment completed' })
     const toast = part('root')!
     expect(toast.getAttribute('role')).toBe('status')
     expect(toast.getAttribute('aria-atomic')).toBe('true')
     expect(part('title')!.textContent).toBe('Deployment completed')
     expect(toast.getAttribute('aria-labelledby')).toBe(part('title')!.id)
-    const titleStyle = /\.uf-toast-title \{([^}]*)\}/.exec(libraryCss())?.[1]
-    expect(titleStyle).toContain('font-weight: var(--uf-type-heading-weight)')
-    expect(titleStyle).toContain('font-variation-settings: "wght" var(--uf-type-heading-weight)')
-    expect(titleStyle).toContain('font-size: var(--uf-type-heading-size)')
-    expect(titleStyle).toContain('line-height: var(--uf-type-heading-line-height)')
-    expect(titleStyle).toContain('color: var(--uf-type-heading-color)')
+    expect(part('title')!.dataset.variant).toBe('body')
     await render({ title: '' })
     expect(part('title')).toBeNull()
     expect(part('root')!.hasAttribute('aria-labelledby')).toBe(false)
@@ -381,6 +376,18 @@ describe('Toaster', () => {
     expect(region().classList.contains('uf-toaster')).toBe(true)
     expect(region().classList.contains('custom')).toBe(true)
     expect(region().style.zIndex).toBe('5')
+  })
+
+  it('releases the previous result while its owner is replaced, even without exit animations', async () => {
+    await renderToaster()
+    for (let i = 0; i < 10; i++) {
+      await show({ id: 'editor', title: 'Saved', duration: 0 })
+      await act(async () => {
+        root.render(<><button key={i}>Open</button><context.Toaster /></>)
+        context.toaster.dismiss('editor')
+      })
+      expect(region().children).toHaveLength(0)
+    }
   })
 
   it('shows every toast() call and closes each after its own duration', async () => {

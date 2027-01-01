@@ -8,4 +8,7 @@
   --uf-motion-slow: var(--uf-motion-duration-medium, 250ms);
   --uf-ease-out: var(--uf-motion-ease-out, ease-out);
   --uf-ease-in-out: var(--uf-motion-ease-in-out, ease-in-out);
+  --uf-layout-motion-duration: 500ms;
+  --uf-layout-motion-easing: cubic-bezier(0.12, 1, 0.22, 1);
+  --uf-layout-motion: var(--uf-layout-motion-duration) var(--uf-layout-motion-easing);
 }

@@ -120,18 +120,21 @@ function isAllowedMonochromeColorLiteral(literal: string): boolean {
 }
 
 function findNonMonochromeColorLiterals(source: string): string[] {
-  // A relative color composited over black is still monochrome if it keeps
-  // all three channels and takes its alpha from the same palette step.
-  const channels = ['r', 'g', 'b'].map(
-    (channel) => String.raw`round\(nearest, calc\(${channel} \* alpha\), 1\)`,
+  // All channels must use the same palette step and the same opaque backing.
+  const composites = ['', String.raw` \+ 255 \* \(1 - alpha\)`].map(backing =>
+    ['r', 'g', 'b'].map(channel =>
+      String.raw`round\(nearest, calc\(${channel} \* alpha${backing}\), 1\)`,
+    ).join(' '),
   )
   const opaqueStep = new RegExp(
-    String.raw`rgb\(from var\(--uf-color-(?:white|black)-(?:100|[1-9]?\d)\) ${channels.join(' ')} / 1\)`,
+    String.raw`rgb\(from var\(--uf-color-(?:white|black)-(?:100|[1-9]?\d)\) (?:${composites.join('|')}) / 1\)`,
     'g',
   )
+  // An inverse control changes all three channels together and preserves the FG alpha.
+  const inverse = /rgb\(from var\(--uf-theme-fg-\d+\) calc\(255 - r\) calc\(255 - g\) calc\(255 - b\) \/ alpha\)/g
   const colorLiteralPattern =
     /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\)|hsl\([^)]+\)|oklch\([^)]+\)|color\([^)]+\)/g
-  return source.replace(opaqueStep, '').split('\n').flatMap((line) => {
+  return source.replace(opaqueStep, '').replace(inverse, '').split('\n').flatMap((line) => {
     const literals = line.match(colorLiteralPattern) || []
     return literals.filter(
       (literal) => !isAllowedMonochromeColorLiteral(literal),
@@ -188,7 +191,7 @@ describe('taxonomy and governance', () => {
     expectCssBlockContains(componentsCss, selectTriggerSelector,
       'padding-inline-end: calc(var(--uf-pill-pad-end, var(--uf-select-indicator-edge-gap)) + var(--uf-pill-extra-end, 0px));')
     expectCssBlockContains(componentsCss, `${selectTriggerSelector}:hover`,
-      'background: var(--uf-color-hover-bg);')
+      'background: var(--uf-select-hover-bg);')
   })
 
   it('exposes governance metadata and deprecated aliases', () => {
@@ -310,6 +313,12 @@ describe('taxonomy and governance', () => {
     }
 
     expect(findNonMonochromeColorLiterals('rgb(from var(--uf-color-white-10) r 0 b / 1)')).toHaveLength(1)
+    const inverse = tokensCss.match(/--uf-theme-inverse-control: ([^;]+);/)?.[1]
+    expect(inverse).toBeDefined()
+    expect(findNonMonochromeColorLiterals(inverse!.replace('255 - g', 'g'))).toHaveLength(1)
+    const navigation = tokensCss.match(/--uf-theme-bg-2: (rgb\(from var\(--uf-color-black-4\)[^;]+);/)?.[1]
+    expect(navigation).toBeDefined()
+    expect(findNonMonochromeColorLiterals(navigation!.replace('r * alpha + 255 * (1 - alpha)', 'r * alpha'))).toHaveLength(1)
     expect(findNonMonochromeColorLiterals('rgba(255, 255, 255, 0.005)')).toEqual(['rgba(255, 255, 255, 0.005)'])
 
     expect(tokensCss).toContain('--uf-color-new: var(--uf-color-foreground);')
@@ -331,12 +340,12 @@ describe('taxonomy and governance', () => {
     expectCssBlockContains(
       componentsCss,
       '.uf-toggle[data-scope] .uf-toggle-item',
-      'min-block-size: max(24px, var(--uf-control-height));',
+      'min-block-size: var(--uf-control-height);',
     )
     expectCssBlockContains(
       componentsCss,
       '.uf-tabs[data-variant] > .uf-tabs-header .uf-tabs-tab',
-      'min-block-size: max(24px, var(--uf-control-height));',
+      'min-block-size: var(--uf-control-scope-height, var(--uf-control-requested-height, max(var(--uf-spacing-6), var(--uf-control-height))));',
     )
 
     const controlSelectors = [
@@ -410,9 +419,9 @@ describe('taxonomy and governance', () => {
       '--uf-tile-indicator-opacity: var(--uf-tile-selector-indicator-hover-opacity);',
     )
     const tileBlock = readCssBlock(componentsCss, '.uf-tile[data-scope="tile"]')
-    expect(tileBlock).toContain('--uf-tile-pad: calc(var(--uf-membrane) * 3);')
+    expect(tileBlock).toContain('--uf-tile-pad: min(calc(var(--uf-membrane) * 3), max(0px, calc(var(--uf-control-pad-y) - var(--uf-border-width-thin))));')
     expect(tileBlock).toContain('--uf-tile-pad-y: var(--uf-tile-pad);')
-    expect(tileBlock).toContain('--uf-tile-pad-x: var(--uf-tile-pad);')
+    expect(tileBlock).toContain('--uf-tile-pad-x: calc(var(--uf-tile-pad) + var(--uf-text-edge-inset));')
     expect(tileBlock).toContain(
       '--uf-tile-action-size: calc(var(--uf-control-height) - (var(--uf-tile-pad) * 2) - (var(--uf-membrane) * 2));',
     )
@@ -547,7 +556,7 @@ describe('taxonomy and governance', () => {
       '.uf-tree-item[data-scope]:hover',
     ]
     const hoverBackgroundPattern =
-      /background:\s*var\(--uf-(?:color-hover-bg|button-hover-bg|tile-hover-bg)\);/
+      /background:\s*var\(--uf-[a-z-]+-hover-bg\);/
 
     for (const selector of hoverSelectors) {
       const blocks = readCssBlocks(componentsCss, selector)
@@ -710,50 +719,78 @@ describe('taxonomy and governance', () => {
     expect(contents[1]?.getAttribute('data-trigger')).toBe('click')
   })
 
-  it('shares the themed floating surface between dropdowns and tooltips', () => {
-    expect(tokensCss).toContain(
-      '--uf-overlay-surface-bg: var(--uf-color-surface-sidebar, var(--uf-color-white-14));',
-    )
-    expect(tokensCss).toContain(
-      '--uf-overlay-surface-bg: var(--uf-color-white-100);',
-    )
-    expect(designSystemColorCss).toContain(
-      '--uf-overlay-surface-bg: var(--uf-color-surface-sidebar, var(--uf-color-white-14));',
-    )
-    expect(designSystemColorCss).toContain(
-      '--uf-overlay-surface-bg: var(--uf-color-white-100);',
-    )
-    expect(tokensCss).toContain(
-      '--uf-theme-overlay-surface-underlay-bg: var(--uf-color-black-96);',
-    )
-    expect(tokensCss).toContain(
-      '--uf-theme-overlay-surface-underlay-bg: var(--uf-color-white-100);',
-    )
-    expect(tokensCss).toContain(
-      '--uf-overlay-surface-underlay-bg: var(--uf-theme-overlay-surface-underlay-bg);',
-    )
-    expect(tokensCss).toContain(
-      '--uf-overlay-surface-background: linear-gradient(var(--uf-overlay-surface-bg), var(--uf-overlay-surface-bg)), var(--uf-overlay-surface-underlay-bg);',
-    )
+  it('resolves neutral control states from foreground fills independently of structural backgrounds', () => {
     for (const css of [tokensCss, designSystemColorCss]) {
-      expect(css).toContain('--uf-floating-surface-bg: rgb(from var(--uf-color-white-10)')
-      expect(css).toContain('--uf-floating-surface-bg: var(--uf-color-white-100);')
+      const values = (name: string) => css.split(`--uf-${name}: `).slice(1).map(rest => rest.split(';')[0])
+      const steps = [[4, 4], [8, 6], [12, 8], [16, 12]]
+      steps.forEach(([dark, light], index) => {
+        expect(values(`theme-fg-${index + 1}`)).toEqual([
+          `var(--uf-color-white-${dark})`, `var(--uf-color-black-${light})`,
+        ])
+      })
+      for (const [name, target] of [
+        ['color-surface-clear', 'theme-fg-0'],
+        ['color-surface-control', 'theme-fg-1'],
+        ['color-input', 'color-surface-control'],
+        ['theme-hover', 'theme-fg-2'],
+        ['theme-active', 'theme-fg-3'],
+        ['theme-surface-emphasis', 'theme-fg-4'],
+      ]) {
+        expect(new Set(values(name)), name).toEqual(new Set([`var(--uf-${target})`]))
+      }
+      expect(values('theme-fg-12')).toEqual(['var(--uf-color-white-88)', 'var(--uf-color-black-88)'])
+      expect(values('theme-on-contrast')).toEqual(['var(--uf-color-black-88)', 'var(--uf-color-white-88)'])
+      for (const [index, ink] of ['white', 'black'].entries()) {
+        const ramp = Array.from({ length: 12 }, (_, i) => {
+          const value = values(`theme-fg-${i + 1}`)[index]
+          expect(value).toContain(`--uf-color-${ink}-`)
+          return Number(value.match(/-(\d+)\)$/)?.[1])
+        })
+        expect(ramp.every((alpha, i) => alpha > (ramp[i - 1] ?? 0))).toBe(true)
+      }
+      expect(css).not.toMatch(/--uf-theme-fg-fill-|--uf-theme-bg-[4-9]\b/)
+    }
+    expect(componentsCss).not.toMatch(/var\(--uf-theme-bg-/)
+  })
+
+  it('routes adaptive neutral colors through the FG ramp and keeps artwork guides theme independent', () => {
+    for (const css of [tokensCss, designSystemColorCss]) {
+      const fixed = new Set([
+        'on-contrast', 'on-media', 'on-media-muted', 'on-media-dark', 'media-outline', 'media-outline-strong',
+        'media-scrim-soft', 'media-scrim-strong', 'scrim-compact', 'empty-workspace', 'overlay-backdrop-bg', 'data-success',
+      ])
+      for (const [, name, value] of css.matchAll(/--uf-theme-([\w-]+): ([^;]+);/g)) {
+        if (fixed.has(name) || /^(?:bg|fg)-\d+$/.test(name)) continue
+        expect(value, name).not.toMatch(/--uf-color-(?:white|black)-/)
+      }
+      expect(css).toContain('--uf-theme-on-media-dark: var(--uf-color-black-100);')
+      expect(css).toContain('--uf-theme-on-media: var(--uf-color-white-100);')
+    }
+  })
+
+  it('shares the themed floating surface between dropdowns and tooltips', () => {
+    for (const css of [tokensCss, designSystemColorCss]) {
+      expect(css).toContain('--uf-theme-bg-0: rgb(from var(--uf-color-white-10)')
+      expect(css).toContain('--uf-theme-bg-0: var(--uf-color-white-100);')
       for (const token of [
+        '--uf-floating-surface-bg: var(--uf-color-surface-floating);',
+        '--uf-overlay-surface-bg: var(--uf-color-surface-main);',
         '--uf-dropdown-surface-bg: var(--uf-floating-surface-bg);',
         '--uf-tooltip-bg: var(--uf-floating-surface-bg);',
         '--uf-tooltip-background: var(--uf-tooltip-bg);',
         '--uf-theme-tooltip-fg: var(--uf-theme-foreground);',
         '--uf-tooltip-fg: var(--uf-theme-tooltip-fg);',
       ]) {
-        expect(css.split(token).length - 1, token).toBe(2)
+        // Semantic and component roles have one declaration shared by both boundaries.
+        expect(css.split(token).length - 1, token).toBe(token.startsWith('--uf-theme-') ? 2 : 1)
       }
-      expect(css).toContain('--uf-theme-overlay-backdrop-bg: var(--uf-color-black-80);')
+      expect(css).toContain('--uf-theme-overlay-backdrop-bg: var(--uf-color-black-60);')
     }
     expect(tokensCss).toContain(
       '--uf-dropdown-surface-underlay-bg: var(--uf-overlay-surface-underlay-bg);',
     )
     expect(tokensCss).toContain(
-      '--uf-dropdown-surface-underlay-bg: var(--uf-color-white-100);',
+      '--uf-theme-bg-3: var(--uf-color-white-100);',
     )
     expect(tokensCss).toContain(
       '--uf-dropdown-surface-background: var(--uf-dropdown-surface-bg);',

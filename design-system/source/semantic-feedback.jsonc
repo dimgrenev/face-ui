@@ -7,11 +7,7 @@
       "name": "--uf-color-success",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-success)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-success)"
         }
       ]
@@ -21,11 +17,7 @@
       "name": "--uf-color-success-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-success-soft)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-success-soft)"
         }
       ]
@@ -35,11 +27,7 @@
       "name": "--uf-color-success-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-success-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-success-foreground)"
         }
       ]
@@ -49,11 +37,7 @@
       "name": "--uf-color-on-success",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-success-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-success-foreground)"
         }
       ]
@@ -63,11 +47,7 @@
       "name": "--uf-color-error",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-error)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-error)"
         }
       ]
@@ -77,11 +57,7 @@
       "name": "--uf-color-error-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-error-soft)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-error-soft)"
         }
       ]
@@ -91,11 +67,7 @@
       "name": "--uf-color-error-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-error-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-error-foreground)"
         }
       ]
@@ -105,11 +77,7 @@
       "name": "--uf-color-on-error",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-error-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-error-foreground)"
         }
       ]
@@ -119,11 +87,7 @@
       "name": "--uf-color-warning",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-warning)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-warning)"
         }
       ]
@@ -133,11 +97,7 @@
       "name": "--uf-color-warning-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-warning-soft)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-warning-soft)"
         }
       ]
@@ -147,11 +107,7 @@
       "name": "--uf-color-warning-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-warning-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-warning-foreground)"
         }
       ]
@@ -161,11 +117,7 @@
       "name": "--uf-color-on-warning",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-warning-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-warning-foreground)"
         }
       ]
@@ -175,11 +127,7 @@
       "name": "--uf-color-info",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-info)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-info)"
         }
       ]
@@ -189,11 +137,7 @@
       "name": "--uf-color-info-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-info-soft)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-info-soft)"
         }
       ]
@@ -203,11 +147,7 @@
       "name": "--uf-color-info-foreground",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-theme-info-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-theme-info-foreground)"
         }
       ]
@@ -217,11 +157,7 @@
       "name": "--uf-color-on-info",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-info-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-info-foreground)"
         }
       ]
@@ -231,11 +167,7 @@
       "name": "--uf-color-new",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-foreground)"
         }
       ]
@@ -245,11 +177,7 @@
       "name": "--uf-color-destructive",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-error)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-error)"
         }
       ]
@@ -259,11 +187,7 @@
       "name": "--uf-color-destructive-fg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-error-foreground)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-error-foreground)"
         }
       ]
@@ -273,11 +197,7 @@
       "name": "--uf-color-destructive-soft",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-error-soft)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-error-soft)"
         }
       ]
@@ -287,11 +207,7 @@
       "name": "--uf-range-track-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-hover-bg)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-hover-bg)"
         }
       ]
@@ -301,11 +217,7 @@
       "name": "--uf-range-indicator-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-fg-muted)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-fg-muted)"
         }
       ]
@@ -315,11 +227,7 @@
       "name": "--uf-range-indicator-positive-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-success)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-success)"
         }
       ]
@@ -329,11 +237,7 @@
       "name": "--uf-range-indicator-warning-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-warning)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-warning)"
         }
       ]
@@ -343,11 +247,7 @@
       "name": "--uf-range-indicator-destructive-bg",
       "variants": [
         {
-          "selector": ":root,\n[data-theme='dark']",
-          "value": "var(--uf-color-destructive)"
-        },
-        {
-          "selector": ":root[data-theme='light'],\n[data-theme='light']",
+          "selector": ":root,\n[data-theme='light'],\n[data-theme='dark']",
           "value": "var(--uf-color-destructive)"
         }
       ]

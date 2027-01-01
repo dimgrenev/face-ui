@@ -1,0 +1,307 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Slider / AI Creativity",
+  "description": "AI Creativity product scenario for the Slider component.",
+  "framework": "react",
+  "root": {
+    "type": "Slider",
+    "props": {
+      "value": {
+        "$ref": "props.value"
+      },
+      "defaultValue": {
+        "$ref": "props.defaultValue"
+      },
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "label": {
+        "$ref": "props.label"
+      },
+      "description": {
+        "$ref": "props.description"
+      },
+      "error": {
+        "$ref": "props.error"
+      },
+      "labelPosition": {
+        "$ref": "props.labelPosition"
+      },
+      "min": {
+        "$ref": "props.min"
+      },
+      "max": {
+        "$ref": "props.max"
+      },
+      "step": {
+        "$ref": "props.step"
+      },
+      "disabled": {
+        "$ref": "props.disabled"
+      },
+      "orientation": {
+        "$ref": "props.orientation"
+      },
+      "aria-label": {
+        "$ref": "props.aria-label"
+      },
+      "aria-labelledby": {
+        "$ref": "props.aria-labelledby"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      },
+      "showValue": {
+        "$ref": "props.showValue"
+      },
+      "crop": {
+        "$ref": "props.crop"
+      },
+      "cropRange": {
+        "$ref": "props.cropRange"
+      },
+      "defaultCropRange": {
+        "$ref": "props.defaultCropRange"
+      },
+      "clampToCrop": {
+        "$ref": "props.clampToCrop"
+      },
+      "name": {
+        "$ref": "props.name"
+      },
+      "cropName": {
+        "$ref": "props.cropName"
+      },
+      "form": {
+        "$ref": "props.form"
+      },
+      "required": {
+        "$ref": "props.required"
+      },
+      "autoFocus": {
+        "$ref": "props.autoFocus"
+      },
+      "membrane": {
+        "$ref": "props.membrane"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "showValue": true,
+      "label": "Creativity",
+      "name": "creativity",
+      "defaultValue": [
+        62
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
+  "controls": [
+    {
+      "name": "value",
+      "type": "any",
+      "required": false,
+      "description": "Controlled value: a number, or one number per thumb; callbacks answer in the same shape. Shown snapped, clamped and sorted."
+    },
+    {
+      "name": "defaultValue",
+      "type": "any",
+      "required": false,
+      "description": "Value on mount, restored by form reset; a number or an array, as for value. Defaults to min."
+    },
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "label",
+      "type": "any",
+      "required": false,
+      "description": "Visible name of the value. Empty content leaves naming to aria-label/aria-labelledby."
+    },
+    {
+      "name": "description",
+      "type": "any",
+      "required": false,
+      "description": "Help for entering the value, announced with the focused control."
+    },
+    {
+      "name": "error",
+      "type": "any",
+      "required": false,
+      "description": "Validation message; marks the field invalid unless aria-invalid is explicit. Dynamic errors are mirrored to a polite live region."
+    },
+    {
+      "name": "labelPosition",
+      "type": "select",
+      "required": false,
+      "description": "Shared field compatibility; Slider labels remain inside the control for either value.",
+      "options": [
+        "top",
+        "start"
+      ],
+      "defaultValue": "top"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "Lower end of the scale and origin of the step grid; crossed or non-finite bounds use 0..100. Defaults to 0.",
+      "defaultValue": 0
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Upper end of the scale; crossed or non-finite bounds use 0..100. Defaults to 100.",
+      "defaultValue": 100
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": "Distance between selectable values; End selects the last step at or below max. Defaults to 1.",
+      "defaultValue": 1
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Blocks editing, crop included, and leaves every control out of FormData.",
+      "defaultValue": false
+    },
+    {
+      "name": "orientation",
+      "type": "select",
+      "required": false,
+      "description": "Horizontal follows the text direction; vertical increases upward. Defaults to horizontal.",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "defaultValue": "horizontal"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group and its thumbs when there is no visible label."
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": "Ids of elements that name the group and its thumbs; they take precedence over label and aria-label."
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Complete accessible names for individual thumbs and crop boundaries."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows the formatted value at the inline end of the control. Defaults to true.",
+      "defaultValue": false
+    },
+    {
+      "name": "crop",
+      "type": "boolean",
+      "required": false,
+      "description": "Adds two crop boundaries on a second rail, edited independently of the value.",
+      "defaultValue": false
+    },
+    {
+      "name": "cropRange",
+      "type": "object",
+      "required": false,
+      "description": "Controlled crop boundaries; undefined leaves them uncontrolled."
+    },
+    {
+      "name": "defaultCropRange",
+      "type": "object",
+      "required": false,
+      "description": "Crop boundaries on mount, restored by form reset. Defaults to the whole scale."
+    },
+    {
+      "name": "clampToCrop",
+      "type": "boolean",
+      "required": false,
+      "description": "Keeps the shown value inside the crop boundaries. Defaults to true.",
+      "defaultValue": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "FormData key of the value, repeated once per thumb in ascending order."
+    },
+    {
+      "name": "cropName",
+      "type": "string",
+      "required": false,
+      "description": "FormData key of the crop boundaries, repeated for start and end while crop is on."
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "required": false,
+      "description": "Id of the form that submits and resets the controls, when it is not an ancestor."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows the required marker on the label; a range always has a value, so it never blocks submission."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "description": "Focuses the first thumb on mount.",
+      "defaultValue": false
+    },
+    {
+      "name": "membrane",
+      "type": "boolean",
+      "required": false,
+      "description": "Shared outer spacing around each thumb; toggling it keeps the DOM and focus. Defaults to true.",
+      "defaultValue": true
+    }
+  ],
+  "meta": {
+    "name": "AI Creativity",
+    "component": "Slider",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Slider/Slider.tsx",
+    "contract": "Slider/Slider.json"
+  }
+}

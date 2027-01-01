@@ -1,3 +1,4 @@
+import { Reveal } from '../adapters/react/Reveal'
 /** The implementation behind Tooltip, Popover and the Overlay compat alias; not public. */
 import {
   useId,
@@ -213,7 +214,11 @@ export function useFloatingOverlay(
         </Trigger>
       )}
       {/* Server and hydrating renders have no surface: a <div> is invalid in phrasing content. */}
-      {portalTarget && createPortal(surface, portalTarget)}
+      {portalTarget && createPortal(
+        tooltip ? surface : <Reveal open={isOpen} keepMounted side={position.side} ready={position.positioned}>
+          {surface}
+        </Reveal>, portalTarget,
+      )}
     </>
   )
 }

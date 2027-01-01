@@ -28,9 +28,10 @@
       "title": "Compatibility",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "compatibility",
-      "tokenCount": 10,
+      "tokenCount": 21,
       "selectors": [
-        ":root,\n[data-theme='light'],\n[data-theme='dark']"
+        ":root,\n[data-theme='light'],\n[data-theme='dark']",
+        ":root"
       ],
       "sampleTokens": [
         "background",
@@ -47,13 +48,9 @@
       "title": "Effects",
       "generatedPath": "design-system/tokens/shadows.css",
       "previewKind": "effects",
-      "tokenCount": 24,
+      "tokenCount": 33,
       "selectors": [
-        ":root",
-        ":root,\n[data-theme='light'],\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']",
-        ":root[data-theme='dark'],\n:root:not([data-theme]),\n[data-theme='dark']",
-        ":root,\n[data-theme='dark']"
+        ":root"
       ],
       "sampleTokens": [
         "uf-shadow-none",
@@ -70,17 +67,17 @@
       "title": "Geometry",
       "generatedPath": "design-system/tokens/geometry.css",
       "previewKind": "geometry",
-      "tokenCount": 12,
+      "tokenCount": 13,
       "selectors": [
         ":root"
       ],
       "sampleTokens": [
+        "uf-text-edge-inset",
         "uf-topbar-height",
         "uf-panel-pad-x",
         "uf-panel-pad-y",
         "uf-workspace-resize-hit-size",
-        "uf-workspace-resize-hit-offset",
-        "uf-workspace-resize-line-width"
+        "uf-workspace-resize-hit-offset"
       ]
     },
     {
@@ -89,7 +86,7 @@
       "title": "Motion",
       "generatedPath": "design-system/tokens/motion.css",
       "previewKind": "motion",
-      "tokenCount": 7,
+      "tokenCount": 10,
       "selectors": [
         ":root"
       ],
@@ -110,8 +107,7 @@
       "previewKind": "semantic",
       "tokenCount": 14,
       "selectors": [
-        ":root,\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']",
+        ":root,\n[data-theme='light'],\n[data-theme='dark']",
         ":root"
       ],
       "sampleTokens": [
@@ -129,18 +125,17 @@
       "title": "Semantic / Content",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "semantic",
-      "tokenCount": 9,
+      "tokenCount": 17,
       "selectors": [
-        ":root,\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']"
+        ":root,\n[data-theme='light'],\n[data-theme='dark']"
       ],
       "sampleTokens": [
         "uf-color-foreground",
         "uf-color-fg",
         "uf-color-text-primary",
         "uf-color-text-secondary",
-        "uf-color-fg-muted",
-        "uf-color-text-code"
+        "uf-color-text-faint",
+        "uf-color-fg-muted"
       ]
     },
     {
@@ -151,8 +146,7 @@
       "previewKind": "semantic",
       "tokenCount": 25,
       "selectors": [
-        ":root,\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']"
+        ":root,\n[data-theme='light'],\n[data-theme='dark']"
       ],
       "sampleTokens": [
         "uf-color-success",
@@ -169,10 +163,9 @@
       "title": "Semantic / Surface",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "semantic",
-      "tokenCount": 32,
+      "tokenCount": 77,
       "selectors": [
-        ":root,\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']"
+        ":root,\n[data-theme='light'],\n[data-theme='dark']"
       ],
       "sampleTokens": [
         "uf-color-background",
@@ -228,10 +221,11 @@
       "title": "Theme",
       "generatedPath": "design-system/tokens/colors.css",
       "previewKind": "theme",
-      "tokenCount": 54,
+      "tokenCount": 107,
       "selectors": [
         ":root,\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']"
+        ":root[data-theme='light'],\n[data-theme='light']",
+        ":root,\n[data-theme='light'],\n[data-theme='dark']"
       ],
       "sampleTokens": [
         "uf-theme-data-amber",
@@ -243,15 +237,52 @@
       ]
     },
     {
+      "sheet": "theme-typography",
+      "profile": "design-system",
+      "title": "Theme / Typography",
+      "generatedPath": "design-system/tokens/typography.css",
+      "previewKind": "theme-typography",
+      "tokenCount": 12,
+      "selectors": [
+        ":root,\n[data-theme='dark']",
+        ":root[data-theme='light'],\n[data-theme='light']",
+        ":root,\n[data-theme='light'],\n[data-theme='dark']",
+        ":root"
+      ],
+      "sampleTokens": [
+        "uf-theme-weight-inverse",
+        "uf-theme-weight-normal-emphasis",
+        "uf-theme-weight-inverse-emphasis",
+        "uf-theme-weight-normal",
+        "uf-theme-weight-medium",
+        "uf-theme-weight-semibold"
+      ]
+    },
+    {
       "sheet": "themes",
       "profile": "design-system",
       "title": "Themes",
       "generatedPath": "design-system/themes/default.css",
       "previewKind": "theme-state",
-      "tokenCount": 29,
+      "tokenCount": 32,
       "selectors": [
         ":root",
-        ":root,\n[data-theme='light'],\n[data-theme='dark']"
+        ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])",
+        ":where([data-uf-control-height], [data-uf-control-default])",
+        ":root,\n[data-theme='light'],\n[data-theme='dark']",
+        "[data-uf-control-height]",
+        "[data-uf-control-height=\"20\"],\n[data-uf-control-default=\"20\"]",
+        "[data-uf-control-height=\"24\"],\n[data-uf-control-default=\"24\"]",
+        "[data-uf-control-height=\"28\"],\n[data-uf-control-default=\"28\"]",
+        "[data-uf-control-height=\"32\"],\n[data-uf-control-default=\"32\"]",
+        "[data-uf-control-height=\"36\"],\n[data-uf-control-default=\"36\"]",
+        "[data-uf-control-height=\"40\"],\n[data-uf-control-default=\"40\"]",
+        "[data-uf-control-height=\"44\"],\n[data-uf-control-default=\"44\"]",
+        "[data-uf-control-height=\"48\"],\n[data-uf-control-default=\"48\"]",
+        "[data-uf-control-height=\"52\"],\n[data-uf-control-default=\"52\"]",
+        "[data-uf-control-height=\"56\"],\n[data-uf-control-default=\"56\"]",
+        "[data-uf-control-height=\"60\"],\n[data-uf-control-default=\"60\"]",
+        "[data-uf-control-height=\"64\"],\n[data-uf-control-default=\"64\"]"
       ],
       "sampleTokens": [
         "uf-control-font-size",
@@ -268,19 +299,39 @@
       "title": "Typography",
       "generatedPath": "design-system/tokens/typography.css",
       "previewKind": "typography",
-      "tokenCount": 93,
+      "tokenCount": 77,
       "selectors": [
         ":root",
-        ":root,\n[data-theme='dark']",
-        ":root[data-theme='light'],\n[data-theme='light']"
+        ":root,\n[data-theme='light'],\n[data-theme='dark']",
+        ":root,\n.uf-compact,\n.uf-large,\n:where([data-uf-control-height], [data-uf-control-default])"
       ],
       "sampleTokens": [
         "uf-font-family-base",
         "uf-font-family-mono",
-        "uf-font-size-xs",
-        "uf-font-size-sm",
-        "uf-font-size-base",
-        "uf-font-size-md"
+        "uf-font-feature-settings-base",
+        "uf-font-feature-settings-mono",
+        "uf-text-font-feature-settings",
+        "uf-weight-step"
+      ]
+    },
+    {
+      "sheet": "semantic-typography",
+      "profile": "design-system",
+      "title": "Semantic / Typography",
+      "generatedPath": "design-system/tokens/typography.css",
+      "previewKind": "semantic",
+      "tokenCount": 30,
+      "selectors": [
+        ":root",
+        ":root,\n[data-theme='light'],\n[data-theme='dark']"
+      ],
+      "sampleTokens": [
+        "uf-type-small-size",
+        "uf-type-small-line-height",
+        "uf-type-small-weight",
+        "uf-type-text-size",
+        "uf-type-text-line-height",
+        "uf-type-text-weight"
       ]
     }
   ]

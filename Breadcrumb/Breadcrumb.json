@@ -1,9 +1,28 @@
 {
-  "schema": "face",
+  "schema": "userface",
   "schema-version": 1,
   "name": "Breadcrumb",
   "description": "A navigation trail whose middle collapses into an overflow list once it exceeds `maxItems`.",
   "props": {
+    "controlHeight": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
     "items": {
       "type": "array",
       "required": false,
@@ -256,5 +275,6 @@
       "Tabs"
     ],
     "context": "both"
-  }
+  },
+  "kind": "component"
 }

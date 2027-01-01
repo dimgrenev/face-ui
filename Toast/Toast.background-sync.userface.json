@@ -1,0 +1,132 @@
+{
+  "schema": "userface",
+  "schema-version": 1,
+  "kind": "component",
+  "name": "Toast / Background Sync",
+  "description": "Background Sync product scenario for the Toast component.",
+  "framework": "react",
+  "root": {
+    "type": "Toast",
+    "props": {
+      "controlHeight": {
+        "$ref": "props.controlHeight"
+      },
+      "title": {
+        "$ref": "props.title"
+      },
+      "description": {
+        "$ref": "props.description"
+      },
+      "action": {
+        "$ref": "props.action"
+      },
+      "tone": {
+        "$ref": "props.tone"
+      },
+      "closable": {
+        "$ref": "props.closable"
+      },
+      "labels": {
+        "$ref": "props.labels"
+      },
+      "buttonProps": {
+        "$ref": "props.buttonProps"
+      }
+    },
+    "children": []
+  },
+  "currentState": {
+    "props": {
+      "title": "Sync is taking longer than expected",
+      "description": "You can keep working while the remaining records are processed.",
+      "tone": "warning",
+      "closable": false,
+      "action": {
+        "label": "Open activity"
+      }
+    }
+  },
+  "controls": [
+    {
+      "name": "controlHeight",
+      "type": "select",
+      "required": false,
+      "description": "Minimum single-line height in px (20–64, step 4), excluding the outer membrane.",
+      "options": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "title",
+      "type": "any",
+      "required": false,
+      "description": "Main line of the notification, using the regular body text style."
+    },
+    {
+      "name": "description",
+      "type": "any",
+      "required": false,
+      "description": "Supporting text under the title."
+    },
+    {
+      "name": "action",
+      "type": "object",
+      "required": false,
+      "description": "A button under the text; clicking it runs its onClick and then calls onClose."
+    },
+    {
+      "name": "tone",
+      "type": "select",
+      "required": false,
+      "description": "Border color: neutral, positive, warning or destructive; every tone is announced as a polite status. Default: neutral.",
+      "options": [
+        "destructive",
+        "neutral",
+        "positive",
+        "warning"
+      ],
+      "defaultValue": "neutral"
+    },
+    {
+      "name": "closable",
+      "type": "boolean",
+      "required": false,
+      "description": "Lets the user close the toast: a close button, and Escape inside the toast; both need `onClose`. Default: true.",
+      "defaultValue": true
+    },
+    {
+      "name": "labels",
+      "type": "object",
+      "required": false,
+      "description": "Name of the close button."
+    },
+    {
+      "name": "buttonProps",
+      "type": "object",
+      "required": false,
+      "description": "Visual Button variant and style for both action and close controls."
+    }
+  ],
+  "meta": {
+    "name": "Background Sync",
+    "component": "Toast",
+    "kind": "product-scenario"
+  },
+  "generated": true,
+  "generatedBy": "face-ui-product-scenario@1",
+  "source": {
+    "path": "Toast/Toast.tsx",
+    "contract": "Toast/Toast.json"
+  }
+}

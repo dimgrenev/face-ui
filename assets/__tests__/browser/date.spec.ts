@@ -419,7 +419,8 @@ test.describe('actions', () => {
         for (const membrane of [true, false]) {
           await render(page, { ...props, membrane })
           await expect(trigger).toHaveText('2026-11-01 02:30 - 2026-11-02 01:30')
-          await expect(content).toHaveCSS('text-overflow', 'ellipsis')
+          await expect(content).toHaveCSS('text-overflow', 'clip')
+          await expect(content).toHaveAttribute('data-uf-overflow-end', '')
           await expect(content).toHaveCSS('overflow', 'hidden')
           const geometry = await trigger.evaluate((trigger) => {
             const text = trigger.querySelector<HTMLElement>('.uf-text__content')!

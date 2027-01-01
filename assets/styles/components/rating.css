@@ -22,12 +22,12 @@
 .uf-rating__display {
   position: relative;
   display: block;
-  width: max(24px, var(--uf-control-height));
-  min-height: max(24px, var(--uf-control-height));
+  width: var(--uf-control-height);
+  min-height: var(--uf-control-height);
   padding: 0;
   border: 0;
   border-radius: var(--uf-radius);
-  background: transparent;
+  background: var(--uf-rating-clear-bg);
   cursor: pointer;
 }
 .uf-rating[data-half] .uf-rating__option[data-scope="rating"] {
@@ -44,7 +44,7 @@
 }
 .uf-rating__option[data-scope="rating"]:hover:not(:has(input:disabled)),
 .uf-membrane[data-membrane-hover] > .uf-rating__option[data-scope="rating"] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-rating-hover-bg);
 }
 :where(:root:not([data-uf-focus-modality="pointer"])) .uf-rating__option[data-scope="rating"]:has(input:focus-visible),
 :where(:root[data-uf-focus-modality="keyboard"]) .uf-rating__option[data-scope="rating"]:has(input:focus) {

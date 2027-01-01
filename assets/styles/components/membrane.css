@@ -34,7 +34,7 @@
 }
 .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > :is(.uf-option, .uf-control, [data-part="trigger"], [data-part="item"], [data-part="option"]):not([disabled]):not([data-disabled]):not([aria-disabled="true"]),
 .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > .uf-membrane[data-membrane-disabled] > :is(.uf-option, .uf-control, [data-part="trigger"], [data-part="item"], [data-part="option"]):not([disabled]):not([data-disabled]):not([aria-disabled="true"]) {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-membrane-hover-bg);
 }
 .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > .uf-button[data-scope]:not([disabled]):not([data-disabled]):not([aria-disabled="true"]),
 .uf-membrane[data-membrane-interactive][data-membrane-hover]:is(:hover, :focus-within) > .uf-membrane[data-membrane-disabled] > .uf-button[data-scope]:not([disabled]):not([data-disabled]):not([aria-disabled="true"]) {

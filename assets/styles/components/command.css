@@ -2,6 +2,7 @@
  * COMMAND (Command Palette) — uses [data-part] selectors
  * ================================================================= */
 .uf-command[data-scope="command"] {
+  --uf-command-text-inset: calc(var(--uf-content-inset) + var(--uf-text-edge-inset));
   --uf-command-list-max-height: calc((var(--uf-control-height) * 9) + var(--uf-spacing-3));
   --uf-command-dialog-list-viewport-gap: calc((var(--uf-control-height) * 4) + var(--uf-spacing-1));
   --uf-command-dialog-enter-y: calc(var(--uf-spacing-4) + (var(--uf-membrane) * 2));
@@ -28,7 +29,7 @@
   padding-inline-end: var(--uf-control-pad-text);
   border: none;
   border-radius: var(--uf-radius);
-  background: var(--uf-color-black-0);
+  background: var(--uf-command-clear-bg);
   color: var(--uf-type-control-color);
   gap: var(--uf-icon-label-gap);
   font: inherit;
@@ -37,11 +38,11 @@
   outline: none;
 }
 .uf-command__trigger:hover {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-command-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 .uf-command__trigger[aria-expanded="true"] {
-  background: var(--uf-color-hover-bg);
+  background: var(--uf-command-hover-bg);
   color: var(--uf-type-control-hover-color);
 }
 .uf-command__triggerIcon {
@@ -70,17 +71,11 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear var(--face-runtime-transition-duration-exit);
 }
 .uf-command__dialog[data-state="open"] {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    visibility 0s linear 0s;
 }
 .uf-command__dialog[data-state="closed"] {
   opacity: 0;
@@ -94,9 +89,6 @@
   transform: translateY(var(--uf-command-dialog-enter-y));
   transform-origin: bottom center;
   opacity: 0;
-  transition:
-    opacity var(--face-runtime-transition-duration-enter) var(--uf-ease-enter),
-    transform var(--face-runtime-transition-duration-enter) var(--uf-ease-enter);
 }
 .uf-command__dialog[data-state="open"] .uf-command[data-surface="dialog"] {
   opacity: 1;
@@ -112,7 +104,7 @@
   height: auto;
   padding: var(--uf-control-pad-y) var(--uf-control-pad-text);
   border: none;
-  background: var(--uf-color-black-0);
+  background: var(--uf-command-clear-bg);
   font: inherit;
   font-size: var(--uf-control-font-size);
   line-height: var(--uf-control-line-height);
@@ -146,14 +138,14 @@
   justify-content: flex-start;
 }
 [data-scope="command"] [data-part="item"][data-highlighted] {
-  background: var(--uf-color-hover-bg);
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  background: var(--uf-command-hover-bg);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 [data-scope="command"] [data-part="groupLabel"] {
   --uf-text-size-font-size: var(--uf-type-small-size);
   --uf-text-font-weight: var(--uf-type-small-weight);
-  padding: var(--uf-spacing-2) var(--uf-content-inset) var(--uf-spacing-1);
+  padding: var(--uf-spacing-2) var(--uf-command-text-inset) var(--uf-spacing-1);
   font-size: var(--uf-type-small-size);
   line-height: var(--uf-type-small-line-height);
   color: var(--uf-color-fg-muted);
@@ -161,7 +153,7 @@
 }
 [data-scope="command"] [data-part="empty"] {
   --uf-text-size-font-size: var(--uf-font-size);
-  padding: var(--uf-spacing-6) var(--uf-content-inset);
+  padding: var(--uf-spacing-6) var(--uf-command-text-inset);
   text-align: center;
   color: var(--uf-color-fg-muted);
   font-size: var(--uf-font-size);

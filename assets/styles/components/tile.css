@@ -3,9 +3,9 @@
  * ================================================================= */
 .uf-tile[data-scope="tile"] {
   --uf-tile-content-gap: var(--uf-icon-label-gap);
-  --uf-tile-pad: calc(var(--uf-membrane) * 3);
+  --uf-tile-pad: min(calc(var(--uf-membrane) * 3), max(0px, calc(var(--uf-control-pad-y) - var(--uf-border-width-thin))));
   --uf-tile-pad-y: var(--uf-tile-pad);
-  --uf-tile-pad-x: var(--uf-tile-pad);
+  --uf-tile-pad-x: calc(var(--uf-tile-pad) + var(--uf-text-edge-inset));
   --uf-tile-pad-start: var(--uf-tile-pad-x);
   --uf-tile-pad-end: var(--uf-tile-pad-x);
   --uf-tile-level-compensation: calc(var(--uf-membrane) * 6);
@@ -14,7 +14,7 @@
   --uf-tile-selector-indicator-opacity: 0;
   --uf-tile-selector-indicator-hover-opacity: 0.7;
   --uf-tile-indicator-opacity: var(--uf-tile-selector-indicator-opacity);
-  --uf-tile-bg: var(--uf-color-black-0);
+  --uf-tile-bg: var(--uf-color-surface-clear);
   --uf-tile-fg: var(--uf-type-control-color);
   --uf-tile-emphasis-fg: var(--uf-type-control-hover-color);
   --uf-tile-active-fg: var(--uf-type-control-active-color);
@@ -36,8 +36,8 @@
   font: inherit;
   font-family: var(--uf-font-family-base);
   font-size: var(--uf-control-font-size);
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
   line-height: var(--uf-control-line-height);
   cursor: default;
   user-select: text;
@@ -107,13 +107,13 @@
 }
 .uf-tile[data-scope="tile"][data-interactive]:not([data-primary-disabled]):hover,
 .uf-tile[data-scope="tile"][data-active] {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 .uf-tile[data-scope="tile"][data-interactive]:not([data-primary-disabled]):hover :is(.uf-text, .uf-text-body, .uf-text__content),
 .uf-tile[data-scope="tile"][data-active] :is(.uf-text, .uf-text-body, .uf-text__content) {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
 .uf-tile[data-scope="tile"][data-interactive]:not([data-primary-disabled]):hover {
   background: var(--uf-tile-hover-bg);
@@ -136,7 +136,7 @@
 
 /* Variants */
 .uf-tile[data-scope="tile"][data-variant="default"] {
-  --uf-tile-bg: var(--uf-color-black-0);
+  --uf-tile-bg: var(--uf-color-surface-clear);
 }
 .uf-tile[data-scope="tile"][data-tone="muted"] {
   --uf-tile-fg: var(--uf-color-fg-muted);
@@ -164,7 +164,7 @@
 }
 
 .uf-tile[data-scope="tile"][data-variant="ghost"] {
-  --uf-tile-hover-bg: var(--uf-color-black-0);
+  --uf-tile-hover-bg: var(--uf-color-surface-clear);
 }
 
 .uf-tile[data-scope="tile"][data-primary-disabled] {
@@ -304,6 +304,11 @@
   flex-shrink: 0;
   margin-inline-start: auto;
 }
+/* Only text needs the extra clearance. An in-flow action owns its own
+   inset and gives the clearance back while it occupies the trailing edge. */
+:where(.uf-tile:not([data-icon-end])) > [data-part="actions"]:where(:has(.uf-button[data-icon-only])) {
+  margin-inline-end: calc(-1 * var(--uf-text-edge-inset));
+}
 .uf-tile[data-scope="tile"][data-meta] > [data-part="actions"] {
   margin-inline-start: var(--uf-tile-content-gap);
 }
@@ -354,15 +359,15 @@
 .uf-tile[data-scope="tile"] > [data-part="text"] :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content),
 .uf-tile[data-scope="tile"] :is(.uf-icon, [data-part="icon"]) {
   color: currentColor;
-  font-weight: var(--uf-type-control-weight);
-  font-variation-settings: "wght" var(--uf-type-control-weight);
+  font-weight: var(--uf-interactive-weight);
+  font-variation-settings: "wght" var(--uf-interactive-weight);
 }
 .uf-tile[data-scope="tile"][data-interactive]:is(:hover, [data-active]) :is(.uf-text[data-scope]:not([data-variant="muted"]), .uf-text__content) {
-  font-weight: var(--uf-type-control-weight-emphasis);
-  font-variation-settings: "wght" var(--uf-type-control-weight-emphasis);
+  font-weight: var(--uf-interactive-weight-emphasis);
+  font-variation-settings: "wght" var(--uf-interactive-weight-emphasis);
 }
-.uf-tile[data-scope="tile"] > [data-part="leading"] .uf-button[data-scope][data-icon-only],
-.uf-tile[data-scope="tile"] > [data-part="leading"] .uf-button[data-scope][data-icon-only]:is(:hover, :focus-visible, :active, [data-active]) {
+.uf-tile[data-scope="tile"] > [data-part="leading"] .uf-button[data-scope][data-icon-only]:where(:not([data-variant="ghost"])),
+.uf-tile[data-scope="tile"] > [data-part="leading"] .uf-button[data-scope][data-icon-only]:where(:not([data-variant="ghost"])):is(:hover, :focus-visible, :active, [data-active]) {
   color: inherit;
 }
 .uf-tile[data-scope="tile"]:not([data-truncate]) > [data-part="text"],
@@ -401,7 +406,7 @@
   border: 0;
   outline: none;
   border-radius: inherit;
-  background: transparent;
+  background: var(--uf-tile-clear-bg);
   cursor: inherit;
 }
 .uf-tile > :not(.uf-tile-primary) {
