@@ -90,12 +90,11 @@ export function registerLayer(doc: Document, layer: Layer): () => void {
       HTMLElement,
       { element: HTMLElement; root: HTMLElement }
     >()
-    const inert = new Map<Element, string | null>()
+    // Only undo inertness that this stack owns. A closing portal can set
+    // its own inert attribute and clear it again on a rapid reopen.
+    const inert = new Set<Element>()
     const restoreInert = () => {
-      for (const [node, value] of inert) {
-        if (value === null) node.removeAttribute('inert')
-        else node.setAttribute('inert', value)
-      }
+      for (const node of inert) node.removeAttribute('inert')
       inert.clear()
     }
     const scopeFor = (node: Node | null, path: EventTarget[] = []): object | null => {
@@ -120,8 +119,8 @@ export function registerLayer(doc: Document, layer: Layer): () => void {
         for (const child of Array.from(parent.children)) {
           if (allowed.includes(child)) continue
           if (allowed.some((node) => child.contains(node))) visit(child, allowed)
-          else {
-            inert.set(child, child.getAttribute('inert'))
+          else if (!child.hasAttribute('inert')) {
+            inert.add(child)
             child.setAttribute('inert', '')
           }
         }

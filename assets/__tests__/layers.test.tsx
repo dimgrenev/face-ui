@@ -83,6 +83,17 @@ describe('the outside press walks the stack', () => {
     document.body.replaceChildren()
   })
 
+  it('lets a portal clear its own exit inertness when reopened inside a modal', () => {
+    nodes('modal', 'menu', 'background')
+    const menu = byId('menu')
+    menu.setAttribute('inert', '')
+    layer('modal', { modal: () => byId('modal') })
+    menu.removeAttribute('inert')
+    layer('menu')
+    expect(menu.hasAttribute('inert')).toBe(false)
+    expect(byId('background').hasAttribute('inert')).toBe(true)
+  })
+
   it('routes Escape to the focused provider scope instead of a neighboring later layer', async () => {
     nodes('left', 'right')
     byId('left').tabIndex = 0
